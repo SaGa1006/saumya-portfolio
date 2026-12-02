@@ -351,3 +351,8 @@
 .nz-icons--family .nz-icon figcaption { font-size: 15px; color: var(--ink); font-weight: 500; }
 .nz-count { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, .08); font-size: 11px; }
 .nz-tablist button[aria-selected="true"] .nz-count { background: rgba(0, 0, 0, .15); }
+.nz-then { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px 14px; justify-self: center; width: min(440px, 100%); }
+.nz-then .nz-icon img { max-width: 150px; }
+.nz-then__arrow { font-size: 26px; color: var(--act, var(--mute)); }
+.nz-then__new { grid-column: 1 / -1; margin-top: 10px; }
+.nz-then__new img { max-width: 120px; }
