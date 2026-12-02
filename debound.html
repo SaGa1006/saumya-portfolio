@@ -4,13 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Debound · Saumya Garg</title>
-  <meta name="description" content="Saumya Garg at Debound: UX design intern, May to October 2023.">
-  <meta name="theme-color" content="#04364b">
+  <meta name="description" content="Saumya Garg at Debound: UI/UX design intern, May to September 2024. Two shipped products for construction supervision and drawing review.">
+  <meta name="theme-color" content="#fae4b2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/port.css">
   <link rel="stylesheet" href="css/island.css">
+  <style>
+    /* Debound header over the DTU-style bento: sized in cqw so the page keeps its proportions */
+    .dbh { text-align: center; }
+    .dbh h1 { margin: 0; font: 600 clamp(30px, 3.9cqw, 52px)/1.05 "Cormorant", serif; color: var(--h-ink, #3b2a1a); }
+    .dbh p { margin: .5cqw 0 0; font: 400 clamp(13px, 1.2cqw, 17px)/1.45 "Poppins", sans-serif; color: var(--h-ink, #3b2a1a); }
+    .bento--db { grid-template-columns: 1fr 1fr; gap: 1.9%; margin-top: 1.8cqw; }
+    .scard .s-lap { width: 100%; max-width: 100%; filter: drop-shadow(0 2cqi 3cqi rgba(75, 44, 22, .28)); }
+    .s-field img { width: 46%; max-width: 46%; }
+    @media (max-width: 760px) { .dbh { padding: 0 16px; } .dbh p { margin-top: 6px; } }
+  </style>
 </head>
 <body>
   <header class="nav">
@@ -26,27 +37,21 @@
     <a class="cta" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Get in Touch<span class="sr-only">: book a 30 minute call (opens in a new tab)</span></a>
   </header>
 
-  <main class="ib" style="--accent:#ff6a5c">
-    <div class="ib-wrap">
-      <div class="ib-head rv">
-        <h1><span class="ib-eyebrow">May to Sept 2024 · UI/UX design intern</span>Debound</h1>
-        <p>Both products shipped. The work is under NDA, so the case studies use rebuilt screens with sample data.</p>
+  <main class="port port--light" style="--r:1.62">
+    <div class="port__frame">
+      <div class="dbh rv">
+        <h1>Debound</h1>
+        <p>UI/UX design intern, May to Sept 2024. Both products shipped. They are under NDA, so the case studies use rebuilt screens with sample data.</p>
       </div>
-      <div class="ib-grid ib-grid--2">
-        <a class="ib-card rv" style="--i:1;--bg:#173540;--fit:cover;--pos:center 45%" href="debound-supervision.html">
-          <div class="ib-media" role="img" aria-label="The supervision app, rebuilt with sample data: today's inspections and a request's details on two phones."><span class="ib-num" aria-hidden="true">01</span><img src="assets/ports/ib/debound-c1-sample.webp" width="1800" height="1500" alt="" loading="eager" decoding="async"></div>
-          <div class="ib-body"><div class="ib-text"><h2 class="ib-t">Construction supervision tool</h2><p class="ib-d">Construction PMC: site inspections and checks on a phone</p></div><span class="ib-go">View case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        </a>
-        <a class="ib-card rv" style="--i:2;--bg:#173540;--fit:cover;--pos:center 30%;--pos:center 40%" href="debound-drawing-review.html">
-          <div class="ib-media" role="img" aria-label="The Debound logo on a desktop monitor."><span class="ib-num" aria-hidden="true">02</span><img src="assets/ports/ib/debound-c2.webp" width="1294" height="639" alt="" loading="eager" decoding="async"></div>
-          <div class="ib-body"><div class="ib-text"><h2 class="ib-t">Drawing review and management</h2><p class="ib-d">Construction PMC: drawings reviewed on desktop</p></div><span class="ib-go">View case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        </a>
+      <div class="bento bento--db">
+        <a class="card scard rv" style="--i:1" href="debound-supervision.html" aria-label="Construction Supervision: the site engineer's home screen on a phone, rebuilt with sample data. View the case study."><span class="scard__pill">Construction Supervision</span><span class="scard__sub">Site inspections from the field</span><span class="scard__art scard__art--bleed s-field"><img class="s-phone" src="assets/ports/ib/debound-art-field.webp" width="568" height="1230" alt="" loading="eager" decoding="async"></span><span class="card__go" aria-hidden="true">View case study</span></a>
+        <a class="card scard rv" style="--i:2" href="debound-drawing-review.html" aria-label="Drawing Review: the team leader's review queue on a laptop, rebuilt with sample data. View the case study."><span class="scard__pill">Drawing Review</span><span class="scard__sub">Every drawing approval in one place</span><span class="scard__art"><img class="s-lap" src="assets/ports/ib/debound-art-review.webp" width="1400" height="914" alt="" loading="eager" decoding="async"></span><span class="card__go" aria-hidden="true">View case study</span></a>
       </div>
     </div>
   </main>
   <script>
     // let the cards rise in once the page has painted
-    requestAnimationFrame(function () { requestAnimationFrame(function () { document.querySelector(".ib").classList.add("is-in"); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.querySelector(".port").classList.add("is-in"); }); });
   </script>
 </body>
 </html>

@@ -1,153 +1,38 @@
 /*
- * Island pages: what opens when an island on the map is clicked.
- * Every island uses the same parts: the blue waves, a typographic header and glass cards in a bento grid.
- * The whole grid fits one screen (no page scroll), on phones too.
+ * Island bento cards built in HTML, drawn to match the original DOD · DTU cards from the PDF:
+ * a warm cream glass card on the sand page, a pale pill with the project name, one line under it,
+ * and the device art filling the rest. Used next to port.css (the page, the grid and the one-screen sizing).
+ * Sizes are in cqi so the card scales exactly like the picture cards: 1cqi = 1% of the card's width.
  *
- * Card: a.ib-card (or div.ib-card when there is no case study yet)
- *   .ib-media  picture window (img fills it; add .ib-media--art for cut-out art on a tinted glow)
- *   .ib-body   .ib-t title, .ib-d one line, .ib-go button ("View case study", or .ib-go--soon)
- * Grid: .ib-grid plus .ib-grid--1/2/3/4/6 for the number of cards.
+ * <a class="card scard rv" href="…">
+ *   <span class="scard__pill">Name</span><span class="scard__sub">One line</span>
+ *   <span class="scard__art">…imgs…</span><span class="card__go">View case study</span>
+ * </a>
  */
-html:has(.ib), body:has(.ib) { height: 100%; overflow: hidden; }
-body:has(.ib) { margin: 0; background: #04364b; }
-.ib {
-  --top: 112px; --bottom: 28px; --gap: 14px;
-  height: 100vh; height: 100svh; box-sizing: border-box; overflow: hidden;
-  padding: var(--top) 0 var(--bottom);
-  display: flex; flex-direction: column;
-  background: #04364b url("../assets/ports/sea-tile.webp") center top / 1920px auto repeat;
-  color: #fff; font-family: "Poppins", system-ui, sans-serif;
+.scard {
+  container-type: inline-size; box-sizing: border-box; aspect-ratio: 846 / 874;
+  display: flex !important; flex-direction: column; align-items: center; text-align: center;
+  color: #1d1d1b; text-decoration: none; overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 250, 232, .55), transparent 60%),
+    linear-gradient(180deg, #f7e3b3 0%, #f8e5b6 55%, #f1daa6 100%);
+  border: 2px solid rgba(255, 255, 255, .55);
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, .28);
 }
-@media (min-width: 1921px) { .ib { background-size: 100% auto; } }
-.ib-wrap { flex: 1; min-height: 0; width: min(1280px, calc(100% - 48px)); margin: 0 auto; display: flex; flex-direction: column; }
+.scard__pill { margin-top: 7.6cqi; padding: 3.3cqi 7.1cqi; border-radius: 999px; background: #fdf5e1; font: 500 5.7cqi/1.15 "Poppins", sans-serif; color: #111; white-space: nowrap; }
+.scard__sub { margin-top: 3.4cqi; font: 500 4cqi/1.3 "Poppins", sans-serif; color: #111; padding: 0 6cqi; }
+.scard__art { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; padding: 4cqi 5cqi 5cqi; box-sizing: border-box; }
+.scard__art img { display: block; width: auto; height: auto; max-height: 100%; max-width: 66%; object-fit: contain; filter: drop-shadow(0 3cqi 3.5cqi rgba(75, 44, 22, .32)); }
+.scard__art img:not(:only-child) { max-width: 50%; }
+.scard__art img + img { max-width: 42%; max-height: 80%; margin-left: -8%; }
+/* art that runs off the bottom edge, like the phones on the DTU cards */
+.scard__art--bleed { align-items: flex-start; padding-bottom: 0; }
+.scard__art--bleed img { max-height: none; }
+.scard .s-round { border-radius: 50%; }
+.scard .s-sq { border-radius: 22%; }
+.scard .s-phone { border-radius: 6.5cqi; border: 1.6cqi solid #111; background: #000; box-sizing: border-box; filter: drop-shadow(0 3cqi 4cqi rgba(75, 44, 22, .35)); }
 
-/* header: eyebrow, big serif name, one line on the right */
-.ib-head { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; margin-bottom: clamp(14px, 2.4vh, 26px); }
-.ib-head h1 { margin: 0; font: 600 clamp(44px, min(6vw, 9vh), 96px)/.9 "Cormorant", Georgia, serif; letter-spacing: -.01em; }
-.ib-eyebrow { display: block; margin-bottom: 10px; font: 500 12px/1.4 "Poppins", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .82); }
-.ib-head p { margin: 0; max-width: 400px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .85); }
-
-/* the grid takes whatever height is left */
-.ib-grid { flex: 1; min-height: 0; display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
-.ib-grid--1 { grid-template-columns: 1fr; max-width: 980px; width: 100%; margin: 0 auto; max-height: 520px; }
-.ib-grid--2 { grid-template-columns: 1fr 1fr; }
-.ib-grid--3 { grid-template-columns: repeat(3, 1fr); }
-.ib-grid--4 { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
-/* six: a real bento, card widths 5/4/3 then 3/4/5 of 12 */
-.ib-grid--6 { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.ib-grid--6 > :nth-child(1), .ib-grid--6 > :nth-child(6) { grid-column: span 5; }
-.ib-grid--6 > :nth-child(2), .ib-grid--6 > :nth-child(5) { grid-column: span 4; }
-.ib-grid--6 > :nth-child(3), .ib-grid--6 > :nth-child(4) { grid-column: span 3; }
-
-/* glass card */
-.ib-card {
-  position: relative; min-width: 0; min-height: 0; box-sizing: border-box;
-  display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 14px;
-  border-radius: 22px; color: #fff; text-decoration: none; overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .06));
-  border: 1px solid rgba(255, 255, 255, .26);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 36px rgba(255, 255, 255, .05), 0 24px 44px -30px rgba(0, 10, 20, .75);
-  backdrop-filter: blur(16px) saturate(120%); -webkit-backdrop-filter: blur(16px) saturate(120%);
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s ease, box-shadow .35s ease;
-}
-a.ib-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 36px rgba(255, 255, 255, .07), 0 30px 50px -28px rgba(0, 10, 20, .85); }
-a.ib-card:focus-visible { outline: 3px solid #fae4b2; outline-offset: 3px; }
-
-/* picture window */
-.ib-media { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 14px; overflow: hidden; background: var(--bg, #f6e0ae); display: flex; align-items: flex-end; justify-content: center; }
-.ib-media > img { display: block; width: 100%; height: 100%; object-fit: var(--fit, contain); object-position: var(--pos, center bottom); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-a.ib-card:hover .ib-media > img { transform: scale(1.03); }
-/* cut-out art (Noise devices) on a soft glow in the card's accent colour */
-.ib-media--art { align-items: center; gap: 0; padding: 6% 4%; box-sizing: border-box; background: radial-gradient(90% 90% at 50% 55%, color-mix(in srgb, var(--ac, #7fc3d6) 42%, #0b2c3b), #0b2633 72%); }
-.ib-media--art > img { width: auto; height: auto; max-width: 62%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
-.ib-media--art > img + img { max-width: 50%; max-height: 82%; margin-left: -10%; }
-.ib-round { border-radius: 50%; }
-.ib-sq { border-radius: 22%; }
-.ib-phone { border-radius: 22px; border: 5px solid #1b1b1e; box-sizing: border-box; background: #000; filter: none !important; box-shadow: 0 14px 26px -8px rgba(0, 0, 0, .55); }
-
-/* text and the one button */
-.ib-body { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 4px; }
-.ib-text { min-width: 0; }
-.ib-t { margin: 0; font: 600 clamp(22px, 1.9vw, 30px)/1.05 "Cormorant", Georgia, serif; }
-.ib-d { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .82); }
-.ib-go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px 9px 16px; border-radius: 999px; background: #fff; color: #0d2b38; font: 500 13px/1 "Poppins", sans-serif; white-space: nowrap; transition: gap .25s ease, background-color .25s ease; }
-.ib-go svg { width: 15px; height: 15px; }
-a.ib-card:hover .ib-go, a.ib-card:focus-visible .ib-go { gap: 12px; background: #fae4b2; }
-.ib-go--soon { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .45); padding: 8px 14px; }
-/* narrow cards: button under the text */
-.ib-grid--6 > :nth-child(3) .ib-body, .ib-grid--6 > :nth-child(4) .ib-body { flex-direction: column; align-items: flex-start; }
-
-/* one wide card (Ion Group): picture left, words right */
-.ib-grid--1 .ib-card { flex-direction: row; align-items: center; gap: 40px; padding: 28px 40px 28px 28px; }
-.ib-grid--1 .ib-media { flex: 0 0 38%; height: 100%; background: transparent; }
-.ib-grid--1 .ib-body { flex: 1; flex-direction: column; align-items: flex-start; gap: 16px; }
-.ib-grid--1 .ib-t { font-size: clamp(30px, 2.6vw, 40px); }
-.ib-grid--1 .ib-d { font-size: 16px; line-height: 1.6; max-width: 32em; }
-
-/* rise in */
-.ib .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
-.ib.is-in .rv { opacity: 1; transform: none; }
-.ib.is-in a.ib-card.rv:hover { transform: translateY(-4px); transition-delay: 0s; }
-
-/* short laptop screens: tighten */
-@media (max-height: 760px) and (min-width: 761px) {
-  .ib { --top: 100px; --bottom: 18px; --gap: 12px; }
-  .ib-eyebrow { margin-bottom: 6px; }
-  .ib-d { display: none; }
-}
-@media (max-width: 1100px) and (min-width: 761px) {
-  .ib-grid--6 { grid-template-columns: repeat(3, 1fr); }
-  .ib-grid--6 > * { grid-column: auto !important; }
-  .ib-grid--6 .ib-body { flex-direction: column; align-items: flex-start; }
-  .ib-grid--3 .ib-body, .ib-grid--2 .ib-body { flex-direction: column; align-items: flex-start; }
-}
-
-/* phones: still one screen. Six cards go 2 x 3, three go in a column with the picture beside the words */
 @media (max-width: 760px) {
-  .ib { --top: 84px; --bottom: 14px; --gap: 10px; }
-  .ib-wrap { width: calc(100% - 28px); }
-  .ib-head { margin-bottom: 12px; }
-  .ib-head h1 { font-size: clamp(40px, 12vw, 52px); }
-  .ib-eyebrow { font-size: 10px; letter-spacing: .18em; margin-bottom: 6px; }
-  .ib-head p { font-size: 13px; line-height: 1.45; }
-  .ib-card { padding: 8px 8px 10px; gap: 8px; border-radius: 18px; }
-  .ib-media { border-radius: 11px; }
-  .ib-body { flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 2px; }
-  .ib-t { font-size: 20px; }
-  .ib-d { display: none; }
-  .ib-go { padding: 7px 10px 7px 12px; font-size: 11.5px; gap: 6px; }
-  .ib-go svg { width: 13px; height: 13px; }
-  .ib-grid--6 { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  .ib-grid--6 > * { grid-column: auto !important; }
-  .ib-grid--4 { grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); }
-  .ib-grid--3, .ib-grid--2 { grid-template-columns: 1fr; grid-template-rows: repeat(var(--n, 3), minmax(0, 1fr)); }
-  .ib-grid--2 { --n: 2; }
-  .ib-grid--3 .ib-card, .ib-grid--2 .ib-card, .ib-grid--4 .ib-card { flex-direction: row; align-items: stretch; }
-  .ib-grid--3 .ib-media, .ib-grid--2 .ib-media, .ib-grid--4 .ib-media { flex: 0 0 52%; }
-  .ib-grid--3 .ib-body, .ib-grid--2 .ib-body, .ib-grid--4 .ib-body { flex: 1; justify-content: center; padding: 4px 4px 4px 2px; }
-  .ib-grid--3 .ib-d, .ib-grid--2 .ib-d, .ib-grid--4 .ib-d { display: block; font-size: 12px; }
-  .ib-grid--1 { max-height: none; }
-  .ib-grid--1 .ib-card { flex-direction: column; padding: 16px; gap: 12px; }
-  .ib-grid--1 .ib-media { flex: 1 1 auto; height: auto; width: 100%; }
-  .ib-grid--1 .ib-body { flex: none; gap: 10px; }
-  .ib-grid--1 .ib-t { font-size: 28px; }
-  .ib-grid--1 .ib-d { font-size: 14px; }
+  .scard { height: auto !important; width: calc(100vw - 56px); max-height: 100%; border-radius: 16px; align-self: flex-start; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ib .rv { opacity: 1; transform: none; transition: none; }
-  .ib-card, a.ib-card:hover, .ib-media > img { transition: none; transform: none !important; }
-}
-
-/* each island gets its own accent: the eyebrow, a soft glow in every card and the card number */
-.ib-eyebrow { color: color-mix(in srgb, var(--accent, #fae4b2) 78%, #fff); }
-.ib-card::before { content: ""; position: absolute; z-index: -1; right: -18%; bottom: -30%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--ac, var(--accent, #7fc3d6)); opacity: .2; filter: blur(60px); pointer-events: none; transition: opacity .35s ease; }
-.ib-card { isolation: isolate; }
-a.ib-card:hover::before { opacity: .34; }
-.ib-num { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 5px 9px; border-radius: 999px; font: 500 11px/1 "Poppins", sans-serif; letter-spacing: .14em; color: #fff; background: rgba(6, 30, 42, .55); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.ib-grid--1 .ib-num { display: none; }
-@media (max-width: 760px) {
-  .ib-num { top: 6px; left: 6px; padding: 4px 7px; font-size: 9.5px; }
-  .ib-grid--1 .ib-d { display: block; }
-}
-.ib-grid--1 .ib-d { font-size: clamp(15px, 1.2vw, 18px); }
-.ib .ib-grid--1 .ib-d { display: block; }
+.s-cici img { width: 50%; max-width: 50%; }
