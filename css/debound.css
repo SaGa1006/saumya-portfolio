@@ -397,3 +397,102 @@
   .db__vid video { max-width: 260px; }
   .db__pipe { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- v3: the portfolio's own vibe (Dec 2, Keshav) ----------
+ * No blueprint grid, no square corners: a calm night-sea navy, Cormorant titles and Poppins text
+ * like the rest of the site, soft rounded cards and pill buttons.
+ */
+.db {
+  --f-head: "Cormorant", Georgia, serif; --f-mono: "Poppins", sans-serif; --f-body: "Poppins", sans-serif;
+  --rule: rgba(190, 215, 235, .16); --rule2: rgba(190, 215, 235, .08);
+  --r: 22px; --r-sm: 14px;
+  font: 400 16px/1.7 var(--f-body);
+  background:
+    radial-gradient(70% 50% at 85% 0%, rgba(245, 197, 66, .10), transparent 70%),
+    radial-gradient(60% 40% at 0% 40%, rgba(90, 150, 200, .12), transparent 70%),
+    linear-gradient(180deg, #0f2638 0%, #0b1d2b 100%);
+}
+.db--red { background:
+    radial-gradient(70% 50% at 85% 0%, rgba(255, 107, 91, .10), transparent 70%),
+    radial-gradient(60% 40% at 0% 40%, rgba(90, 150, 200, .12), transparent 70%),
+    linear-gradient(180deg, #0f2638 0%, #0b1d2b 100%); }
+.db__sheet { border-radius: 32px; border-color: var(--rule); background: rgba(10, 28, 42, .55); backdrop-filter: none; overflow: clip; }
+.db__sheet::before, .db__sheet::after, .db__card::before { display: none; }
+.db__back { font: 500 14px/1 var(--f-body); letter-spacing: 0; text-transform: none; }
+.db__dwg { font: 500 13px/1.3 var(--f-body); letter-spacing: 0; text-transform: none; }
+.db__kicker span { border-radius: 999px; padding: 5px 14px; font: 500 12px/1.4 var(--f-body); letter-spacing: .02em; text-transform: none; }
+.db__title { font: 700 clamp(52px, 6vw, 96px)/.95 var(--f-head); letter-spacing: -.01em; }
+.db__title em { font: italic 500 clamp(24px, 2.2vw, 34px)/1.25 var(--f-head); }
+.db__go { clip-path: none; border-radius: 999px; padding: 14px 26px; font: 600 14px/1 var(--f-body); letter-spacing: .01em; text-transform: none; }
+.db__sum { border-radius: var(--r); overflow: hidden; background: rgba(255, 255, 255, .03); }
+.db__sum dt, .db__tb dt { font: 500 12px/1.3 var(--f-body); letter-spacing: .06em; }
+.db__sum dd { font: 400 15px/1.55 var(--f-body); }
+.db__nda { border-radius: var(--r); padding: 18px 24px 18px 64px; background: rgba(255, 255, 255, .04); }
+.db__nda::before { inset: 18px auto auto 22px; width: 26px; height: 26px; border-radius: 50%; background: var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='11' width='12' height='9' rx='2' fill='none' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M9 11V8a3 3 0 0 1 6 0v3' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.db__nda b { font: 600 14px/1 var(--f-body); letter-spacing: 0; text-transform: none; }
+.db__track { margin: 48px clamp(16px, 4vw, 56px) 0; border: 1px solid var(--rule); border-radius: 999px; background: rgba(11, 29, 43, .9); padding: 12px 24px; }
+.db__track a { font: 500 12px/1.2 var(--f-body); letter-spacing: .02em; text-transform: none; }
+.db__stage b { font: 600 clamp(80px, 10vw, 150px)/.8 var(--f-head); -webkit-text-stroke: 0; color: var(--acc); opacity: .9; }
+.db__stage h2 { font: 700 clamp(40px, 4vw, 60px)/1 var(--f-head); }
+.db__stage::after { background: linear-gradient(90deg, var(--acc), transparent 60%); opacity: .6; }
+.db__lbl { font: 600 12px/1.4 var(--f-body); letter-spacing: .08em; }
+.db__lbl i { font-style: normal; }
+.db__h { font: 600 clamp(32px, 3vw, 48px)/1.1 var(--f-head); max-width: 26ch; }
+.db__h3 { font: 600 26px/1.2 var(--f-head); }
+.db__tag { border-radius: 999px; font: 500 11px/1.5 var(--f-body); }
+.db__card { border-radius: var(--r); background: rgba(255, 255, 255, .04); }
+.db__card h3 { font: 600 24px/1.2 var(--f-head); }
+.db__card small { font: 600 11px/1.3 var(--f-body); letter-spacing: .08em; }
+.db__wire { background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 10px); }
+.db__legend { border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
+.db__legend dt { border-radius: var(--r-sm); font: 600 13px/1 var(--f-body); }
+.db__legend dd b { font: 600 20px/1.25 var(--f-head); }
+.db__fig img { border-radius: var(--r); }
+.db__fig figcaption { font: 400 13px/1.5 var(--f-body); letter-spacing: 0; }
+.db__pass { border-radius: var(--r); }
+.db__pass header h3 { font: 700 22px/1.15 var(--f-head); }
+.db__pass header p, .db__pass dt { font-family: var(--f-body); letter-spacing: .04em; }
+.db__pass header span { border-radius: 50%; font-family: var(--f-body); }
+.db__pass::after { display: none; }
+.db__pass blockquote { font-family: var(--f-head); font-size: 19px; }
+.db__problem { border-radius: var(--r); border-left: 0; box-shadow: inset 4px 0 0 var(--acc); font: 500 clamp(24px, 2.3vw, 34px)/1.3 var(--f-head); }
+.db__hmw li { border-radius: var(--r); border-style: solid; border-color: var(--rule); background: rgba(255, 255, 255, .03); }
+.db__hmw li b { font: 600 12px/1 var(--f-body); }
+.db__spec { border: 1px solid var(--rule); border-radius: var(--r); padding: 0 24px; }
+.db__spec div:last-child { border-bottom: 0; }
+.db__spec dt { font: 600 13px/1 var(--f-body); }
+.db__spec dd:first-of-type { font: 600 22px/1.25 var(--f-head); }
+.db__keys li { border-radius: 999px; }
+.db__loop li { border-radius: 999px; font: 500 13px/1 var(--f-body); }
+.db__table { border-radius: var(--r); }
+.db__table th { font: 600 12px/1.3 var(--f-body); letter-spacing: .04em; }
+.db__cta { border-radius: 28px; }
+.db__cta h2 { font: 700 clamp(34px, 3.4vw, 54px)/1.05 var(--f-head); }
+.db__stamp { border-radius: 12px; font-family: var(--f-body); }
+.db__vid video { border-radius: var(--r); }
+.db__appr figure { border-radius: var(--r); }
+.db__appr figcaption { font: 600 22px/1.25 var(--f-head); }
+.db__appr figcaption span { font: 600 11px/1.3 var(--f-body); letter-spacing: .06em; }
+.wf { border-radius: 12px; font-family: var(--f-body); }
+.db__quotes blockquote { border-radius: var(--r); font: 500 22px/1.45 var(--f-head); }
+.db__quotes cite { font: 500 12px/1.4 var(--f-body); letter-spacing: .06em; }
+.db__ship div { border-radius: var(--r); border-top: 0; box-shadow: inset 0 3px 0 var(--acc); }
+.db__ship strong { font: 700 clamp(30px, 3vw, 44px)/1.05 var(--f-head); }
+.db__ba > div { border-radius: var(--r); }
+.db__ba h3 { font: 600 12px/1.3 var(--f-body); letter-spacing: .06em; }
+.db__mail p { border-radius: 12px; }
+.db__mail p span, .db__rec li span { font-family: var(--f-body); }
+.db__rec header { font: 600 20px/1.3 var(--f-head); }
+.db__rec header span { border-radius: 999px; font-family: var(--f-body); }
+.db__rec li b { border-radius: 8px; font-family: var(--f-body); }
+.db__flow { border-radius: var(--r); }
+.db__pipe li { border-radius: var(--r-sm); }
+.db__pipe li::before { font-family: var(--f-body); }
+.ds__box { border-radius: var(--r); }
+.ds__box h3, .ds__sw div, .ds__type small { font-family: var(--f-body); letter-spacing: .04em; }
+.ds__comp { border-radius: var(--r); }
+.dbx-pair figcaption b, .dbx-web figcaption b { font: 600 22px/1.25 var(--f-head); }
+.dbx-pair figcaption b i, .dbx-web figcaption b i { font-family: var(--f-body); }
+.uiw { border-radius: 18px; }
+.mk__notes li::before { font-family: var(--f-body); }
+@media (max-width: 760px) { .db__track { border-radius: 24px; margin-inline: 12px; } .db__nda { padding-left: 58px; } .db__nda::before { width: 24px; } }
