@@ -10,7 +10,7 @@
  * </a>
  */
 .scard {
-  container-type: inline-size; box-sizing: border-box; aspect-ratio: 846 / 874;
+  container-type: inline-size; box-sizing: border-box; aspect-ratio: 100 / 90;
   display: flex !important; flex-direction: column; align-items: center; text-align: center;
   color: #1d1d1b; text-decoration: none; overflow: hidden;
   background:
@@ -19,8 +19,9 @@
   border: 2px solid rgba(255, 255, 255, .55);
   box-shadow: inset 0 0 24px rgba(255, 255, 255, .28);
 }
-.scard__pill { margin-top: 7.6cqi; padding: 3.3cqi 7.1cqi; border-radius: 999px; background: #fdf5e1; font: 500 5.7cqi/1.15 "Poppins", sans-serif; color: #111; white-space: nowrap; }
-.scard__sub { margin-top: 3.4cqi; font: 500 4cqi/1.3 "Poppins", sans-serif; color: #111; padding: 0 6cqi; }
+/* the pill and the line under it are the same size on every island card, whatever the card width */
+.scard__pill { flex: none; margin-top: clamp(14px, 1.7vw, 30px); padding: clamp(7px, .6vw, 11px) clamp(16px, 1.5vw, 28px); border-radius: 999px; background: #fdf5e1; font: 500 clamp(16px, 1.35vw, 24px)/1.2 "Poppins", sans-serif; color: #111; white-space: nowrap; }
+.scard__sub { flex: none; margin-top: clamp(8px, .8vw, 14px); font: 500 clamp(12px, .95vw, 17px)/1.35 "Poppins", sans-serif; color: #111; padding: 0 16px; }
 .scard__art { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; padding: 4cqi 5cqi 5cqi; box-sizing: border-box; }
 .scard__art img { display: block; width: auto; height: auto; max-height: 100%; max-width: 66%; object-fit: contain; filter: drop-shadow(0 3cqi 3.5cqi rgba(75, 44, 22, .32)); }
 .scard__art img:not(:only-child) { max-width: 50%; }
@@ -36,3 +37,26 @@
   .scard { height: auto !important; width: calc(100vw - 56px); max-height: 100%; border-radius: 16px; align-self: flex-start; }
 }
 .s-cici img { width: 50%; max-width: 50%; }
+
+/* art cut from the original PDF cards (DTU): full card width, running off the bottom edge like the PDF, fading in at the top */
+.scard__art--pdf { padding: 0; align-items: flex-start; overflow: hidden; margin-top: 2%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%); }
+.scard__art--pdf img { width: 100%; max-width: 100% !important; max-height: none; margin: 0 !important; filter: none; flex: none; }
+
+/* round watch screens shown on a watch: bezel, crown and strap */
+.scard__art .s-watch { position: relative; flex: none; display: block; width: 44%; aspect-ratio: 1; }
+.scard__art .s-watch:only-child { width: 46%; }
+.scard__art:has(.s-watch) { overflow: hidden; }
+.scard__art .s-watch + .s-watch { width: 38%; margin-left: -4%; }
+.scard__art img + .s-watch, .scard__art .s-watch + img { margin-left: -6%; }
+.s-watch::before { content: ""; position: absolute; left: 22%; right: 22%; top: -26%; bottom: -26%; border-radius: 26% / 10%;
+  background: linear-gradient(180deg, rgba(42, 46, 53, 0) 0%, #2a2e35 14%, #17191d 34%, #17191d 66%, #2a2e35 86%, rgba(42, 46, 53, 0) 100%); }
+.s-watch::after { content: ""; position: absolute; z-index: 2; right: -9%; top: 40%; width: 5.5%; height: 18%; border-radius: 2px 5px 5px 2px; background: linear-gradient(90deg, #3a3f47, #6b717b 60%, #3a3f47); }
+.scard__art .s-watch img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; max-width: none !important; max-height: none; margin: 0 !important; object-fit: cover; border-radius: 50%;
+  box-shadow: 0 0 0 1.5cqi #0d0e11, 0 0 0 1.85cqi #4a4f57, 0 0 0 2.05cqi #1b1d22, 0 3cqi 4cqi 1cqi rgba(75, 44, 22, .35); filter: none; }
+
+/* a plain phone for work still to come (BharatPe), drawn like the PDF: black frame, light empty screen */
+.s-blank { position: relative; display: block; height: 92%; aspect-ratio: 9 / 18.6; box-sizing: border-box; border: 2.2cqi solid #0d0d0d; border-radius: 9cqi; background: #ebecea;
+  box-shadow: 0 0 0 .5cqi #2a2a2a, 0 3cqi 5cqi rgba(75, 44, 22, .3); }
+.s-blank i { position: absolute; top: 0; left: 0; right: 0; height: 7%; padding: 0 7%; display: flex; align-items: center; border-radius: 7cqi 7cqi 0 0; background: #fff; font: 600 2.4cqi/1 "Poppins", sans-serif; font-style: normal; color: #111; }
+.s-blank i::after { content: ""; margin-left: auto; width: 12%; height: 32%; border-radius: 2px; background: linear-gradient(90deg, #111 0 30%, transparent 30% 40%, #111 40% 70%, transparent 70% 80%, #111 80%); }
