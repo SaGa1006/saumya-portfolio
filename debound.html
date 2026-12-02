@@ -13,14 +13,9 @@
   <link rel="stylesheet" href="css/port.css">
   <link rel="stylesheet" href="css/island.css">
   <style>
-    /* Debound header over the DTU-style bento: sized in cqw so the page keeps its proportions */
-    .dbh { text-align: center; }
-    .dbh h1 { margin: 0; font: 600 clamp(30px, 3.9cqw, 52px)/1.05 "Cormorant", serif; color: var(--h-ink, #3b2a1a); }
-    .dbh p { margin: .5cqw 0 0; font: 400 clamp(13px, 1.2cqw, 17px)/1.45 "Poppins", sans-serif; color: var(--h-ink, #3b2a1a); }
-    .bento--db { grid-template-columns: 1fr 1fr; gap: 1.9%; margin-top: 1.8cqw; }
+    .bento--db { grid-template-columns: 1fr 1fr; gap: 1.9%; }
     .scard .s-lap { width: 100%; max-width: 100%; filter: drop-shadow(0 2cqi 3cqi rgba(75, 44, 22, .28)); }
     .s-field img { width: 46%; max-width: 46%; }
-    @media (max-width: 760px) { .dbh { padding: 0 16px; } .dbh p { margin-top: 6px; } }
   </style>
 </head>
 <body>
@@ -37,12 +32,9 @@
     <a class="cta" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Get in Touch<span class="sr-only">: book a 30 minute call (opens in a new tab)</span></a>
   </header>
 
-  <main class="port port--light" style="--r:1.62">
+  <main class="port port--light" style="--r:1.97">
     <div class="port__frame">
-      <div class="dbh rv">
-        <h1>Debound</h1>
-        <p>UI/UX design intern, May to Sept 2024. Both products shipped. They are under NDA, so the case studies use rebuilt screens with sample data.</p>
-      </div>
+      <div class="port__top rv"><a class="port__back" href="/#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back<span class="sr-only"> to the map</span></a><h1 class="port__h">Debound</h1><p class="port__desc">Two shipped tools for construction teams: site supervision and drawing review.</p><p class="port__meta"><span><span class="sr-only">Time frame: </span>May to Sept 2024</span><span><span class="sr-only">Role: </span>UI/UX design intern</span></p></div>
       <div class="bento bento--db">
         <a class="card scard rv" style="--i:1" href="debound-supervision.html" aria-label="Construction Supervision: the site engineer's home screen on a phone, rebuilt with sample data. View the case study."><span class="scard__pill">Construction Supervision</span><span class="scard__sub">Site inspections from the field</span><span class="scard__art scard__art--bleed s-field"><img class="s-phone" src="assets/ports/ib/debound-art-field.webp" width="568" height="1230" alt="" loading="eager" decoding="async"></span><span class="card__go" aria-hidden="true">View case study</span></a>
         <a class="card scard rv" style="--i:2" href="debound-drawing-review.html" aria-label="Drawing Review: the team leader's review queue on a laptop, rebuilt with sample data. View the case study."><span class="scard__pill">Drawing Review</span><span class="scard__sub">Every drawing approval in one place</span><span class="scard__art"><img class="s-lap" src="assets/ports/ib/debound-art-review.webp" width="1400" height="914" alt="" loading="eager" decoding="async"></span><span class="card__go" aria-hidden="true">View case study</span></a>
