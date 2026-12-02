@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing Review for PMCs · Saumya Garg</title>
+  <meta name="description" content="A web tool for submitting, reviewing and tracking construction drawings between contractors and consultants: one record per drawing, every revision stacked, every comment on the sheet. A UX case study by Saumya Garg at Debound, shared within NDA limits.">
+  <meta name="theme-color" content="#0b1f2d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/port.css">
+  <link rel="stylesheet" href="css/debound.css">
+</head>
+<body class="db-page">
+  <header class="nav">
+    <a class="nav__brand" href="/" aria-label="Uxban.SaGa, home"><img src="assets/hero/wordmark.webp" width="294" height="45" alt=""></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#my-lens">My Lens</a></li>
+        <li><a href="off-the-map.html">Off the Map</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Get in Touch<span class="sr-only">: book a 30 minute call (opens in a new tab)</span></a>
+  </header>
+
+  <main class="db db--red">
+    <div class="db__bar">
+      <a class="db__back" href="debound.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Debound</a>
+      <p class="db__dwg">Case file DB-02 · Rev. C</p>
+    </div>
+
+    <article class="db__sheet">
+      <div class="db__in">
+        <header class="db__hero">
+          <div>
+            <p class="db__kicker"><span>Debound</span><span>B2B SaaS</span><span>Web app</span></p>
+            <h1 class="db__title">Drawing Review<em>Every revision, one record, comments on the sheet</em></h1>
+            <p class="db__lede">Before a contractor builds anything, its drawings have to be checked and approved by the consultant's design team. That review usually runs on email: heavy attachments, comments in letters, and revisions nobody can line up. I designed a web tool where a drawing is submitted once, reviewed on the sheet itself, and every revision stacks on the same record until it's approved.</p>
+            <a class="db__go" href="#empathize">Read the case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="db__heroart">
+            <div class="mk mk__desk" role="img" aria-label="An abstract sketch of the drawing viewer: a drawing sheet with a red revision cloud and numbered comments, and a side panel with revision tabs, comments and approve or return buttons.">
+              <div class="mk__top"><span></span><span></span><span></span></div>
+              <div class="mk__viewer">
+                <div class="mk__canvas">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <g fill="none" stroke="#9fb3c4" stroke-width="1.4">
+                      <rect x="60" y="40" width="280" height="200"/>
+                      <path d="M60 120h170M230 40v200M230 170h110M150 120v120"/>
+                      <path d="M100 120a30 30 0 0 1 30-30" stroke-dasharray="3 3"/>
+                      <circle cx="285" cy="95" r="18"/>
+                      <path d="M60 255h280M60 250v10M340 250v10M200 250v10" stroke-width="1"/>
+                    </g>
+                    <rect x="290" y="262" width="90" height="30" fill="none" stroke="#9fb3c4"/>
+                    <path d="M245 150q8-14 22-8q10-12 24-2q14-6 20 8q14 4 8 18q8 12-6 20q-2 14-18 12q-10 10-22 2q-14 6-20-8q-14-4-8-18q-10-12 0-24z" fill="rgba(224,87,63,.08)" stroke="#e0573f" stroke-width="2.4"/>
+                    <circle cx="322" cy="150" r="9" fill="#e0573f"/><text x="322" y="154" font-size="11" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+                    <path d="M118 165h40" stroke="#e0573f" stroke-width="2.4"/>
+                    <circle cx="170" cy="165" r="9" fill="#e0573f"/><text x="170" y="169" font-size="11" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+                  </svg>
+                  <div class="mk__tools"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="mk__panel">
+                  <div class="mk__rev"><span>R0</span><span>R1</span><span>R2</span></div>
+                  <div class="mk__bar mk__bar--h" style="width:80%"></div>
+                  <div class="mk__cmt"><b>1</b><div style="display:grid;gap:5px"><i></i><i style="width:70%"></i></div></div>
+                  <div class="mk__cmt"><b>2</b><div style="display:grid;gap:5px"><i></i><i style="width:55%"></i></div></div>
+                  <div class="mk__check"><u class="on"></u><i></i></div>
+                  <div class="mk__check"><u></u><i style="width:70%"></i></div>
+                  <div class="mk__decide"><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <dl class="db__tb">
+          <div><dt>Users</dt><dd>Contractors, team leaders, design reviewers</dd></div>
+          <div><dt>Platform</dt><dd>Web app, desktop first</dd></div>
+          <div><dt>Domain</dt><dd>Public infrastructure in India</dd></div>
+          <div><dt>My role</dt><dd>UX design intern: research, flows, IA, wireframes, UI</dd></div>
+          <div><dt>Team</dt><dd>Debound product team</dd></div>
+        </dl>
+
+        <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, drawings, real screens, user flows and review rules stay private. The sketches here are abstract redraws that show layout and hierarchy, not the product. <a href="#walkthrough">Book a private walkthrough</a> to see the real work.</p>
+      </div>
+
+      <nav class="db__track" aria-label="Design process">
+        <ol>
+          <li><a href="#empathize"><span>01</span>Empathize</a></li>
+          <li><a href="#define"><span>02</span>Define</a></li>
+          <li><a href="#ideate"><span>03</span>Ideate</a></li>
+          <li><a href="#prototype"><span>04</span>Prototype</a></li>
+          <li><a href="#test"><span>05</span>Test</a></li>
+        </ol>
+      </nav>
+
+      <div class="db__in">
+        <!-- ================= 1. EMPATHIZE ================= -->
+        <div class="db__stage" id="empathize">
+          <b aria-hidden="true">01</b>
+          <h2>Empathize</h2>
+          <p>Following one drawing from the contractor's desk to an approval stamp, and counting the emails on the way.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-eco">
+          <p class="db__lbl"><i>1.1</i>Who touches a drawing</p>
+          <h2 id="h-eco" class="db__h">A drawing passes through three hands before anyone can build from it</h2>
+          <p class="db__p">The contractor prepares drawings for each part of the works. The consultant's team leader receives them and routes them to the right specialists, who check them against the design and the codes. Comments go back, the contractor revises, and the cycle repeats until the drawing is approved for construction.</p>
+          <div class="db__eco">
+            <div class="db__card"><small>Submits</small><h3>Contractor</h3><p>Prepares and submits drawings, answers comments, and resubmits revisions. Can't build until a drawing is approved.</p></div>
+            <span class="db__wire" aria-hidden="true"></span>
+            <div class="db__card is-us"><small>Routes and decides</small><h3>Team leader</h3><p>Receives every submission, assigns reviewers, sets deadlines, and signs off the final decision.</p></div>
+            <span class="db__wire" aria-hidden="true"></span>
+            <div class="db__card"><small>Checks</small><h3>Design reviewers</h3><p>Specialists for structure, roads, drainage and more. Each checks the part of the drawing that is theirs.</p></div>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-domain">
+          <p class="db__lbl"><i>1.2</i>Domain research · Legend</p>
+          <h2 id="h-domain" class="db__h">The vocabulary of a drawing register</h2>
+          <p class="db__p">I worked through public guidelines on document control and asked the team about every term until I could read a drawing register on my own.</p>
+          <dl class="db__legend">
+            <div><dt>GA</dt><dd><b>General arrangement</b>The overall layout drawing. Detailed drawings for structure, services and finishes hang off it.</dd></div>
+            <div><dt>R0–Rn</dt><dd><b>Revision</b>Each resubmission of the same drawing gets the next revision number. The history matters as much as the latest sheet.</dd></div>
+            <div><dt>DCI</dt><dd><b>Document control index</b>The register of every drawing on a project: its number, revision and status.</dd></div>
+            <div><dt>TL</dt><dd><b>Transmittal letter</b>The formal, numbered letter that goes with every submission and every reply.</dd></div>
+            <div><dt>TAT</dt><dd><b>Turnaround time</b>How long a review is allowed to take. Late reviews hold up the works on site.</dd></div>
+            <div><dt>AFC</dt><dd><b>Approved for construction</b>The status every drawing is working towards. Only then can it go to site.</dd></div>
+          </dl>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-pain">
+          <p class="db__lbl"><i>1.3</i>Pain points</p>
+          <h2 id="h-pain" class="db__h">Where the email trail breaks</h2>
+          <div class="db__grid">
+            <article class="db__card"><small>Files</small><h3>Heavy and scattered</h3><p>Large drawing files travel as attachments and links, so the latest version is whichever email someone found last.</p></article>
+            <article class="db__card"><small>Status</small><h3>Nobody knows where it is</h3><p>Is a drawing with the reviewer, back with the contractor, or approved? Answering that takes a phone call.</p></article>
+            <article class="db__card"><small>Comments</small><h3>Feedback lives off the sheet</h3><p>Comments are typed into letters that point at "the beam near grid C". The contractor has to find it again on the drawing.</p></article>
+            <article class="db__card"><small>Revisions</small><h3>History is lost</h3><p>Each revision arrives as a new thread, so checking whether an old comment was fixed means digging through the inbox.</p></article>
+            <article class="db__card"><small>Deadlines</small><h3>Reviews run late quietly</h3><p>There's no clock on a review, so a late one is noticed only when the site stops.</p></article>
+            <article class="db__card"><small>Paperwork</small><h3>Every reply is a letter</h3><p>Even a small reply needs a formal numbered letter, written by hand each time.</p></article>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-people">
+          <p class="db__lbl"><i>1.4</i>Personas<span class="db__tag">proto-personas</span></p>
+          <h2 id="h-people" class="db__h">Three passes to the same drawing</h2>
+          <div class="db__grid">
+            <article class="db__pass" style="--c:#b0611f">
+              <header><span aria-hidden="true">CS</span><div><h3>The contractor's submitter</h3><p>Contractor · office · web</p></div></header>
+              <blockquote>"Tell me exactly what to fix, and tell me the moment it's approved."</blockquote>
+              <dl>
+                <div><dt>Does</dt><dd>Submits drawings in batches, answers comments, uploads revisions.</dd></div>
+                <div><dt>Needs</dt><dd>A clear status per drawing, comments pinned on the sheet, no retyping.</dd></div>
+              </dl>
+            </article>
+            <article class="db__pass" style="--c:#2f6f98">
+              <header><span aria-hidden="true">TL</span><div><h3>The team leader</h3><p>Consultant · head office · web</p></div></header>
+              <blockquote>"I need to know which reviews are late before the site calls me."</blockquote>
+              <dl>
+                <div><dt>Does</dt><dd>Routes drawings to reviewers, chases deadlines, signs off decisions.</dd></div>
+                <div><dt>Needs</dt><dd>A queue with deadlines, who has what, and one place to decide.</dd></div>
+              </dl>
+            </article>
+            <article class="db__pass" style="--c:#6a4fa3">
+              <header><span aria-hidden="true">DR</span><div><h3>The design reviewer</h3><p>Consultant · specialist · web</p></div></header>
+              <blockquote>"Let me mark it on the drawing, not describe it in a letter."</blockquote>
+              <dl>
+                <div><dt>Does</dt><dd>Checks drawings in their discipline, comments, recommends a decision.</dd></div>
+                <div><dt>Needs</dt><dd>A fast viewer, markup tools, the previous revision side by side.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 2. DEFINE ================= -->
+        <div class="db__stage" id="define">
+          <b aria-hidden="true">02</b>
+          <h2>Define</h2>
+          <p>From a pile of email threads to one question: where is this drawing, and what's left to fix?</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-define">
+          <p class="db__lbl"><i>2.1</i>Problem statement</p>
+          <h2 id="h-define" class="sr-only">Problem statement</h2>
+          <p class="db__problem">Drawing reviews run on email and letters, so status, comments and revision history are scattered, reviews slip without anyone noticing, and work on site waits for approvals.</p>
+          <ul class="db__hmw">
+            <li><b>HMW-01</b>How might we make every drawing's status visible at a glance, to every party, without a phone call?</li>
+            <li><b>HMW-02</b>How might we let reviewers comment on the sheet itself, so the contractor sees exactly what to fix?</li>
+            <li><b>HMW-03</b>How might we keep every revision and its comments together, so nothing fixed or unfixed gets lost?</li>
+          </ul>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-goals">
+          <p class="db__lbl"><i>2.2</i>Design goals · Spec</p>
+          <h2 id="h-goals" class="db__h">What the tool had to promise</h2>
+          <dl class="db__spec">
+            <div><dt>G-01</dt><dd>One record</dd><dd>A drawing is one record from first submission to approval. Revisions stack on it.</dd></div>
+            <div><dt>G-02</dt><dd>On the sheet</dd><dd>Comments are pinned to the spot on the drawing they refer to.</dd></div>
+            <div><dt>G-03</dt><dd>On the clock</dd><dd>Every review has a deadline everyone can see, and late ones surface first.</dd></div>
+            <div><dt>G-04</dt><dd>Letters for free</dd><dd>The formal reply is generated from the review, not written by hand.</dd></div>
+          </dl>
+        </section>
+
+        <!-- ================= 3. IDEATE ================= -->
+        <div class="db__stage" id="ideate">
+          <b aria-hidden="true">03</b>
+          <h2>Ideate</h2>
+          <p>Choosing the model before choosing the screens.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-dec">
+          <p class="db__lbl"><i>3.1</i>Key decisions</p>
+          <h2 id="h-dec" class="db__h">Three choices that shaped everything after</h2>
+          <div class="db__grid">
+            <article class="db__card is-pick"><small>Data model</small><h3>A drawing, not a submission</h3><p>We could have treated each submission as a new item, like an email. Instead each drawing is one record and revisions stack inside it, so history, comments and status live together.</p></article>
+            <article class="db__card is-pick"><small>Workflow</small><h3>Each project sets its own chain</h3><p>Projects route reviews differently. Rather than hard-code one path, a project defines its reviewers and deadlines once, and every drawing follows it.</p></article>
+            <article class="db__card is-pick"><small>Review</small><h3>Compare before you comment</h3><p>Reviewers mostly need to know what changed. The viewer opens the new revision next to the last one, with the open comments carried over to check off.</p></article>
+          </div>
+        </section>
+
+        <section class="db__sec db__split" aria-labelledby="h-princ">
+          <div>
+            <p class="db__lbl"><i>3.2</i>Design principles</p>
+            <h2 id="h-princ" class="db__h">A redline should be as clear as a red pen</h2>
+            <p class="db__p">Reviewers are used to marking paper. The tool had to feel at least that direct.</p>
+          </div>
+          <ul class="db__keys">
+            <li>The sheet is the hero</li><li>Status in one word</li><li>Deadlines are visible</li><li>Never lose a revision</li><li>Fewer letters</li>
+          </ul>
+        </section>
+
+        <!-- ================= 4. PROTOTYPE ================= -->
+        <div class="db__stage" id="prototype">
+          <b aria-hidden="true">04</b>
+          <h2>Prototype</h2>
+          <p>The real screens are under NDA. These abstract redraws show how the tool is organised.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-queue">
+          <p class="db__lbl"><i>4.1</i>Review queue · Team leader</p>
+          <h2 id="h-queue" class="db__h">What's due, and who has it</h2>
+          <div class="mk mk__row mk__row--rev">
+            <ol class="mk__notes">
+              <li><b>Counts by status</b>Received, in review, returned and approved, so the team leader sees the load first.</li>
+              <li><b>Late on top</b>Reviews past their deadline rise to the top of the queue.</li>
+              <li><b>One row per drawing</b>Number, title, revision, reviewer, days left, and a single status pill at the end.</li>
+            </ol>
+            <div class="mk__desk" role="img" aria-label="An abstract review queue: four counters, a filter bar, and rows of drawings ending in coloured status pills, the late ones first.">
+              <div class="mk__top"><span></span><span></span><span></span></div>
+              <div class="mk__app">
+                <div class="mk__side"><span></span><span class="on"></span><span></span><span style="width:70%"></span><span></span></div>
+                <div class="mk__main" style="position:relative">
+                  <span class="mk__pin" style="left:4px;top:4px">1</span>
+                  <div class="mk__mods">
+                    <div class="mk__mod"><i></i><b>18</b><s></s></div>
+                    <div class="mk__mod"><i></i><b>9</b><s></s></div>
+                    <div class="mk__mod"><i></i><b>6</b><s style="background:rgba(224,87,63,.3)"></s></div>
+                    <div class="mk__mod"><i></i><b>41</b><s style="background:rgba(63,178,111,.3)"></s></div>
+                  </div>
+                  <div class="mk__tline"><span></span><span></span><span></span><em></em></div>
+                  <span class="mk__pin" style="left:4px;top:146px">2</span>
+                  <div class="mk__trow" style="--c:rgba(224,87,63,.45)"><i></i><i></i><i></i><i></i><u></u></div>
+                  <div class="mk__trow" style="--c:rgba(224,87,63,.45)"><i></i><i></i><i></i><i></i><u></u></div>
+                  <div class="mk__trow"><i></i><i></i><i></i><i></i><u></u></div>
+                  <div class="mk__trow"><i></i><i></i><i></i><i></i><u></u></div>
+                  <span class="mk__pin" style="right:4px;bottom:24px">3</span>
+                  <div class="mk__trow" style="--c:rgba(63,178,111,.4)"><i></i><i></i><i></i><i></i><u></u></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-viewer">
+          <p class="db__lbl"><i>4.2</i>Drawing viewer · Reviewer</p>
+          <h2 id="h-viewer" class="db__h">Mark it where it is</h2>
+          <div class="mk mk__row mk__row--rev">
+            <ol class="mk__notes">
+              <li><b>Markup tools</b>Cloud, line, text and measure, like a red pen on paper.</li>
+              <li><b>Numbered comments</b>Every mark becomes a numbered comment in the side panel, and the panel jumps back to the mark.</li>
+              <li><b>Revision tabs</b>Switch between revisions, or compare the newest with the last.</li>
+              <li><b>A checklist and a decision</b>The discipline's checklist, then return with comments or recommend approval.</li>
+            </ol>
+            <div class="mk__desk" role="img" aria-label="An abstract drawing viewer: a toolbar, a drawing sheet with a red revision cloud and numbered comments, and a side panel with revision tabs, comments, a checklist and two decision buttons.">
+              <div class="mk__top"><span></span><span></span><span></span></div>
+              <div class="mk__viewer" style="position:relative">
+                <span class="mk__pin" style="left:44px;top:12px">1</span>
+                <div class="mk__canvas">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <g fill="none" stroke="#9fb3c4" stroke-width="1.4">
+                      <rect x="60" y="40" width="280" height="200"/>
+                      <path d="M60 120h170M230 40v200M230 170h110M150 120v120"/>
+                      <path d="M100 120a30 30 0 0 1 30-30" stroke-dasharray="3 3"/>
+                      <circle cx="285" cy="95" r="18"/>
+                      <path d="M60 255h280M60 250v10M340 250v10M200 250v10" stroke-width="1"/>
+                    </g>
+                    <path d="M245 150q8-14 22-8q10-12 24-2q14-6 20 8q14 4 8 18q8 12-6 20q-2 14-18 12q-10 10-22 2q-14 6-20-8q-14-4-8-18q-10-12 0-24z" fill="rgba(224,87,63,.08)" stroke="#e0573f" stroke-width="2.4"/>
+                    <circle cx="322" cy="150" r="9" fill="#e0573f"/><text x="322" y="154" font-size="11" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+                    <path d="M118 165h40" stroke="#e0573f" stroke-width="2.4"/>
+                    <circle cx="170" cy="165" r="9" fill="#e0573f"/><text x="170" y="169" font-size="11" font-family="monospace" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+                  </svg>
+                  <div class="mk__tools"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="mk__panel" style="position:relative">
+                  <span class="mk__pin" style="right:6px;top:8px">3</span>
+                  <div class="mk__rev"><span>R0</span><span>R1</span><span>R2</span></div>
+                  <span class="mk__pin" style="right:6px;top:64px">2</span>
+                  <div class="mk__bar mk__bar--h" style="width:70%"></div>
+                  <div class="mk__cmt"><b>1</b><div style="display:grid;gap:5px"><i></i><i style="width:70%"></i></div></div>
+                  <div class="mk__cmt"><b>2</b><div style="display:grid;gap:5px"><i></i><i style="width:55%"></i></div></div>
+                  <span class="mk__pin" style="right:6px;bottom:20px">4</span>
+                  <div class="mk__check"><u class="on"></u><i></i></div>
+                  <div class="mk__check"><u></u><i style="width:70%"></i></div>
+                  <div class="mk__decide"><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-submit">
+          <p class="db__lbl"><i>4.3</i>Submission · Contractor</p>
+          <h2 id="h-submit" class="db__h">Submit once, in three steps</h2>
+          <div class="mk mk__row mk__row--rev">
+            <ol class="mk__notes">
+              <li><b>A short stepper</b>Details, files, review. The contractor always knows how far along they are.</li>
+              <li><b>Fields that fill themselves</b>Drawing number, type and revision come from the register, so nothing is retyped.</li>
+              <li><b>Drop many files</b>Upload a batch of sheets at once. The transmittal letter is created from the submission.</li>
+            </ol>
+            <div class="mk__desk" role="img" aria-label="An abstract submission form: a three-step progress bar, a few form fields, and a large drop area for files.">
+              <div class="mk__top"><span></span><span></span><span></span></div>
+              <div class="mk__main" style="position:relative;padding:22px 28px 28px">
+                <span class="mk__pin" style="left:4px;top:4px">1</span>
+                <div class="mk__steps"><span class="on"></span><i></i><span class="on"></span><i></i><span></span></div>
+                <div class="mk__bar mk__bar--h" style="width:40%;margin-top:8px"></div>
+                <span class="mk__pin" style="right:4px;top:84px">2</span>
+                <div class="mk__mods" style="grid-template-columns:1fr 1fr">
+                  <div class="mk__field"><i></i><s></s></div>
+                  <div class="mk__field"><i></i><s></s></div>
+                  <div class="mk__field"><i></i><s></s></div>
+                  <div class="mk__field"><i></i><s></s></div>
+                </div>
+                <span class="mk__pin" style="right:4px;bottom:70px">3</span>
+                <div class="mk__drop"></div>
+                <div class="mk__big" style="grid-template-columns:120px 120px;justify-content:end;padding:0"><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-life">
+          <p class="db__lbl"><i>4.4</i>The life of one drawing</p>
+          <h2 id="h-life" class="db__h">One record, from R0 to approved</h2>
+          <ol class="db__loop" aria-label="Life of a drawing">
+            <li>R0 submitted</li><li class="to" aria-hidden="true"></li>
+            <li>Routed to reviewers</li><li class="to" aria-hidden="true"></li>
+            <li class="is-bad">Returned with comments</li><li class="to" aria-hidden="true"></li>
+            <li>R1 resubmitted</li><li class="to" aria-hidden="true"></li>
+            <li>Old comments checked off</li><li class="to" aria-hidden="true"></li>
+            <li class="is-ok">Approved for construction</li>
+          </ol>
+        </section>
+
+        <!-- ================= 5. TEST ================= -->
+        <div class="db__stage" id="test">
+          <b aria-hidden="true">05</b>
+          <h2>Test</h2>
+          <p>Walking reviewers through the model, and what success would mean.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-val">
+          <p class="db__lbl"><i>5.1</i>How we validated</p>
+          <h2 id="h-val" class="db__h">The model was reviewed before the screens were</h2>
+          <p class="db__p">The review chain, the statuses and the screen layouts went to the client's team for feedback in rounds, with open questions taken back each time. Their answers decided how projects set up their own review chains.</p>
+          <h3 class="db__h3">What success looks like<span class="db__tag">design targets</span></h3>
+          <div class="db__table">
+            <table>
+              <thead><tr><th scope="col">Task</th><th scope="col">Who</th><th scope="col">Success looks like</th></tr></thead>
+              <tbody>
+                <tr><td>Submit a batch of drawings</td><td>Contractor</td><td>One upload, letter generated, no retyping</td></tr>
+                <tr><td>Find out where a drawing is</td><td>Anyone</td><td>One status on the record, no phone call</td></tr>
+                <tr><td>Comment on a detail</td><td>Reviewer</td><td>Marked on the sheet, numbered, linked to the panel</td></tr>
+                <tr><td>Check a resubmission</td><td>Reviewer</td><td>Old comments carried over, compared with the last revision</td></tr>
+                <tr><td>Spot late reviews</td><td>Team leader</td><td>They're at the top of the queue</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="db__h3">What I learned</h3>
+          <ul class="db__list">
+            <li>History is a feature. In regulated work, being able to show what changed and when matters as much as the latest version.</li>
+            <li>Respect the paper habit. The red pen and the formal letter exist for good reasons; the tool earns trust by keeping them, not replacing them.</li>
+            <li>Configuration beats customisation. Letting each project set its own chain kept one product working for very different teams.</li>
+          </ul>
+        </section>
+
+        <section class="db__cta" id="walkthrough" aria-labelledby="h-walk">
+          <span class="db__stamp" aria-hidden="true">NDA</span>
+          <div>
+            <p class="db__lbl">Private walkthrough</p>
+            <h2 id="h-walk">Want to see the real screens?</h2>
+            <p>The flows, review chains and high-fidelity designs for the drawing tool are under NDA. I'm happy to walk you through them on a private call.</p>
+          </div>
+          <a class="db__go" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a walkthrough<span class="sr-only"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <script src="js/debound.js" defer></script>
+</body>
+</html>
