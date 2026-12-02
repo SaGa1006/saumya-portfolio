@@ -52,3 +52,114 @@
 .dc .ec__heroimg img { border-radius: 12px; background: #fff; filter: none; box-shadow: 0 30px 50px -28px rgba(75, 44, 22, .55); }
 .dc .ec__split .ec__flow { grid-template-columns: 1fr 1fr; }
 @media (max-width: 760px) { .dc .ec__split .ec__flow { grid-template-columns: 1fr; } }
+
+/* ---------- NDA-safe version: banner, glossary, abstract mock-ups, walkthrough CTA ---------- */
+.dc__nda { display: flex; gap: 16px; align-items: flex-start; margin: 0; padding: 20px 24px; border-radius: 14px; background: #1b3e55; color: #f3e6cc; font: 400 15px/1.55 "Poppins", sans-serif; }
+.dc__nda svg { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+.dc__nda b { color: #fff; font-weight: 600; }
+.dc__nda a { color: #f9d98a; }
+.ec__hero .dc__nda { grid-column: 1 / -1; }
+
+.dc__gloss { margin: var(--gap-content) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dc__gloss div { padding: 20px 24px; border-radius: 14px; background: #fffaef; box-shadow: 0 16px 32px -24px rgba(75, 44, 22, .5); }
+.dc__gloss dt { font: var(--t-h3); font-size: clamp(22px, 1.6vw, 28px); color: var(--h-ink); }
+.dc__gloss dt small { display: block; font: 500 12px/1.4 "Poppins", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #8a5a2b; }
+.dc__gloss dd { margin: 8px 0 0; font: 400 15px/1.5 "Poppins", sans-serif; }
+
+/* abstract mock-ups: layout and hierarchy only, no real content */
+.mk { --ink: #26445a; --line: #d9cdb8; --soft: #efe6d5; --chip: #e7dcc8; --ok: #6fbf86; --warn: #e9a23b; --bad: #d8674c; }
+.mk__row { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: var(--gap-content); }
+.mk__row--rev { grid-template-columns: 1fr auto; }
+.mk__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: n; }
+.mk__notes li { position: relative; padding-left: 44px; font: 400 15px/1.55 "Poppins", sans-serif; counter-increment: n; }
+.mk__notes li::before { content: counter(n); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 13px/1 "Poppins", sans-serif; }
+.mk__notes b { display: block; font: 600 16px/1.4 "Poppins", sans-serif; color: var(--h-ink); }
+.mk__pin { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 12px/1 "Poppins", sans-serif; box-shadow: 0 0 0 3px #fffcf6; z-index: 2; }
+
+.mk__phone { position: relative; width: 260px; padding: 14px; border-radius: 36px; background: #1d2a33; box-shadow: 0 30px 50px -24px rgba(29, 42, 51, .6); }
+.mk__screen { position: relative; height: 520px; border-radius: 24px; background: #fbf8f2; overflow: hidden; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+.mk__bar { height: 10px; border-radius: 6px; background: var(--line); }
+.mk__bar--h { height: 14px; width: 60%; background: var(--ink); opacity: .85; }
+.mk__kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mk__kpi { padding: 10px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); display: grid; gap: 6px; }
+.mk__kpi i { display: block; height: 14px; width: 50%; border-radius: 4px; background: var(--ink); }
+.mk__kpi s { display: block; height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--ok) 70%, var(--soft) 0); text-decoration: none; }
+.mk__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 10px; background: var(--soft); }
+.mk__tabs span { height: 22px; border-radius: 7px; }
+.mk__tabs span:first-child { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.mk__chips { display: flex; gap: 6px; }
+.mk__chips span { height: 18px; flex: 1; border-radius: 999px; background: var(--chip); }
+.mk__card { display: grid; grid-template-columns: 4px 1fr 12px; gap: 10px; align-items: center; padding: 12px 10px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); }
+.mk__card::before { content: ""; align-self: stretch; border-radius: 4px; background: var(--c, var(--warn)); }
+.mk__card div { display: grid; gap: 6px; }
+.mk__card div i { height: 9px; border-radius: 5px; background: var(--ink); opacity: .8; width: 80%; }
+.mk__card div i + i { opacity: .3; width: 55%; }
+.mk__card b { width: 8px; height: 8px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
+.mk__fab { position: absolute; right: 18px; bottom: 74px; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); box-shadow: 0 8px 16px -6px rgba(38, 68, 90, .7); display: grid; place-items: center; color: #fff; font: 400 28px/1 "Poppins", sans-serif; }
+.mk__nav { margin-top: auto; margin-inline: -14px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 18px 18px; border-top: 1.5px solid var(--line); background: #fff; }
+.mk__nav span { justify-self: center; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--line); }
+.mk__nav span:first-child { border-color: var(--ink); background: var(--ink); }
+.mk__big { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 18px; }
+.mk__big span { height: 48px; border-radius: 12px; border: 2px solid var(--ink); }
+.mk__big span + span { background: var(--ink); }
+.mk__check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; }
+.mk__check u { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); }
+.mk__check u.is-on { background: var(--ok); border-color: var(--ok); }
+.mk__check i { height: 10px; border-radius: 5px; background: var(--line); }
+.mk__photo { height: 96px; border-radius: 12px; border: 2px dashed var(--line); display: grid; place-items: center; }
+.mk__photo::after { content: ""; width: 34px; height: 26px; border-radius: 6px; border: 2.5px solid var(--line); }
+.mk__geo { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(111, 191, 134, .18); }
+.mk__geo::before { content: ""; width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--ok); }
+.mk__geo i { height: 8px; flex: 1; border-radius: 4px; background: var(--ok); opacity: .5; }
+.mk__phones { display: flex; gap: 24px; }
+.mk__phones .mk__phone:nth-child(2) { margin-top: 48px; }
+
+.mk__desk { position: relative; width: min(720px, 100%); border-radius: 14px; background: #fff; box-shadow: 0 30px 50px -24px rgba(29, 42, 51, .45); overflow: hidden; border: 1.5px solid var(--line); }
+.mk__top { display: flex; gap: 6px; padding: 10px 14px; background: var(--soft); }
+.mk__top span { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.mk__app { display: grid; grid-template-columns: 150px 1fr; min-height: 400px; }
+.mk__side { display: grid; align-content: start; gap: 10px; padding: 18px 14px; border-right: 1.5px solid var(--line); background: #fbf8f2; }
+.mk__side span { height: 12px; border-radius: 6px; background: var(--line); }
+.mk__side span.is-on { background: var(--ink); }
+.mk__main { display: grid; align-content: start; gap: 14px; padding: 18px 20px; }
+.mk__mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mk__mod { padding: 12px; border-radius: 10px; border: 1.5px solid var(--line); display: grid; gap: 8px; }
+.mk__mod i { height: 10px; width: 70%; border-radius: 5px; background: var(--ink); opacity: .8; }
+.mk__mod b { font: 600 22px/1 "Poppins", sans-serif; color: var(--ink); }
+.mk__mod s { height: 16px; width: 60%; border-radius: 999px; background: rgba(233, 162, 59, .3); text-decoration: none; }
+.mk__tline { display: flex; gap: 18px; border-bottom: 1.5px solid var(--line); padding-bottom: 8px; }
+.mk__tline span { height: 10px; width: 70px; border-radius: 5px; background: var(--line); }
+.mk__tline span:first-child { background: var(--ink); }
+.mk__tline em { margin-left: auto; height: 24px; width: 120px; border-radius: 8px; background: var(--ink); margin-top: -8px; }
+.mk__trow { display: grid; grid-template-columns: 1.2fr 1fr .8fr 1fr 70px; gap: 14px; align-items: center; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); }
+.mk__trow i { height: 9px; border-radius: 5px; background: var(--line); }
+.mk__trow i:first-child { background: var(--ink); opacity: .7; }
+.mk__trow u { height: 18px; border-radius: 999px; background: var(--c, rgba(233, 162, 59, .35)); }
+
+.dc__cta { margin-top: var(--gap-content); padding: clamp(32px, 4vw, 56px); border-radius: 20px; background: #1b3e55; color: #f3e6cc; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.dc__cta h2 { margin: 0; font: var(--h-font); color: #fff; }
+.dc__cta p { margin: 12px 0 0; font: var(--t-body); font-size: clamp(15px, 1.1vw, 19px); max-width: 56ch; }
+.dc__cta a { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: #f9d98a; color: #1b3e55; font: 600 17px/1 "Poppins", sans-serif; text-decoration: none; white-space: nowrap; transition: transform .2s ease; }
+.dc__cta a:hover, .dc__cta a:focus-visible { transform: translateY(-2px); }
+
+@media (max-width: 1080px) {
+  .mk__row, .mk__row--rev { grid-template-columns: 1fr; justify-items: center; }
+  .mk__row--rev .mk__desk { order: -1; }
+  .dc__gloss { grid-template-columns: 1fr 1fr; }
+  .dc__cta { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .dc__gloss { grid-template-columns: 1fr; }
+  .mk__phones { gap: 12px; }
+  .mk__phone { width: 168px; padding: 9px; border-radius: 26px; }
+  .mk__screen { height: 340px; border-radius: 18px; padding: 12px 9px 0; gap: 7px; }
+  .mk__phones .mk__phone:nth-child(2) { margin-top: 32px; }
+  .mk__fab { width: 36px; height: 36px; right: 12px; bottom: 54px; font-size: 22px; }
+  .mk__nav { margin-inline: -9px; padding: 10px 12px 12px; }
+  .mk__big span { height: 34px; }
+  .mk__app { grid-template-columns: 1fr; }
+  .mk__side { display: none; }
+  .mk__mods { grid-template-columns: 1fr 1fr; }
+  .mk__trow { grid-template-columns: 1.2fr 1fr 60px; }
+  .mk__trow i:nth-child(3), .mk__trow i:nth-child(4) { display: none; }
+}

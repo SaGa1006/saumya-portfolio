@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Construction Supervision for PMCs · Saumya Garg</title>
-  <meta name="description" content="A construction supervision web and mobile app for project management consultants: inspections, RFIs and non-compliances in one loop between site and office. A UX case study by Saumya Garg at Debound.">
+  <meta name="description" content="A field app and web console for construction project management consultants: inspections, requests and non-compliances in one loop between site and office. A UX case study by Saumya Garg at Debound, shared within NDA limits.">
   <meta name="theme-color" content="#fae4b2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,20 +37,43 @@
 
     <header class="ec__hero">
       <div class="ec__herotext">
-        <p class="ec__kicker">Debound · B2B SaaS for construction PMCs · UX case study</p>
+        <p class="ec__kicker">Debound · B2B SaaS · Mobile and web · UX case study</p>
         <h1 class="ec__title">Construction Supervision<span class="ec__sub">One loop between the site and the office</span></h1>
-        <p class="ec__lede">A project management consultant (PMC) is paid to make sure public works are built on time, within cost and at quality. Their proof lives in inspections, RFIs and non-compliance reports that today travel by phone, email and paper. I designed the field app and web console that bring all of it into one traceable loop, tied to the bill of quantities so that every approval also counts as progress.</p>
+        <p class="ec__lede">Public infrastructure is checked by project management consultants: engineers who inspect a contractor's work stage by stage and certify it before money is released. Their evidence travels by phone calls, email and paper. I designed a field app for engineers on site and a web console for the office, so every inspection, request and fix lives in one traceable record.</p>
         <a class="ec__jump" href="#empathize">Read the case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <figure class="ec__heroimg">
-        <img src="assets/cases/debound/sv-pmcapp.webp" width="2000" height="1465" alt="Wireframes of the PMC field app: a home screen with KPI cards, To do, Pending and Done tabs and a list of RFIs, an RFI detail with Navigate to site and Start inspection, a checklist with Take picture, and a New spot inspection menu." fetchpriority="high">
-      </figure>
+      <div class="mk mk__phones" role="img" aria-label="An abstract sketch of the field app: a home screen with progress cards, tabs and a list of due inspections, and an inspection screen with a location check, a checklist, a photo slot and two large buttons.">
+        <div class="mk__phone"><div class="mk__screen">
+          <div class="mk__bar mk__bar--h"></div>
+          <div class="mk__kpis"><div class="mk__kpi"><i></i><s></s></div><div class="mk__kpi"><i></i><s style="background:linear-gradient(90deg,var(--warn) 40%,var(--soft) 0)"></s></div></div>
+          <div class="mk__tabs"><span></span><span></span><span></span></div>
+          <div class="mk__chips"><span></span><span></span><span></span></div>
+          <div class="mk__card" style="--c:var(--bad)"><div><i></i><i></i></div><b></b></div>
+          <div class="mk__card"><div><i></i><i></i></div><b></b></div>
+          <div class="mk__card"><div><i></i><i></i></div><b></b></div>
+          <div class="mk__card" style="--c:var(--ok)"><div><i></i><i></i></div><b></b></div>
+          <span class="mk__fab" aria-hidden="true">+</span>
+          <div class="mk__nav"><span></span><span></span><span></span><span></span></div>
+        </div></div>
+        <div class="mk__phone"><div class="mk__screen">
+          <div class="mk__bar mk__bar--h"></div>
+          <div class="mk__bar" style="width:45%"></div>
+          <div class="mk__geo"><i></i></div>
+          <div class="mk__check"><u class="is-on"></u><i></i></div>
+          <div class="mk__check"><u class="is-on"></u><i style="width:70%"></i></div>
+          <div class="mk__check"><u></u><i style="width:85%"></i></div>
+          <div class="mk__check"><u></u><i style="width:60%"></i></div>
+          <div class="mk__photo"></div>
+          <div class="mk__big"><span></span><span></span></div>
+        </div></div>
+      </div>
+      <p class="dc__nda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Shared within an NDA.</b> The client, projects, real screens, user flows and data model stay private. The sketches here are abstract redraws that show layout and hierarchy, not the product. <a href="#walkthrough">Book a private walkthrough</a> to see the real work.</span></p>
       <ul class="ec__facts">
-        <li><span>Users</span>PMC field engineers, PMC office teams, contractors</li>
-        <li><span>Platforms</span>Field phone app, contractor web and phone, PMC web console</li>
-        <li><span>Domain</span>Government water supply, sewage treatment and drainage works</li>
-        <li><span>My role</span>UX design intern: research, flows, information architecture, wireframes</li>
-        <li><span>Company</span>Debound, building software for a PMC firm</li>
+        <li><span>Users</span>Field engineers, office teams, contractors</li>
+        <li><span>Platforms</span>Field phone app, web console</li>
+        <li><span>Domain</span>Public infrastructure in India</li>
+        <li><span>My role</span>UX design intern: research, flows, information architecture, wireframes, UI</li>
+        <li><span>Team</span>Debound product team</li>
       </ul>
     </header>
 
@@ -71,105 +94,79 @@
 
     <section class="ec__sec" aria-labelledby="h-eco">
       <p class="ec__num">The ecosystem</p>
-      <h2 id="h-eco" class="ec__h2">Three parties, one public project, and the PMC in the middle</h2>
-      <p class="ec__p">A government agency funds the work, a contractor builds it, and the PMC is hired to watch over the contractor on the agency's behalf. Before drawing a single screen I sketched this triangle to understand whose tool this was, and whose trust it had to earn.</p>
+      <h2 id="h-eco" class="ec__h2">Three parties, one public project, and the consultant in the middle</h2>
+      <p class="ec__p">A government body funds the work, a contractor builds it, and a project management consultant (PMC) is hired to check the contractor on the government's behalf. Before drawing a single screen I sketched this triangle to understand whose tool this was, and whose trust it had to earn.</p>
       <ul class="dc__eco">
-        <li><b>Agency</b>The client authority. Releases payments when the PMC certifies that a stage is done. Wants visibility, not more reports.</li>
+        <li><b>Authority</b>Funds the project and releases payments once the consultant certifies the work. Wants visibility, not more reports.</li>
         <li class="dc__arrow" aria-hidden="true">→</li>
-        <li class="is-us"><b>PMC</b>Our user. Inspects quality against drawings and the contract, verifies running bills, raises non-compliances. Measured on time, cost and quality.</li>
+        <li class="is-us"><b>Consultant</b>Our user. Inspects quality, verifies bills and raises non-compliances. Judged on three things: on time, within cost, at quality.</li>
         <li class="dc__arrow" aria-hidden="true">→</li>
-        <li><b>Contractor</b>Builds the works. Requests inspections (RFIs) before moving to the next stage, fixes non-compliances, raises bills.</li>
+        <li><b>Contractor</b>Builds the works, asks for inspections before moving on, fixes what fails, and raises bills.</li>
       </ul>
     </section>
 
-    <section class="ec__sec" aria-labelledby="h-rfp">
-      <p class="ec__num">Secondary research: contracts and RFPs</p>
-      <h2 id="h-rfp" class="ec__h2">Reading the contracts told us what the software actually has to prove</h2>
-      <p class="ec__p">We studied the terms of reference and RFPs for the PMC's water and power programmes. They spell out the PMC's job line by line, and every line is a feature waiting to be designed.</p>
-      <div class="ec__cards3">
-        <article class="ec__card">
-          <h3>Before construction</h3>
-          <p>Review the project report, study the site, build the schedule in MSP or Primavera, check structural and hydraulic designs, and approve drawings (our second product, <a href="debound-drawing-review.html">Drawing Review</a>).</p>
-        </article>
-        <article class="ec__card">
-          <h3>During construction</h3>
-          <p>Inspect quality against drawings, witness lab tests, verify the source of material, raise non-compliances with punitive action, and verify contractors' running bills within seven days.</p>
-        </article>
-        <article class="ec__card">
-          <h3>After construction</h3>
-          <p>Collect geo-referenced as-built drawings, write SOPs and maintenance manuals, inspect every two weeks during the defect liability period, and approve the final bill.</p>
-        </article>
-      </div>
-      <h3 class="ec__h3">What the client said success looks like</h3>
-      <ul class="dc__pains dc__pains--good">
-        <li>Real-time physical and financial progress against the schedule</li>
-        <li>Real-time material inventory across all sites</li>
-        <li>Non-compliance reporting that feeds a vendor quality score</li>
-        <li>Bills verified within 7 days, only on unique, verified items</li>
-        <li>Adherence to the construction supervision SOPs</li>
-        <li>Turnaround times kept during the defect liability period</li>
-      </ul>
-    </section>
-
-    <section class="ec__sec" aria-labelledby="h-life">
-      <p class="ec__num">Mapping the project lifecycle</p>
-      <h2 id="h-life" class="ec__h2">From tender to defect liability, on one board</h2>
-      <p class="ec__p">We mapped a public works project end to end: tendering, drawing review, construction supervision, billing and finance, handover and the defect liability period. For each phase we noted what happens, who approves it, and the dashboard outcome it should produce. Construction supervision turned out to be the busiest phase by far, and the one where most money changes hands.</p>
-      <figure class="dc__wide">
-        <a href="assets/cases/debound/sv-lifecycle-lg.webp" target="_blank" rel="noopener"><img src="assets/cases/debound/sv-lifecycle.webp" width="2000" height="881" alt="The lifecycle map from the FigJam board: tendering, drawing review, construction supervision split into BOQ and milestone modes, billing and finance, hand over and the defect liability period, with yellow dashboard outcome notes and red open questions." loading="lazy" decoding="async"></a>
-        <figcaption>The whole project on one board. Yellow notes are dashboard outcomes, red notes are open questions we took back to the client. <a class="dc__zoom" href="assets/cases/debound/sv-lifecycle-lg.webp" target="_blank" rel="noopener">Open full size</a></figcaption>
-      </figure>
+    <section class="ec__sec" aria-labelledby="h-domain">
+      <p class="ec__num">Domain research</p>
+      <h2 id="h-domain" class="ec__h2">Four words I had to learn before I could design anything</h2>
+      <p class="ec__p">I read public tender documents and industry guidelines, and worked through them with the team until the vocabulary stopped being a wall. These four terms carry the whole product.</p>
+      <dl class="dc__gloss">
+        <div><dt><small>RFI</small>Request for inspection</dt><dd>The contractor asks the consultant to check a finished stage before building on top of it. Nothing moves until it's approved.</dd></div>
+        <div><dt><small>NCR</small>Non-compliance</dt><dd>What the consultant raises when the work doesn't meet the drawings or specs. The contractor fixes it, and it has to be checked again.</dd></div>
+        <div><dt><small>BOQ</small>Bill of quantities</dt><dd>The contract's list of items, quantities and rates. Contractors are paid against it, so progress is measured against it too.</dd></div>
+        <div><dt><small>Spot check</small>Spot inspection</dt><dd>An unannounced inspection the consultant starts on their own, without a request from the contractor.</dd></div>
+        <div><dt><small>Milestone</small>Milestone payment</dt><dd>Some contracts pay by stage of completion instead of item by item, which changes how progress is counted.</dd></div>
+        <div><dt><small>HSE</small>Health, safety, environment</dt><dd>Site safety checks that run alongside the construction stages rather than in sequence.</dd></div>
+      </dl>
     </section>
 
     <section class="ec__sec" aria-labelledby="h-bench">
       <p class="ec__num">Competitive benchmark</p>
-      <h2 id="h-bench" class="ec__h2">What Procore gets right, and why it doesn't fit an Indian PMC</h2>
-      <p class="ec__p">Procore is the reference product for construction management. We went through its RFIs, observations, drawings and analytics to borrow good patterns and spot the gaps.</p>
+      <h2 id="h-bench" class="ec__h2">What Procore gets right, and why it doesn't fit an Indian consultant</h2>
+      <p class="ec__p">Procore is the reference product for construction management. I studied its public product pages and demos to borrow good patterns and spot the gaps.</p>
       <figure class="dc__wide">
-        <img src="assets/cases/debound/sv-benchmark.webp" width="2000" height="960" alt="Four Procore screens: a drawing takeoff tool, the list of Procore tools such as RFIs, Drawings, Submittals and Site Diary, an observation insights dashboard, and an RFI detail page." loading="lazy" decoding="async">
-        <figcaption>Procore's takeoffs, tool catalogue, observation insights and RFI detail.</figcaption>
+        <img src="assets/cases/debound/sv-benchmark.webp" width="2000" height="960" alt="Four public Procore screens: a drawing takeoff tool, the list of Procore tools such as RFIs, Drawings and Site Diary, an observation insights dashboard, and an RFI detail page." loading="lazy" decoding="async">
+        <figcaption>Procore's takeoffs, tool catalogue, observation insights and RFI detail, from its public material.</figcaption>
       </figure>
       <div class="ec__cards3">
         <article class="ec__card">
           <h3>Borrow</h3>
-          <p>An RFI is a record with an owner, a due date and a "ball in court". Analytics that show who is late and why. A clear separation of tools by job.</p>
+          <p>A request is a record with an owner, a due date and someone it's waiting on. Analytics that show who is late and why.</p>
         </article>
         <article class="ec__card">
           <h3>Gap</h3>
-          <p>It's built for a general contractor. Our user is the consultant checking the contractor, and Indian public contracts pay by BOQ items and milestones, not by tasks.</p>
+          <p>It's built for the builder. Our user is the consultant checking the builder, and Indian public contracts pay by BOQ items and milestones, not by tasks.</p>
         </article>
         <article class="ec__card">
           <h3>Gap</h3>
-          <p>Dozens of tools is a lot for a field engineer on a phone in the sun. The RFI tool already used on one of the client's programmes had a bigger flaw: its RFIs weren't linked to the BOQ, so they couldn't show the real progress billing needs.</p>
+          <p>Dozens of tools is a lot for an engineer on a budget phone in the sun. The field side had to be far simpler than the office side.</p>
         </article>
       </div>
     </section>
 
     <section class="ec__sec" aria-labelledby="h-people">
-      <p class="ec__num">Personas <span class="dc__tag">proto-personas, from the roles on our board</span></p>
-      <h2 id="h-people" class="ec__h2">Three people, three devices, one record</h2>
-      <p class="ec__p">The roles and jobs below come from the role and device split on our research board. The quotes are illustrative.</p>
+      <p class="ec__num">Personas <span class="dc__tag">proto-personas</span></p>
+      <h2 id="h-people" class="ec__h2">Three people, two devices, one record</h2>
       <div class="ec__personas ec__personas--3">
         <article class="psn">
           <div class="psn__head">
             <span class="psn__av psn__av--s" aria-hidden="true">FE</span>
-            <div><h3>The field engineer</h3><p>PMC, on site, phone first</p></div>
+            <div><h3>The field engineer</h3><p>Consultant, on site, phone first</p></div>
           </div>
           <blockquote class="psn__q">"Tell me which inspections are due today, and let me finish them standing at the pit."</blockquote>
           <dl class="psn__dl">
-            <div><dt>Does</dt><dd>RFI and spot inspections, re-verifies closed non-compliances, witnesses lab tests, HSE checks.</dd></div>
-            <div><dt>Needs</dt><dd>Drawings for reference on site, checklists, photos, works offline-tolerant, high contrast and big touch targets.</dd></div>
+            <div><dt>Does</dt><dd>Inspections, spot checks, re-checks of fixed non-compliances, safety checks.</dd></div>
+            <div><dt>Needs</dt><dd>Drawings on hand, checklists, photos, large targets that work in sunlight.</dd></div>
           </dl>
         </article>
         <article class="psn">
           <div class="psn__head">
-            <span class="psn__av psn__av--o" aria-hidden="true">PM</span>
-            <div><h3>The PMC office lead</h3><p>Head office, web console</p></div>
+            <span class="psn__av psn__av--o" aria-hidden="true">OL</span>
+            <div><h3>The office lead</h3><p>Consultant, head office, web</p></div>
           </div>
           <blockquote class="psn__q">"I need to see every site from here, and know who is holding things up."</blockquote>
           <dl class="psn__dl">
-            <div><dt>Does</dt><dd>Assigns RFIs to engineers, tracks status, configures the BOQ, milestones and schedule, reports to the agency.</dd></div>
-            <div><dt>Needs</dt><dd>Progress against schedule, pending approvals, open non-compliances, accountability per person.</dd></div>
+            <div><dt>Does</dt><dd>Assigns inspections, tracks status, sets up each project, reports to the authority.</dd></div>
+            <div><dt>Needs</dt><dd>Progress against plan, what's pending, what's overdue, and who owns it.</dd></div>
           </dl>
         </article>
         <article class="psn">
@@ -179,8 +176,8 @@
           </div>
           <blockquote class="psn__q">"I can't pour the next slab until this inspection is approved."</blockquote>
           <dl class="psn__dl">
-            <div><dt>Does</dt><dd>Raises RFIs one at a time or in bulk, resolves non-compliances, submits bills.</dd></div>
-            <div><dt>Needs</dt><dd>Fast RFI raising, a clear status, and to know exactly what to fix.</dd></div>
+            <div><dt>Does</dt><dd>Raises requests one at a time or in bulk, fixes non-compliances.</dd></div>
+            <div><dt>Needs</dt><dd>Fast raising, a clear status, and exactly what to fix.</dd></div>
           </dl>
         </article>
       </div>
@@ -195,33 +192,33 @@
 
     <section class="ec__sec" aria-labelledby="h-define">
       <p class="ec__num">Problem statement</p>
-      <h2 id="h-define" class="ec__h2">PMCs certify progress and quality from scattered calls, emails and paper, so nobody can see real progress, and bills take longer to verify than the contract allows</h2>
+      <h2 id="h-define" class="ec__h2">Consultants certify progress and quality from scattered calls, emails and paper, so nobody can see real progress, and payments wait on paperwork</h2>
       <ul class="ec__hmw">
-        <li><span>How might we</span>link every inspection to the BOQ item or milestone it proves, so approvals add up to progress and billing?</li>
-        <li><span>How might we</span>let a field engineer finish an inspection on site, with checklist, photos and location, in minutes?</li>
-        <li><span>How might we</span>close the loop on non-compliances so nothing is approved until the fix is verified?</li>
+        <li><span>How might we</span>tie every inspection to the work it proves, so approvals add up to progress on their own?</li>
+        <li><span>How might we</span>let an engineer finish an inspection on site, with checklist, photos and location, in minutes?</li>
+        <li><span>How might we</span>close the loop on non-compliances, so nothing counts as done until the fix is checked?</li>
       </ul>
-      <h3 class="ec__h3">Key insights</h3>
+      <h3 class="ec__h3">What we learned</h3>
       <div class="ec__cards3">
         <article class="ec__card">
-          <h3>Projects aren't all paid the same way</h3>
-          <p>Some contracts pay per BOQ item, others per milestone (a share of the contract price, pro-rata or on completion). Same supervision, different maths, so the tool has to be configured per project.</p>
+          <h3>Projects aren't paid the same way</h3>
+          <p>Some contracts pay per item, others per milestone. The checking is the same, the maths is different, so the product had to be set up per project rather than hard-coded.</p>
         </article>
         <article class="ec__card">
-          <h3>Each stage has its own check</h3>
-          <p>Material inspection, site receipt, execution, joint measurement and commissioning each need a different form, and some need an RFI from the contractor, a spot inspection by the PMC, or both.</p>
+          <h3>Two devices, two mindsets</h3>
+          <p>On site it's one task at a time, outdoors, one hand. In the office it's dozens of sites at once. The same record needed two very different views.</p>
         </article>
         <article class="ec__card">
-          <h3>Non-compliance is a loop, not a status</h3>
-          <p>When an inspection fails, the contractor fixes it and the same RFI reopens for re-verification. If the loop breaks, defects slip into the bill.</p>
+          <h3>A failure is a loop, not a status</h3>
+          <p>When work fails, the contractor fixes it and it has to be checked again. If that loop breaks, defects slip through into payment.</p>
         </article>
       </div>
       <h3 class="ec__h3">Design goals</h3>
       <ul class="ec__goals">
-        <li><b>Linked</b>Every RFI points at a BOQ item or milestone, so progress is computed, not reported.</li>
+        <li><b>Linked</b>Every inspection points at the work it proves, so progress is counted, not reported.</li>
         <li><b>Role-shaped</b>Each role sees only its jobs, on the device it actually uses.</li>
-        <li><b>Field-first</b>High contrast, big touch areas, photos and geo-fencing on the phone.</li>
-        <li><b>Configurable</b>BOQ, milestones, stages and forms set up per project, from templates.</li>
+        <li><b>Field-first</b>High contrast, big touch areas, photos and location on the phone.</li>
+        <li><b>Configurable</b>Each project set up from templates, not custom-built.</li>
       </ul>
     </section>
 
@@ -229,180 +226,176 @@
     <div class="ec__step" id="ideate">
       <span class="ec__stepno">Step 3 of 5</span>
       <h2 class="ec__stepname">Ideate</h2>
-      <p class="ec__stepline">Modelling the work before designing the screens: stages, roles, the BOQ, and two dashboard layouts.</p>
+      <p class="ec__stepline">The big decisions, before any screens.</p>
     </div>
 
-    <section class="ec__sec ec__split" aria-labelledby="h-stages">
+    <section class="ec__sec" aria-labelledby="h-dec">
+      <p class="ec__num">Key decisions</p>
+      <h2 id="h-dec" class="ec__h2">Three choices that shaped everything after</h2>
+      <div class="ec__cards3">
+        <article class="ec__card is-picked">
+          <p class="ec__tagline">Office console</p>
+          <h3>Queue first, not sites first</h3>
+          <p>We explored two layouts: lead with a list of sites, or lead with what's waiting. The office lead's real job is clearing the queue, so the console opens on counts of pending work, and the site filter is one tap away.</p>
+        </article>
+        <article class="ec__card is-picked">
+          <p class="ec__tagline">Setup</p>
+          <h3>Templates, then exceptions</h3>
+          <p>Setting up every line of a contract would stall onboarding for weeks. Projects start from a template for their type and only add what's different.</p>
+        </article>
+        <article class="ec__card is-picked">
+          <p class="ec__tagline">Non-compliance</p>
+          <h3>Reopen, don't recreate</h3>
+          <p>A fixed defect reopens the same request instead of creating a new one, so each piece of work keeps one history. That's what an auditor and a bill checker need.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ec__sec ec__split ec__split--even" aria-labelledby="h-princ">
       <div>
-        <p class="ec__num">The construction stages</p>
-        <h2 id="h-stages" class="ec__h2">Every BOQ item moves through the same five checks</h2>
-        <p class="ec__p">We broke supervision into the stages an item passes through on site. Lab test witnessing and health, safety and environment checks float alongside, not in sequence. Joint measurement certification is where quantities get signed, and the as-built drawing comes out at the end.</p>
-        <ul class="dc__chips" aria-label="Stages in order">
-          <li>Material inspection call</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Site receipt</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Execution</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Joint measurement</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Commissioning</li>
-        </ul>
-        <ul class="dc__chips" aria-label="Checks that run alongside">
-          <li class="is-side">Lab test witnessing</li><li class="is-side">Health, safety and environment</li><li class="is-side">Asset mapping</li>
-        </ul>
-        <p class="ec__p">Then we split the jobs by role and device: the contractor raises RFIs and resolves non-compliances from phone or web (bulk only on web); the field engineer inspects on the phone; the PMC office assigns, tracks and configures on the web.</p>
+        <p class="ec__num">Design principles</p>
+        <h2 id="h-princ" class="ec__h2">Designed for a phone in the sun, and an office with fifty sites</h2>
+        <p class="ec__p">Every screen was checked against these before it went to the team.</p>
       </div>
-      <figure class="ec__fig">
-        <img src="assets/cases/debound/sv-stages.webp" width="2000" height="1241" alt="The stage flow from the board, from material inspection call to commissioning, with sticky notes splitting features by contractor phone, contractor web, field engineer phone and PMC web." loading="lazy" decoding="async">
-        <figcaption>Stages on the left, jobs per role and device on the right.</figcaption>
-      </figure>
-    </section>
-
-    <section class="ec__sec" aria-labelledby="h-boq">
-      <p class="ec__num">Configuring the BOQ</p>
-      <h2 id="h-boq" class="ec__h2">A bill of quantities can have thousands of rows. How much of it should a PMC set up?</h2>
-      <p class="ec__p">The BOQ is the contract's list of items, quantities and rates. Supervision has to hang off it, but asking a PMC to configure every bolt would stall onboarding. We compared three approaches.</p>
-      <div class="ec__cards3 ec__dirs">
-        <article class="ec__card">
-          <p class="ec__tagline">A</p>
-          <h3>Only major items</h3>
-          <p>Fast to set up and focused on what drives cost, but misses smaller items that later turn out to matter. Good for early estimates.</p>
-        </article>
-        <article class="ec__card is-picked">
-          <p class="ec__tagline">B · Chosen</p>
-          <h3>Major items, minor items tagged</h3>
-          <p>Track the major items, and link minor ones to them with an approximate quantity per unit (pipes carry their bedding, for example). Accurate enough for billing without the setup cost. Templates per scheme preload both.</p>
-        </article>
-        <article class="ec__card">
-          <p class="ec__tagline">C</p>
-          <h3>Every item</h3>
-          <p>Complete and transparent, but slow to configure and hard to keep up to date. Only worth it on small, tightly budgeted contracts.</p>
-        </article>
-      </div>
-      <figure class="dc__wide">
-        <img src="assets/cases/debound/sv-boq.webp" width="2000" height="967" alt="The BOQ comparison on the board: pros, cons and practical use cases for each approach, with the chosen approach highlighted in green and notes on templates and an example road project." loading="lazy" decoding="async">
-        <figcaption>The comparison as it was argued on the board. Milestone-mode projects got their own model: pro-rata or on completion, with optional checkpoints (a wall billed in two halves, for example).</figcaption>
-      </figure>
-    </section>
-
-    <section class="ec__sec" aria-labelledby="h-dash">
-      <p class="ec__num">Two dashboard directions</p>
-      <h2 id="h-dash" class="ec__h2">Organise the PMC console by module, or by work?</h2>
-      <div class="ec__cards3 ec__dirs">
-        <article class="ec__card is-picked">
-          <p class="ec__tagline">Approach 1 · Chosen</p>
-          <h3>Modules first</h3>
-          <p>Cards for inspection calls, site receipts, HSE and lab tests, each showing its RFIs and pending approvals. Open one to get tabs for RFIs, pending approvals, open non-compliances and approved inspections, with a "Request spot inspection" action that opens an assign-engineer pop-up.</p>
-        </article>
-        <article class="ec__card">
-          <p class="ec__tagline">Approach 2</p>
-          <h3>Works first</h3>
-          <p>A table of works with contractor, status and district, and the construction steps as a side menu. Closer to how the office thinks about sites, but it buries the question the office asks most: what is waiting on us?</p>
-        </article>
-        <article class="ec__card">
-          <h3>Why 1 won</h3>
-          <p>The office lead's job is clearing the queue. Leading with counts of pending work per module answers "what needs me now", and the works filter is still one tap away in the list.</p>
-        </article>
-      </div>
-      <figure class="dc__wide">
-        <a href="assets/cases/debound/sv-pmcweb-lg.webp" target="_blank" rel="noopener"><img src="assets/cases/debound/sv-pmcweb.webp" width="2000" height="1076" alt="Wireframes of the two PMC web approaches side by side. Approach 1, ticked, has module cards and a tabbed RFI list. Approach 2 has a works table and a construction-steps side menu." loading="lazy" decoding="async"></a>
-        <figcaption>Approach 1 (ticked) and Approach 2. <a class="dc__zoom" href="assets/cases/debound/sv-pmcweb-lg.webp" target="_blank" rel="noopener">Open full size</a></figcaption>
-      </figure>
+      <ul class="ec__keys">
+        <li>High contrast</li><li>One task per screen</li><li>Big touch targets</li><li>Status by colour</li><li>Show what's waiting</li>
+      </ul>
     </section>
 
     <!-- ================= 4. PROTOTYPE ================= -->
     <div class="ec__step" id="prototype">
       <span class="ec__stepno">Step 4 of 5</span>
       <h2 class="ec__stepname">Prototype</h2>
-      <p class="ec__stepline">Wireframes for the two sides of the loop: the field engineer's phone and the contractor's web app.</p>
+      <p class="ec__stepline">The real screens are under NDA. These abstract redraws show how each side is organised.</p>
     </div>
 
-    <section class="ec__sec ec__split" aria-labelledby="h-field">
-      <div>
-        <p class="ec__num">Field app</p>
-        <h2 id="h-field" class="ec__h2">An inspection, start to finish, on one hand</h2>
-        <ol class="ec__flow">
-          <li><span>Home</span><b>Today's queue</b>A greeting, two KPI cards (RFIs and lab tests done), To do, Pending and Done tabs, and filters by work, stage and type. Each card shows the item, the work and when it's due.</li>
-          <li><span>RFI</span><b>See what the contractor filled</b>The contractor's form, then Navigate to site and Start inspection. Start only unlocks inside the site's geo-fence, if the project turns that on.</li>
-          <li><span>Inspect</span><b>Checklist and photos</b>The PMC's own form and checklist for that stage, step by step, ending with Take picture.</li>
-          <li><span>Spot check</span><b>Inspect without an RFI</b>A floating action opens a new spot inspection, listing only the stages that allow one and that this engineer can access.</li>
+    <section class="ec__sec" aria-labelledby="h-field">
+      <p class="ec__num">Field app · Mobile</p>
+      <h2 id="h-field" class="ec__h2">An inspection, start to finish, in one hand</h2>
+      <div class="mk mk__row">
+        <div class="mk__phones" role="img" aria-label="Abstract field app screens with numbered markers: progress cards, tabs, filters, a list of due inspections with coloured status bars, an add button, a location check, a checklist, a photo slot and two large action buttons.">
+          <div class="mk__phone"><div class="mk__screen">
+            <div class="mk__bar mk__bar--h"></div>
+            <span class="mk__pin" style="left:4px;top:40px">1</span>
+            <div class="mk__kpis"><div class="mk__kpi"><i></i><s></s></div><div class="mk__kpi"><i></i><s style="background:linear-gradient(90deg,var(--warn) 40%,var(--soft) 0)"></s></div></div>
+            <span class="mk__pin" style="left:4px;top:112px">2</span>
+            <div class="mk__tabs"><span></span><span></span><span></span></div>
+            <div class="mk__chips"><span></span><span></span><span></span></div>
+            <div class="mk__card" style="--c:var(--bad)"><div><i></i><i></i></div><b></b></div>
+            <div class="mk__card"><div><i></i><i></i></div><b></b></div>
+            <div class="mk__card"><div><i></i><i></i></div><b></b></div>
+            <span class="mk__pin" style="right:70px;bottom:84px">3</span>
+            <span class="mk__fab" aria-hidden="true">+</span>
+            <div class="mk__nav"><span></span><span></span><span></span><span></span></div>
+          </div></div>
+          <div class="mk__phone"><div class="mk__screen">
+            <div class="mk__bar mk__bar--h"></div>
+            <div class="mk__bar" style="width:45%"></div>
+            <span class="mk__pin" style="right:4px;top:62px">4</span>
+            <div class="mk__geo"><i></i></div>
+            <div class="mk__check"><u class="is-on"></u><i></i></div>
+            <div class="mk__check"><u class="is-on"></u><i style="width:70%"></i></div>
+            <div class="mk__check"><u></u><i style="width:85%"></i></div>
+            <div class="mk__photo"></div>
+            <span class="mk__pin" style="right:4px;bottom:70px">5</span>
+            <div class="mk__big"><span></span><span></span></div>
+          </div></div>
+        </div>
+        <ol class="mk__notes">
+          <li><b>Today at a glance</b>Two progress cards, only the ones that matter to this engineer.</li>
+          <li><b>To do, pending, done</b>Tabs and filters by site and stage. Each card's colour bar shows how urgent it is.</li>
+          <li><b>Spot check from anywhere</b>One button starts an inspection without waiting for a request.</li>
+          <li><b>Location check</b>Inspections can only start on site, if the project turns this on.</li>
+          <li><b>Checklist, photo, done</b>The checklist for that stage, a photo as evidence, and two big buttons to finish.</li>
         </ol>
-        <p class="ec__p">Reference documents (drawings, the contract, contractor contacts) and a profile with project switch, language, font size and dark mode sit in the bottom bar.</p>
       </div>
-      <figure class="ec__fig">
-        <img src="assets/cases/debound/sv-pmcapp.webp" width="2000" height="1465" alt="Field app wireframes with notes: high contrast UI and bigger touch area, relevant KPI cards, filters, RFI form filled by the contractor, geo-fence note, checklist filled by the field engineer, and stages that allow spot inspection." loading="lazy" decoding="async">
-        <figcaption>Field app wireframes. The green note on the left set the tone: high contrast UI, bigger touch area.</figcaption>
-      </figure>
     </section>
 
-    <section class="ec__sec ec__split" aria-labelledby="h-contr">
-      <div>
-        <p class="ec__num">Contractor app</p>
-        <h2 id="h-contr" class="ec__h2">Raise one RFI, or a hundred</h2>
-        <p class="ec__p">Contractors raise RFIs in batches at the end of a pour or a pipeline stretch. The web app keeps the same tabs as the PMC side (RFIs, open non-compliances, approved inspections) and adds Raise RFI for one, and Download template plus Upload Excel for many.</p>
-        <h3 class="ec__h3">The non-compliance loop</h3>
-        <ul class="dc__chips" aria-label="Non-compliance loop">
-          <li>RFI raised</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Inspected</li><li class="dc__to" aria-hidden="true">→</li>
-          <li class="is-bad">Non-compliance</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Contractor fixes</li><li class="dc__to" aria-hidden="true">→</li>
-          <li>Same RFI reopens</li><li class="dc__to" aria-hidden="true">→</li>
-          <li class="is-good">Approved</li>
-        </ul>
-        <p class="ec__p">Reopening the same RFI, instead of creating a new one, keeps one history per item, which is what an auditor and a bill verifier need.</p>
+    <section class="ec__sec" aria-labelledby="h-desk">
+      <p class="ec__num">Web console · Office and contractors</p>
+      <h2 id="h-desk" class="ec__h2">What's waiting on us, first</h2>
+      <div class="mk mk__row mk__row--rev">
+        <ol class="mk__notes">
+          <li><b>Modules with counts</b>Each kind of check shows how many requests are open and how many wait on approval.</li>
+          <li><b>Tabs for the loop</b>Requests, pending approvals, open non-compliances and approved inspections, in the order work moves.</li>
+          <li><b>One action, top right</b>Assign a spot check for the office, or raise requests for the contractor, one at a time or many at once from a spreadsheet.</li>
+          <li><b>Status you can scan</b>Every row ends in a coloured status, so a page of fifty rows reads in seconds.</li>
+        </ol>
+        <div class="mk__desk" role="img" aria-label="An abstract web console: a side menu, four module cards with counts, a tab bar with one main action button, and rows ending in coloured status pills.">
+          <div class="mk__top"><span></span><span></span><span></span></div>
+          <div class="mk__app">
+            <div class="mk__side"><span class="is-on"></span><span></span><span></span><span style="width:70%"></span><span></span></div>
+            <div class="mk__main">
+              <span class="mk__pin" style="left:136px;top:56px">1</span>
+              <div class="mk__mods">
+                <div class="mk__mod"><i></i><b>45</b><s></s></div>
+                <div class="mk__mod"><i></i><b>12</b><s></s></div>
+                <div class="mk__mod"><i></i><b>8</b><s></s></div>
+                <div class="mk__mod"><i></i><b>3</b><s></s></div>
+              </div>
+              <span class="mk__pin" style="left:136px;top:150px">2</span>
+              <span class="mk__pin" style="right:10px;top:150px">3</span>
+              <div class="mk__tline"><span></span><span></span><span></span><span></span><em></em></div>
+              <div class="mk__trow" style="--c:rgba(216,103,76,.35)"><i></i><i></i><i></i><i></i><u></u></div>
+              <div class="mk__trow"><i></i><i></i><i></i><i></i><u></u></div>
+              <div class="mk__trow" style="--c:rgba(111,191,134,.4)"><i></i><i></i><i></i><i></i><u></u></div>
+              <div class="mk__trow"><i></i><i></i><i></i><i></i><u></u></div>
+              <span class="mk__pin" style="right:10px;bottom:30px">4</span>
+              <div class="mk__trow" style="--c:rgba(111,191,134,.4)"><i></i><i></i><i></i><i></i><u></u></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <figure class="ec__fig">
-        <img src="assets/cases/debound/sv-contractor.webp" width="1800" height="1881" alt="Contractor web wireframes: a construction supervision home with inspection call and site receipt cards, and an RFI list with tabs and Download template, Upload Excel and Raise RFI buttons. An orange arrow notes that after resolving a non-compliance the same RFI is opened again." loading="lazy" decoding="async">
-        <figcaption>Contractor web wireframes, with the reopen loop drawn in orange.</figcaption>
-      </figure>
-    </section>
-
-    <section class="ec__sec" aria-labelledby="h-config">
-      <p class="ec__num">Admin and configuration</p>
-      <h2 id="h-config" class="ec__h2">The part nobody sees, and everything depends on</h2>
-      <div class="ec__cards3">
-        <article class="ec__card">
-          <h3>Per-stage forms</h3>
-          <p>For each stage: does it take an RFI, a spot inspection or both, and which form and checklist each uses. Standard checklist templates (excavation, for example) are shared across projects.</p>
-        </article>
-        <article class="ec__card">
-          <h3>Schedule import</h3>
-          <p>Schedules live in MSP or Primavera. Rather than rebuild them, the console imports an Excel export, with a short video on how to export it.</p>
-        </article>
-        <article class="ec__card">
-          <h3>Location hierarchy</h3>
-          <p>Every project has its own: package, circle, division, sub-division, block for power; state, zone, district, urban body for water. The model keeps the levels configurable.</p>
-        </article>
-      </div>
+      <h3 class="ec__h3">The loop the two sides share</h3>
+      <ul class="dc__chips" aria-label="Inspection loop">
+        <li>Request raised</li><li class="dc__to" aria-hidden="true">→</li>
+        <li>Inspected</li><li class="dc__to" aria-hidden="true">→</li>
+        <li class="is-bad">Non-compliance</li><li class="dc__to" aria-hidden="true">→</li>
+        <li>Fixed</li><li class="dc__to" aria-hidden="true">→</li>
+        <li>Same request reopens</li><li class="dc__to" aria-hidden="true">→</li>
+        <li class="is-good">Approved</li>
+      </ul>
     </section>
 
     <!-- ================= 5. TEST ================= -->
     <div class="ec__step" id="test">
       <span class="ec__stepno">Step 5 of 5</span>
       <h2 class="ec__stepname">Test</h2>
-      <p class="ec__stepline">Checking the model with the people who run the sites, and the targets a pilot has to hit.</p>
+      <p class="ec__stepline">Reviews with the people who run the sites, and what success means.</p>
     </div>
 
     <section class="ec__sec" aria-labelledby="h-val">
       <p class="ec__num">How we validated</p>
-      <h2 id="h-val" class="ec__h2">Every board went back to the PMC before it became a screen</h2>
-      <p class="ec__p">Every red note on the board was a question we took back to the PMC's project coordinators: which project types each business unit runs, how they monitor them today, and how payment terms differ. The working conclusions shaped the model: material procurement has to be tracked before erection (nothing can be erected without it), BOQ and milestone projects can share one product if procurement is tracked in both and only payment terms differ, and an RFI is only useful if it is linked to what it proves.</p>
-      <h3 class="ec__h3">Pilot plan <span class="dc__tag">targets, from the client's stated outcomes</span></h3>
+      <h2 id="h-val" class="ec__h2">Every map went back to the users before it became a screen</h2>
+      <p class="ec__p">Process maps, the setup model and both console layouts went to the client's project coordinators for review, with open questions taken back each round. Their answers shaped how setup works and which console layout went ahead.</p>
+      <h3 class="ec__h3">What success looks like <span class="dc__tag">design targets</span></h3>
       <div class="ec__table">
         <table>
           <thead><tr><th scope="col">Task</th><th scope="col">Who</th><th scope="col">Success looks like</th></tr></thead>
           <tbody>
-            <tr><td>Find today's due inspections and complete one with checklist and photo</td><td>Field engineer</td><td>Done on site, without calling the office</td></tr>
-            <tr><td>Raise 20 RFIs for a stretch of pipeline</td><td>Contractor</td><td>One Excel upload, no retyping</td></tr>
-            <tr><td>Assign a spot inspection to an engineer</td><td>PMC office</td><td>From the module card in two steps</td></tr>
-            <tr><td>Close a non-compliance after the fix</td><td>Field engineer</td><td>Same RFI reopened and re-verified, history intact</td></tr>
-            <tr><td>Verify a running bill</td><td>PMC office</td><td>Within the 7 days the contract allows, on verified items only</td></tr>
+            <tr><td>Find today's inspections and complete one with checklist and photo</td><td>Field engineer</td><td>Done on site, without calling the office</td></tr>
+            <tr><td>Raise many requests for a stretch of work</td><td>Contractor</td><td>One spreadsheet upload, no retyping</td></tr>
+            <tr><td>Assign a spot check to an engineer</td><td>Office lead</td><td>In two steps from the module card</td></tr>
+            <tr><td>Close a non-compliance after the fix</td><td>Field engineer</td><td>Same request reopened and re-checked, history intact</td></tr>
           </tbody>
         </table>
       </div>
       <h3 class="ec__h3">What I learned</h3>
       <ul class="ec__nextlist">
-        <li>In B2B products the data model is the design. Getting BOQ, milestones and stages right decided which screens could exist.</li>
-        <li>Reading the contract is user research. The RFP told us the PMC's real deliverables better than any interview question could.</li>
-        <li>Design for the worst device first. A field phone in bright sunlight set the rules for contrast and touch size everywhere.</li>
+        <li>In B2B products the data model is the design. The setup decisions decided which screens could exist.</li>
+        <li>Reading the contract is user research. Tender documents told us the consultant's real deliverables.</li>
+        <li>Design for the worst device first. A phone in bright sunlight set the rules for contrast and touch size everywhere.</li>
       </ul>
+    </section>
+
+    <section class="ec__sec" id="walkthrough" aria-labelledby="h-walk">
+      <div class="dc__cta">
+        <div>
+          <h2 id="h-walk">Want to see the real screens?</h2>
+          <p>The flows, research maps and high-fidelity designs for the field app and the console are under NDA. I'm happy to walk you through them on a private call.</p>
+        </div>
+        <a href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a private walkthrough<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
     </section>
 
     </article>
