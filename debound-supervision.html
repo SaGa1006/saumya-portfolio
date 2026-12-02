@@ -95,9 +95,9 @@
 
         <dl class="db__sum">
           <div><dt>Problem</dt><dd>Consultants certify a contractor's work from calls, email and paper, so progress is invisible and payments wait on paperwork.</dd></div>
-          <div><dt>My role</dt><dd>Product designer: <b>research, flows, information architecture, wireframes, UI</b> for the phone app and web console.</dd></div>
+          <div><dt>My role</dt><dd>Product designer. <b>I led the design end to end alongside the PM</b>: research, flows, information architecture, wireframes and UI for the phone app and web console. The design manager oversaw and reviewed.</dd></div>
           <div><dt>Team · Timeline</dt><dd>1 design manager, me, 2 PMs, 6 engineers · <b>May to Sept 2024</b></dd></div>
-          <div class="is-out"><dt>Outcome</dt><dd><b>Shipped.</b> In daily use by engineers on construction sites.</dd></div>
+          <div class="is-out"><dt>Outcome</dt><dd><b>Shipped</b> after my internship ended. Now used by engineers on construction sites.</dd></div>
         </dl>
 
         <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, people and data stay private. Every screen on this page is rebuilt in code with made-up names and numbers, in a sample visual style, so nothing matches the real product. <a href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a private walkthrough</a> to see the original files.</p>
@@ -138,6 +138,12 @@
           <p class="db__lbl"><i>1.2</i>Research</p>
           <h2 id="h-research" class="db__h">Interviews, affinity mapping and a lot of contract reading</h2>
           <p class="db__p">I interviewed engineers and coordinators on the consultant's side, clustered what I heard with affinity mapping, and read public tender documents to learn what a consultant is actually paid to deliver. These are the words the whole product is built on.</p>
+          <div class="db__grid db__grid--4">
+            <article class="db__card"><small>Interviews</small><h3>Consultant engineers and coordinators</h3><p>Walked through a real week: what gets inspected, who asks, and where it stalls. Gave us the loop.</p></article>
+            <article class="db__card"><small>Synthesis</small><h3>Affinity mapping</h3><p>Interview notes clustered with the PM into themes. Gave us the three insights in 2.2.</p></article>
+            <article class="db__card"><small>Desk research</small><h3>Public tender documents</h3><p>What a consultant is contractually paid to deliver: BOQ items, milestones, inspections, NCRs.</p></article>
+            <article class="db__card"><small>Co-design</small><h3>Whiteboard sessions</h3><p>Role journeys mapped with the PMs and engineers in the room, so edge cases surfaced before screens.</p></article>
+          </div>
           <dl class="db__legend">
             <div><dt>RFI</dt><dd><b>Request for inspection</b>The contractor asks the consultant to check a finished stage before building on top of it.</dd></div>
             <div><dt>NCR</dt><dd><b>Non-compliance</b>Raised when work doesn't meet the drawings or specs. It has to be fixed and checked again.</dd></div>
@@ -345,8 +351,65 @@
           </div>
         </section>
 
+
+        <section class="db__sec" aria-labelledby="h-fieldrules">
+          <p class="db__lbl"><i>4.2</i>Built for the field</p>
+          <h2 id="h-fieldrules" class="db__h">Bright sun, one hand, patchy signal</h2>
+          <p class="db__p">A site is the hardest place to use a phone. These are the rules every field screen follows, checked against the kit on this page, and the states the field app has to survive.</p>
+          <div class="db__ship">
+            <div><strong>52px</strong><p>Primary buttons, above the 48px minimum for touch, and always in the bottom third where the thumb is.</p></div>
+            <div><strong>5.5 : 1</strong><p>White on the field button colour. Body text is 17.9 : 1. Both pass WCAG AA, which matters in direct sun.</p></div>
+            <div><strong>1 action</strong><p>One primary action per screen. Everything else is secondary or one tap away.</p></div>
+          </div>
+          <p class="db__flag"><b>Concept</b> The three states below are my next iteration, designed after handover. They are not in the shipped build.</p>
+          <div class="dbx-pair dbx-pair--3">
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Offline: a banner says there is no signal and the work is saved on the phone. Answers and photos wait to upload.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-ptop"><h2>Footing inspection<small>REQ-001 · Block A <em>Due today</em></small></h2></div>
+                  <div class="ui-offline"><i class="ic ic-cloudoff"></i><p><b>No signal. Your work is saved.</b>It sends itself when you're back online.</p></div>
+                  <div class="ui-pbody">
+                    <div class="ui-q"><p>Bar sizes match the drawing?</p><div class="yn"><span class="y">Yes</span><span>No</span></div></div>
+                    <div class="ui-q"><p>Cover blocks in place?</p><div class="yn"><span class="y">Yes</span><span>No</span></div></div>
+                    <div class="ui-photos"><div class="ui-photo"><span class="wait">Waiting to upload</span></div><div class="ui-photo"><span class="wait">Waiting to upload</span></div></div>
+                  </div>
+                  <div class="ui-pbtns one"><span class="ui-pbtn">Save and send later</span></div>
+                </div>
+              </div>
+              <figcaption><b><i>05</i>No signal</b>Nothing is lost on a basement slab. Work queues on the phone and syncs later.</figcaption>
+            </figure>
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Location off: a photo can't be stamped, and an alert explains why location is needed with a button to turn it on.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-ptop"><h2>Photos<small>REQ-001 · 1 of 2 added</small></h2></div>
+                  <div class="ui-pbody">
+                    <div class="ui-photos"><div class="ui-photo"></div><div class="ui-photo ui-photo--err"><i class="ic ic-pin"></i>Not stamped</div></div>
+                    <div class="ui-alert"><h3><i class="ic ic-pin"></i>Location is off</h3><p>Photos need a location and time stamp to count as proof of the visit. Turn location on and retake this one.</p></div>
+                  </div>
+                  <div class="ui-pbtns"><span class="ui-pbtn ui-pbtn--line">Why?</span><span class="ui-pbtn">Turn on location</span></div>
+                </div>
+              </div>
+              <figcaption><b><i>06</i>Proof that fails</b>The error says what broke, why it matters, and the one thing to do next.</figcaption>
+            </figure>
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Empty: all caught up, no inspections due today, with a button to see pending ones.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-hello"><div><p>Good evening</p><h2>Engineer 01</h2></div><span class="ui-bell"></span></div>
+                  <div class="ui-pbody" style="flex:none;padding-bottom:0"><div class="ui-seg"><span class="on">To do</span><span>Pending</span><span>Done</span></div></div>
+                  <div class="ui-empty"><i><i class="ic ic-check"></i></i><h3>All caught up</h3><p>No inspections due today. New requests from contractors will show up here.</p><span class="ui-pbtn ui-pbtn--line">See 3 pending</span></div>
+                  <div class="ui-tabbar"><span class="on">Home</span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <figcaption><b><i>07</i>Nothing due</b>An empty list says it's good news and points to the next useful thing.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section class="db__sec" aria-labelledby="h-desk">
-          <p class="db__lbl"><i>4.2</i>Web console · Office</p>
+          <p class="db__lbl"><i>4.3</i>Web console · Office</p>
           <h2 id="h-desk" class="db__h">What's waiting on us, first</h2>
           <figure class="dbx-web">
             <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Inspection call list: tabs for requests, pending approvals, open non-compliances and approved, filters, and rows of requests with engineer, due date and status, ">
@@ -390,7 +453,7 @@
         </section>
 
         <section class="db__sec" aria-labelledby="h-ds">
-          <p class="db__lbl"><i>4.3</i>Design system</p>
+          <p class="db__lbl"><i>4.4</i>Design system</p>
           <h2 id="h-ds" class="db__h">One kit for the phone, the console and Drawing Review</h2>
           <p class="db__p">I built the components once and used them across both products, so a status pill means the same thing on a phone at the pit and on a console in the office.</p>
           <div class="ds">
@@ -398,7 +461,7 @@
               <h3>Colour</h3>
               <div class="ds__sw">
                 <div><i style="--c:#2563eb"></i><b>Action</b>#2563EB</div>
-                <div><i style="--c:#0d9488"></i><b>Field CTA</b>#0D9488</div>
+                <div><i style="--c:#0f766e"></i><b>Field CTA</b>#0F766E</div>
                 <div><i style="--c:#ccfbf1"></i><b>Current step</b>#CCFBF1</div>
                 <div><i style="--c:#f1f5f9"></i><b>Surface</b>#F1F5F9</div>
                 <div><i style="--c:#0f172a"></i><b>Ink</b>#0F172A</div>
@@ -412,10 +475,10 @@
             <div class="ds__box">
               <h3>Type · Manrope</h3>
               <div class="ds__type">
-                <p><span style="font:700 30px/1.1 Manrope,sans-serif">Page title</span><small>30 / Bold</small></p>
-                <p><span style="font:700 20px/1.2 Manrope,sans-serif">Card title</span><small>20 / Bold</small></p>
-                <p><span style="font:600 15px/1.3 Manrope,sans-serif">Table and label</span><small>15 / SemiBold</small></p>
-                <p><span style="font:500 13px/1.4 Manrope,sans-serif;color:#9cb5c8">Supporting text and metadata</span><small>13 / Medium</small></p>
+                <p><span style="font:700 24px/1.2 Manrope,sans-serif">Page title</span><small>24 / Bold</small></p>
+                <p><span style="font:600 16px/1.3 Manrope,sans-serif">Card title</span><small>16 / SemiBold</small></p>
+                <p><span style="font:500 14px/1.4 Manrope,sans-serif">Body and table</span><small>14 / Medium</small></p>
+                <p><span style="font:600 12px/1.4 Manrope,sans-serif;color:#9cb5c8">Labels and metadata</span><small>12 / SemiBold</small></p>
               </div>
             </div>
             <div class="ds__comp ui" aria-label="Components: buttons, status pills, filter chips and a segmented control.">
@@ -431,17 +494,39 @@
         <div class="db__stage" id="test">
           <b aria-hidden="true">05</b>
           <h2>Outcome</h2>
-          <p>Shipped, in use, and what I'd take to the next product.</p>
+          <p>Shipped after my internship, how the design was checked, and how we'd know it worked.</p>
         </div>
 
         <section class="db__sec" aria-labelledby="h-val">
           <p class="db__lbl"><i>5.1</i>Where it landed</p>
           <h2 id="h-val" class="db__h">From whiteboard to construction sites</h2>
           <div class="db__ship">
-            <div><strong>Shipped</strong><p>The field app and web console went live and are used by engineers on construction sites.</p></div>
-            <div><strong>2 devices</strong><p>One record shared by a phone app for the field and a console for the office.</p></div>
-            <div><strong>Reviewed in rounds</strong><p>Maps, setup and both console layouts went to the client's coordinators before build.</p></div>
+            <div><strong>Shipped</strong><p>The field app and web console went live after my internship ended, and are used by engineers on construction sites.</p></div>
+            <div><strong>3 → 1</strong><p>Calls, email and paper per inspection become one record shared by the phone and the console.</p></div>
+            <div><strong>4 screens</strong><p>From today's list to a signed-off decision on the phone, with photos and location attached.</p></div>
           </div>
+          <h3 class="db__h3">How the design was checked</h3>
+          <dl class="db__spec">
+            <div><dt>R-01</dt><dd>PMs and engineers, at the whiteboard</dd><dd>Walking each role's journey showed a fixed defect needs <b>the same request reopened</b>, not a new one. That became a core rule.</dd></div>
+            <div><dt>R-02</dt><dd>Client's coordinators, both console layouts</dd><dd>"List of works" was familiar but hid the queue a level down. The console now <b>opens on what's waiting per stage</b>.</dd></div>
+            <div><dt>R-03</dt><dd>Client's coordinators, maps and setup</dd><dd>Projects pay differently, so setup became <b>templates plus exceptions</b> instead of one fixed flow.</dd></div>
+          </dl>
+          <h3 class="db__h3">How we'd know it worked</h3>
+          <p class="db__flag"><b>Targets, not results</b> My internship ended before launch, so these are the measures the design was built to move, not numbers I measured.</p>
+          <dl class="db__spec">
+            <div><dt>T-01</dt><dd>Request to decision</dd><dd>Payments wait on this. Target: <b>same working day</b> for routine inspections.</dd></div>
+            <div><dt>T-02</dt><dd>Finished in one visit</dd><dd>Fewer return trips and no re-typing in the office. Target: <b>8 in 10</b> inspections closed on site.</dd></div>
+            <div><dt>T-03</dt><dd>Time on the phone</dd><dd>Engineers work standing, one-handed. Target: <b>under 5 minutes</b> per inspection.</dd></div>
+            <div><dt>T-04</dt><dd>Defects rechecked</dd><dd>No defect should slip into a bill. Target: <b>every</b> non-compliance closed by a recheck, enforced by the flow.</dd></div>
+            <div><dt>T-05</dt><dd>"Where is it?" calls</dd><dd>Status should be visible to everyone. Target: <b>near zero</b> for requests in the system.</dd></div>
+          </dl>
+          <h3 class="db__h3">The usability test I'd run first</h3>
+          <div class="db__grid">
+            <article class="db__card"><small>Who</small><h3>5 field engineers, on a live site</h3><p>Their own phones, outdoors, at the time of day they usually inspect.</p></article>
+            <article class="db__card"><small>Tasks</small><h3>Find, inspect, decide</h3><p>Find today's most urgent inspection, complete the checklist with photos, then reject with a comment.</p></article>
+            <article class="db__card"><small>Pass mark</small><h3>4 of 5, unaided</h3><p>Each task finished without help, and the full inspection in under 5 minutes.</p></article>
+          </div>
+          <h3 class="db__h3">What the team said</h3>
           <div class="db__quotes">
             <blockquote>Saumya is a very creative, honest and talented resource. During her tenure she worked on all the tasks diligently and did her research before implementing any solution.<cite>Piyush Gupta · Debound</cite></blockquote>
             <blockquote>It is with great pleasure that I recommend Saumya Garg for any UI/UX design role. I had the privilege of working closely with Saumya at Debound.<cite>Mayank Gupta · Debound</cite></blockquote>

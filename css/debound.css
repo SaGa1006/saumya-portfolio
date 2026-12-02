@@ -499,3 +499,12 @@
 .db__sec.db__vid { grid-template-columns: 1fr minmax(220px, 300px); align-items: start; margin-top: 0; }
 .db__sec.db__vid .db__h { max-width: 22ch; }
 @media (max-width: 760px) { .db__sec.db__vid { grid-template-columns: 1fr; } .db__sec.db__vid video { max-width: 260px; } }
+
+/* v5: evidence blocks (methods, rounds, targets, concepts) */
+.db__grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) { .db__grid--4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .db__grid--4 { grid-template-columns: 1fr; } }
+.db__flag { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 20px 0 0; padding: 10px 16px; border-radius: 16px; border: 1px dashed var(--acc); color: var(--ink); font-size: 13px; line-height: 1.4; }
+.db__flag b { color: var(--acc); font-weight: 600; }
+.db__spec dd b { color: var(--acc); font-weight: 600; }
+.db__ship + .db__h3, .db__spec + .db__h3, .db__grid + .db__h3 { margin-top: 48px; }
