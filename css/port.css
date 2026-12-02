@@ -177,21 +177,22 @@ a.card.card--html { flex: 1 1 0; min-height: 0; display: flex; flex-direction: c
   .card--html .card__art--stack { height: auto; } .card--html .card__art--stack img { height: 10.5vh; } .card--html .card__art--stack { gap: 6px; margin-bottom: 4px; }
 }
 
-/* ---------- island page header: a back pill beside the island's name (left aligned),
-   then one line on the work, then the time frame and the role ---------- */
+/* ---------- island page header: a round back chevron on the left; the island's name, one line on the work,
+   then the time frame and the role on the right, right aligned. Bento pages keep 64px at each side. ---------- */
 .port { --head: 0px; }
 .port:has(.port__top) { --head: 106px; }
 @media (min-width: 761px) {
-  .port__frame { width: min(1291px, calc(100vw - 48px), calc((100svh - var(--top) - var(--bottom) - var(--head)) * var(--r, 1.5))); }
-  .port--html .port__frame { width: min(1291px, calc(100vw - 48px)); }
+  .port__frame { width: min(calc(100vw - 128px), calc((100svh - var(--top) - var(--bottom) - var(--head)) * var(--r, 1.5))); }
+  .port--html .port__frame { width: min(1312px, calc(100vw - 128px)); }
 }
-.port__top { box-sizing: border-box; height: var(--head); padding-bottom: 18px; display: grid; grid-template-columns: auto 1fr; align-content: end; align-items: center; column-gap: 16px; text-align: left; }
-.port__back { grid-row: 1; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(255, 255, 255, .5); border: 1px solid rgba(255, 255, 255, .7); color: var(--h-ink, #4b2c16); font: 500 14px/1.2 "Poppins", sans-serif; text-decoration: none; transition: background-color .2s ease, gap .2s ease; }
-.port__back:hover, .port__back:focus-visible { background: rgba(255, 255, 255, .9); gap: 10px; }
-.port__back svg { width: 18px; height: 18px; }
-.port__h { grid-column: 2; margin: 0; font: 600 40px/1 "Cormorant", Georgia, serif; color: var(--h-ink, #4b2c16); }
-.port__desc { grid-column: 1 / -1; margin: 8px 0 0; font: 400 15px/1.4 "Poppins", sans-serif; color: var(--h-ink, #4b2c16); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.port__meta { grid-column: 1 / -1; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 0 10px; font: 500 12px/1.45 "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6b4423; }
+.port__top { box-sizing: border-box; height: var(--head); padding-bottom: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.port__back { flex: none; align-self: flex-end; margin-bottom: 4px; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .5); border: 1px solid rgba(255, 255, 255, .7); color: var(--h-ink, #4b2c16); text-decoration: none; transition: background-color .2s ease, transform .2s ease; }
+.port__back:hover, .port__back:focus-visible { background: rgba(255, 255, 255, .9); transform: translateX(-2px); }
+.port__back svg { width: 20px; height: 20px; }
+.port__id { min-width: 0; text-align: right; }
+.port__h { margin: 0; font: 600 40px/1 "Cormorant", Georgia, serif; color: var(--h-ink, #4b2c16); }
+.port__desc { margin: 8px 0 0; font: 400 15px/1.4 "Poppins", sans-serif; color: var(--h-ink, #4b2c16); }
+.port__meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; font: 500 12px/1.45 "Poppins", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6b4423; }
 .port__meta > span + span::before { content: "·"; margin-right: 10px; }
 .port__top + .bento { margin-top: 0; }
 .port--html .port__top { height: auto; margin-bottom: 8px; }
@@ -203,10 +204,11 @@ a.card.card--html { flex: 1 1 0; min-height: 0; display: flex; flex-direction: c
 }
 @media (max-width: 760px) {
   .port:has(.port__top) { --head: auto; }
-  .port__top { height: auto; flex: none; padding: 0 16px; column-gap: 12px; }
-  .port__back { padding: 6px 12px 6px 8px; font-size: 13px; }
+  .port__top { height: auto; flex: none; padding: 0 16px; gap: 12px; }
+  .port__back { width: 40px; height: 40px; margin-bottom: 0; }
   .port__h { font-size: 30px; }
-  .port__desc { margin-top: 8px; font-size: 14px; white-space: normal; }
-  .port__meta { font-size: 11px; }
+  .port__desc { margin-top: 6px; font-size: 13px; }
+  .port__meta { font-size: 11px; flex-direction: column; align-items: flex-end; }
+  .port__meta > span + span::before { content: none; }
   .port__top + .bento { margin-top: 14px; }
 }
