@@ -1,0 +1,122 @@
+/*
+ * Noise bento, rebuilt in HTML (Dec 2 experiments). Three layouts share one page shell and one button:
+ *   v1 glass mosaic, v2 product shelf (dark tiles with each study's glow), v3 light editorial cards.
+ * Background is the site's blue waves. Every card ends in the same .nb-go "View case study" pill.
+ */
+html, body { margin: 0; }
+.nb { min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 112px 0 64px; color: #fff;
+  background: #04364b url("../assets/ports/sea-tile.webp") center top / 1920px auto repeat; font-family: "Poppins", system-ui, sans-serif; }
+@media (min-width: 1921px) { .nb { background-size: 100% auto; } }
+.nb-wrap { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+
+/* heading */
+.nb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.nb-head h1 { margin: 0; font: 600 clamp(56px, 7vw, 104px)/.9 "Cormorant", Georgia, serif; letter-spacing: -.01em; }
+.nb-head h1 span { display: block; margin-bottom: 10px; font: 500 12px/1.4 "Poppins", sans-serif; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+.nb-head p { margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+
+/* the one shared button */
+.nb-go { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px 10px 18px; border-radius: 999px; background: #fff; color: #0d2b38; font: 500 13px/1 "Poppins", sans-serif; white-space: nowrap; transition: gap .25s ease, background-color .25s; }
+.nb-go svg { width: 16px; height: 16px; }
+a:hover .nb-go, a:focus-visible .nb-go { gap: 12px; background: #fae4b2; }
+
+/* shared card bits */
+.nb-card { position: relative; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; border-radius: 24px; overflow: hidden; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+.nb-card:hover { transform: translateY(-4px); }
+.nb-card:focus-visible { outline: 3px solid #fae4b2; outline-offset: 3px; }
+.nb-art { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.nb-art img { display: block; height: auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); }
+.nb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.nb-tags li { padding: 4px 10px; border-radius: 999px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; opacity: .75; }
+.nb-t { margin: 0; font: 600 clamp(24px, 2.1vw, 32px)/1.05 "Cormorant", Georgia, serif; }
+.nb-d { margin: 0; font-size: 14px; line-height: 1.55; opacity: .85; }
+.nb-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+
+/* device frames used in the art */
+.nb-round { border-radius: 50%; }
+.nb-phone { border-radius: 26px; border: 6px solid #1b1b1e; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); filter: none !important; box-sizing: border-box; background: #000; }
+.nb-sq { border-radius: 22%; }
+
+/* compare bar (experiment pages only) */
+.nb-versions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; padding: 0; list-style: none; }
+.nb-versions a { display: inline-block; padding: 8px 14px; border-radius: 999px; color: #fff; text-decoration: none; font-size: 13px; border: 1px solid rgba(255, 255, 255, .35); }
+.nb-versions a[aria-current] { background: #fae4b2; color: #0d2b38; border-color: #fae4b2; }
+
+/* ---------- v1: glass mosaic ---------- */
+.v1 .nb-grid { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, minmax(230px, 1fr));
+  grid-template-areas: "watch watch cici super" "watch watch cici vault" "coach icons icons vault"; }
+.v1 .nb-card { padding: 22px; gap: 12px; background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06)); border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, .06), 0 24px 40px -28px rgba(0, 0, 0, .6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.v1 .nb-card:hover { border-color: rgba(255, 255, 255, .5); }
+.v1 .nb-card::before { content: ""; position: absolute; inset: auto -20% -40% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--ac); opacity: .22; filter: blur(60px); pointer-events: none; }
+.v1 .nb-t { font-size: clamp(22px, 1.8vw, 28px); }
+.v1 [data-p="watch"] { grid-area: watch; } .v1 [data-p="cici"] { grid-area: cici; } .v1 [data-p="super"] { grid-area: super; }
+.v1 [data-p="vault"] { grid-area: vault; } .v1 [data-p="coach"] { grid-area: coach; } .v1 [data-p="icons"] { grid-area: icons; }
+.v1 [data-p="watch"] .nb-t { font-size: clamp(32px, 3vw, 46px); }
+.v1 .nb-small .nb-d, .v1 .nb-small .nb-tags { display: none; }
+.v1 .nb-art { gap: 0; }
+/* art sizes inside v1 */
+.v1 [data-p="watch"] .nb-art img { width: 38%; margin: 0 -4%; } .v1 [data-p="watch"] .nb-art img:nth-child(2) { width: 46%; position: relative; z-index: 1; }
+.v1 [data-p="cici"] .nb-art img { max-height: 100%; width: auto; max-width: 72%; }
+.v1 [data-p="super"] .nb-art img, .v1 [data-p="coach"] .nb-art img { width: auto; max-height: 128px; max-width: 70%; }
+.v1 [data-p="super"] .nb-art img + img { margin-left: -18%; }
+.v1 [data-p="vault"] .nb-art { flex-direction: column; }
+.v1 [data-p="vault"] .nb-art img { width: 62%; }
+.v1 [data-p="vault"] .nb-art img + img { width: 44%; margin-top: -22%; margin-left: 40%; }
+.v1 [data-p="icons"] .nb-art { gap: 4%; }
+.v1 [data-p="icons"] .nb-art img { width: 20%; }
+
+/* ---------- v2: product shelf ---------- */
+.v2 .nb-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+.v2 .nb-card { min-height: 420px; padding: 22px 22px 22px; gap: 14px; background: radial-gradient(120% 80% at 50% 38%, color-mix(in srgb, var(--ac) 30%, transparent), transparent 62%), #071d29;
+  border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .8); }
+.v2 .nb-card:hover { box-shadow: 0 34px 60px -26px color-mix(in srgb, var(--ac) 50%, #000); }
+.v2 .nb-num { position: absolute; top: 18px; left: 22px; font: 500 12px/1 "Poppins", sans-serif; letter-spacing: .2em; color: var(--ac); }
+.v2 .nb-tags { position: absolute; top: 14px; right: 18px; justify-content: flex-end; }
+.v2 .nb-tags li { border-color: rgba(255, 255, 255, .3); opacity: .8; }
+.v2 .nb-art { padding-top: 36px; }
+.v2 .nb-art img { max-height: 230px; width: auto; max-width: 70%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.v2 .nb-card:hover .nb-art img { transform: scale(1.05) rotate(-2deg); }
+.v2 .nb-art img + img { margin-left: -14%; max-height: 190px; }
+.v2 .nb-d { min-height: 3.1em; }
+
+/* ---------- v3: light editorial cards ---------- */
+.v3 .nb-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+.v3 .nb-card { display: grid; grid-template-columns: 1fr 1fr; min-height: 300px; background: #fdf5e4; color: #12303d; box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .7); }
+.v3 .nb-card:hover { box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .75); }
+.v3 .nb-text { display: flex; flex-direction: column; gap: 12px; padding: 26px 8px 24px 26px; }
+.v3 .nb-num { font: 600 54px/.8 "Cormorant", Georgia, serif; color: var(--ac3, var(--ac)); }
+.v3 .nb-text .nb-go { margin-top: auto; align-self: flex-start; background: #0d2b38; color: #fff; }
+.v3 a:hover .nb-go { background: #04364b; }
+.v3 .nb-art { margin: 12px; border-radius: 18px; background: radial-gradient(90% 90% at 50% 50%, color-mix(in srgb, var(--ac) 45%, #0c2633), #0c2633); overflow: hidden; }
+.v3 .nb-art img { max-height: 230px; width: auto; max-width: 78%; }
+.v3 .nb-art img + img { margin-left: -16%; max-height: 180px; }
+.v3 .nb-tags li { opacity: .65; }
+
+@media (max-width: 1000px) {
+  .v1 .nb-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 260px; grid-template-areas: "watch watch" "watch watch" "cici super" "cici vault" "icons vault" "coach coach"; }
+  .v2 .nb-grid { grid-template-columns: 1fr 1fr; }
+  .v3 .nb-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .nb { padding-top: 92px; }
+  .nb-wrap { width: calc(100% - 32px); }
+  .v1 .nb-grid { grid-template-columns: 1fr; grid-auto-rows: auto; grid-template-areas: "watch" "cici" "super" "vault" "coach" "icons"; }
+  .v1 .nb-card { min-height: 320px; }
+  .v1 [data-p="cici"] .nb-art img { max-height: 300px; }
+  .v1 .nb-small .nb-d { display: block; }
+  .v2 .nb-grid { grid-template-columns: 1fr; }
+  .v2 .nb-card { min-height: 400px; }
+  .v3 .nb-card { grid-template-columns: 1fr; }
+  .v3 .nb-art { order: -1; min-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { .nb-card, .nb-card:hover, .nb-art img { transition: none; transform: none !important; } }
+
+/* fixes after the first look */
+.v1 [data-p="cici"] .nb-foot, .v1 [data-p="vault"] .nb-foot { flex-direction: column; align-items: flex-start; }
+.v1 [data-p="cici"] .nb-d, .v1 [data-p="vault"] .nb-d { font-size: 13px; }
+.v2 .nb-art img, .v3 .nb-art img { max-width: 62%; max-height: 210px; }
+.v2 .nb-art img + img, .v3 .nb-art img + img { max-width: 50%; max-height: 170px; margin-left: -10%; }
+.v3 .nb-art img { max-height: 190px; } .v3 .nb-art img + img { max-height: 150px; }
+.v3 .nb-num { color: color-mix(in srgb, var(--ac) 68%, #12303d); }
+@media (max-width: 600px) { .nb-foot { flex-direction: column; align-items: flex-start; } }
