@@ -44,34 +44,37 @@
             <a class="db__go" href="#before">See the change<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="db__heroart" style="display:block">
-            <div class="uiw" style="--ar:1280/620" role="img" aria-label="The team leader's drawing review home: tabs for to do, in progress, non-compliance, completed and cancelled, three counters, and a table of drawings with a review deadline and one action each. Rebuilt with dummy data.">
-              <div class="ui ui-web" style="height:620px">
+            <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="The team leader's drawing review home: tabs for to do, in progress, non-compliance, completed and cancelled, three counters, and a table of drawings with a review deadline and one action each. Rebuilt with dummy data.">
+              <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/drawing-review</span></div>
                 <aside class="ui-side">
                   <div class="ui-logo"><i>pmc</i><s></s></div>
-                  <span class="ui-nav">Supervision</span><span class="ui-nav on">Drawing review</span><span class="ui-nav">Document index</span><span class="ui-nav">Admin</span>
+                  <span class="ui-nav"><i class="ic ic-grid"></i>Supervision</span><span class="ui-nav on"><i class="ic ic-file"></i>Drawing review</span><span class="ui-nav"><i class="ic ic-folder"></i>Document index</span><span class="ui-nav"><i class="ic ic-sliders"></i>Admin</span>
                   <span class="sp"></span>
                   <div class="ui-me"><span>AN</span><p>Team Lead<small>Team leader</small></p></div>
                 </aside>
                 <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
                   <div class="ui-head"><h1>Drawing Review</h1><span class="ui-btn">+ New drawing review</span></div>
                   <div class="ui-tabs"><span class="on">To do <em>9</em></span><span>In progress <em>14</em></span><span>Non-compliance <em>3</em></span><span>Completed <em>112</em></span><span>Cancelled <em>2</em></span></div>
                   <div class="ui-kpis">
                     <div class="ui-kpi"><p>Drawings approved this month</p><div><strong>38</strong><span>+12%</span></div></div>
                     <div class="ui-kpi"><p>Non-compliances raised</p><div><strong>6</strong><span class="dn">+2</span></div></div>
-                    <div class="ui-kpi"><p>Waiting on my approval</p><div><strong>9</strong><span>3 due today</span></div></div>
+                    <div class="ui-kpi"><p>Waiting on my approval</p><div><strong>9</strong><span class="nt">3 due today</span></div></div>
                   </div>
                   <table class="ui-table">
                     <thead><tr><th>Drawing</th><th>Received</th><th>Rev.</th><th>Package</th><th>Review time</th><th>Action</th></tr></thead>
                     <tbody>
-                      <tr class="late"><td><b>Block A, footing details</b><small>SMP-STR-001</small></td><td>2 Aug, 11:20</td><td><b>R3</b></td><td>Package A</td><td class="ui-tat"><i>8</i>/7 days</td><td><span class="ui-pill ui-pill--solid-r">Publish NCR</span></td></tr>
-                      <tr><td><b>Pipeline, layout sheet 4</b><small>SMP-GA-004</small></td><td>6 Aug, 16:05</td><td><b>R1</b></td><td>Package A</td><td class="ui-tat"><i>3</i>/7 days</td><td><span class="ui-pill ui-pill--g">Review</span></td></tr>
-                      <tr><td><b>Chamber 03, general layout</b><small>SMP-GA-002</small></td><td>7 Aug, 09:40</td><td><b>R0</b></td><td>Package B</td><td class="ui-tat"><i>2</i>/7 days</td><td><span class="ui-pill ui-pill--o">Cross-verify</span></td></tr>
-                      <tr><td><b>Tank 01, column details</b><small>SMP-STR-007</small></td><td>8 Aug, 14:15</td><td><b>R2</b></td><td>Package C</td><td class="ui-tat"><i>1</i>/5 days</td><td><span class="ui-pill ui-pill--solid-g">Recommend</span></td></tr>
+                      <tr class="late"><td><b>Block A, footing details</b><small>SMP-STR-001</small></td><td>2 Aug, 11:20</td><td><b>R3</b></td><td>Package A</td><td class="ui-tat" style="color:#b91c1c">8 of 7 days<s style="--v:100%;--c:#ef4444"></s></td><td><span class="ui-abtn ui-abtn--r">Publish NCR</span></td></tr>
+                      <tr><td><b>Pipeline, layout sheet 4</b><small>SMP-GA-004</small></td><td>6 Aug, 16:05</td><td><b>R1</b></td><td>Package A</td><td class="ui-tat">3 of 7 days<s style="--v:43%"></s></td><td><span class="ui-abtn ui-abtn--p">Review</span></td></tr>
+                      <tr><td><b>Chamber 03, general layout</b><small>SMP-GA-002</small></td><td>7 Aug, 09:40</td><td><b>R0</b></td><td>Package B</td><td class="ui-tat">2 of 7 days<s style="--v:29%"></s></td><td><span class="ui-abtn">Cross-verify</span></td></tr>
+                      <tr><td><b>Tank 01, column details</b><small>SMP-STR-007</small></td><td>8 Aug, 14:15</td><td><b>R2</b></td><td>Package C</td><td class="ui-tat">1 of 5 days<s style="--v:20%;--c:#16a34a"></s></td><td><span class="ui-abtn">Recommend</span></td></tr>
+                      <tr><td><b>Pump house, roof slab</b><small>SMP-STR-012</small></td><td>9 Aug, 10:30</td><td><b>R0</b></td><td>Package B</td><td class="ui-tat">0 of 7 days<s style="--v:4%"></s></td><td><span class="ui-abtn">Assign</span></td></tr>
                     </tbody>
                   </table>
                 </div>
               </div>
-            </div>
+            </div></div><div class="lap__base"></div></div>
           </div>
         </header>
 
@@ -82,7 +85,7 @@
           <div class="is-out"><dt>Outcome</dt><dd><b>Shipped.</b> Used by contractor and consultant teams on live projects.</dd></div>
         </dl>
 
-        <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, people and drawings stay private. Every screen on this page is rebuilt in code with made-up names and numbers, in a sample visual style, so nothing matches the real product. <a href="#walkthrough">Book a private walkthrough</a> to see the original files.</p>
+        <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, people and drawings stay private. Every screen on this page is rebuilt in code with made-up names and numbers, in a sample visual style, so nothing matches the real product. <a href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a private walkthrough</a> to see the original files.</p>
 
         <section class="db__sec" id="before" aria-labelledby="h-ba" style="scroll-margin-top:120px">
           <p class="db__lbl"><i>0.0</i>The change in one picture</p>
@@ -274,15 +277,17 @@
           <h2 id="h-setup" class="db__h">The project defines the chain once. The contractor submits in two steps.</h2>
           <div class="dbx-web2">
             <figure class="dbx-web">
-              <div class="uiw" style="--ar:1280/700" role="img" aria-label="Admin: approval flow for a drawing type, with a table of levels, each with a stage name, review time, approval type, reviewer, checklist and verification.">
-                <div class="ui ui-web" style="height:700px">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Admin: approval flow for a drawing type, with a table of levels, each with a stage name, review time, approval type, reviewer, checklist and verification.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/approval-flows</span></div>
                   <aside class="ui-side">
                     <div class="ui-logo"><i>pmc</i><s></s></div>
-                    <span class="ui-nav">Drawing review</span><span class="ui-nav">Document index</span><span class="ui-nav on">Approval flows</span>
+                    <span class="ui-nav"><i class="ic ic-file"></i>Drawing review</span><span class="ui-nav"><i class="ic ic-folder"></i>Document index</span><span class="ui-nav on"><i class="ic ic-flow"></i>Approval flows</span>
                     <span class="sp"></span>
                     <div class="ui-me"><span>SB</span><p>Admin User<small>Admin</small></p></div>
                   </aside>
                   <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
                     <div class="ui-head"><h1><span class="ui-crumb">Approval flow</span></h1><span class="ui-btn ui-btn--grn">Save and notify</span></div>
                     <div class="ui-row2"><label class="ui-field">Drawing type<span class="dd">Structural drawing</span></label><label class="ui-field">Project<span class="dd">Sample Project, Package A</span></label></div>
                     <table class="ui-table">
@@ -297,19 +302,21 @@
                     <span class="ui-btn ui-btn--ghost" style="align-self:flex-start">+ Add level</span>
                   </div>
                 </div>
-              </div>
+              </div></div><div class="lap__base"></div></div>
               <figcaption><b><i>01</i>Admin · approval flow</b>Levels, reviewers, days and checklists per drawing type. The chain on the previous page, as a table.</figcaption>
             </figure>
             <figure class="dbx-web">
-              <div class="uiw" style="--ar:1280/700" role="img" aria-label="Contractor: new drawing review, step 1 of 2, specifications. Fields for drawing number, title, revision, package, batch, document type and structure, most filled in from the document index.">
-                <div class="ui ui-web" style="height:700px">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Contractor: new drawing review, step 1 of 2, specifications. Fields for drawing number, title, revision, package, batch, document type and structure, most filled in from the document index.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/drawing-review</span></div>
                   <aside class="ui-side">
                     <div class="ui-logo"><i>pmc</i><s></s></div>
-                    <span class="ui-nav on">Drawing review</span><span class="ui-nav">Non-compliance</span><span class="ui-nav">Completed</span>
+                    <span class="ui-nav on"><i class="ic ic-file"></i>Drawing review</span><span class="ui-nav"><i class="ic ic-alert"></i>Non-compliance</span><span class="ui-nav"><i class="ic ic-done"></i>Completed</span>
                     <span class="sp"></span>
                     <div class="ui-me"><span>KS</span><p>Contractor User<small>Contractor</small></p></div>
                   </aside>
                   <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
                     <div class="ui-head"><h1><span class="ui-crumb">New drawing review</span></h1><div class="ui-steps"><span class="on" data-n="1">Specifications</span><i></i><span data-n="2">Attachments</span></div></div>
                     <div class="ui-panel" style="display:grid;gap:14px">
                       <label class="ui-field">Drawing number<span class="dd">SMP-STR-001 · from document index</span></label>
@@ -321,7 +328,7 @@
                     <div class="ui-actions"><span class="ui-btn">Next: attachments</span></div>
                   </div>
                 </div>
-              </div>
+              </div></div><div class="lap__base"></div></div>
               <figcaption><b><i>02</i>Contractor · submit</b>Pick a drawing number and most fields fill in from the index. Step 2 asks for the files each drawing type requires.</figcaption>
             </figure>
           </div>
@@ -332,15 +339,17 @@
           <h2 id="h-review" class="db__h">A checklist instead of a letter, and one report from every level</h2>
           <div class="dbx-web2">
             <figure class="dbx-web">
-              <div class="uiw" style="--ar:1280/700" role="img" aria-label="Reviewer checklist: parameters with pass or fail, critical ones marked, a comment for each, a general report box, and approve or reject.">
-                <div class="ui ui-web" style="height:700px">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Reviewer checklist: parameters with pass or fail, critical ones marked, a comment for each, a general report box, and approve or reject.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/checklist</span></div>
                   <aside class="ui-side">
                     <div class="ui-logo"><i>pmc</i><s></s></div>
-                    <span class="ui-nav">Drawing details</span><span class="ui-nav">Overall report</span><span class="ui-nav on">Checklist</span>
+                    <span class="ui-nav"><i class="ic ic-info"></i>Drawing details</span><span class="ui-nav"><i class="ic ic-chart"></i>Overall report</span><span class="ui-nav on"><i class="ic ic-clip"></i>Checklist</span>
                     <span class="sp"></span>
                     <div class="ui-me"><span>VR</span><p>Reviewer 01<small>Design head</small></p></div>
                   </aside>
                   <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
                     <div class="ui-head"><h1><span class="ui-crumb">Checklist</span><small>SMP-STR-001 · R3 · Structural, 14 items</small></h1><span class="ui-pill ui-pill--o">Day 3 of 5</span></div>
                     <table class="ui-check">
                       <thead><tr><th>Item</th><th>Pass</th><th>Comment</th></tr></thead>
@@ -356,19 +365,21 @@
                     <div class="ui-actions"><span class="ui-btn ui-btn--ghost">Upload file</span><span class="ui-btn ui-btn--red">Reject</span><span class="ui-btn ui-btn--grn">Approve</span></div>
                   </div>
                 </div>
-              </div>
+              </div></div><div class="lap__base"></div></div>
               <figcaption><b><i>03</i>Reviewer · checklist</b>Pass or fail per item with a reason. Items marked * are critical: if one fails, the drawing goes back.</figcaption>
             </figure>
             <figure class="dbx-web">
-              <div class="uiw" style="--ar:1280/700" role="img" aria-label="Overall report: tabs for each level's report, the design head's checklist results, a general comment, and the team leader's accept or reject.">
-                <div class="ui ui-web" style="height:700px">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Overall report: tabs for each level's report, the design head's checklist results, a general comment, and the team leader's accept or reject.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/overall-report</span></div>
                   <aside class="ui-side">
                     <div class="ui-logo"><i>pmc</i><s></s></div>
-                    <span class="ui-nav">Drawing details</span><span class="ui-nav on">Overall report</span><span class="ui-nav">Checklist</span>
+                    <span class="ui-nav"><i class="ic ic-info"></i>Drawing details</span><span class="ui-nav on"><i class="ic ic-chart"></i>Overall report</span><span class="ui-nav"><i class="ic ic-clip"></i>Checklist</span>
                     <span class="sp"></span>
                     <div class="ui-me"><span>AN</span><p>Team Lead<small>Team leader</small></p></div>
                   </aside>
                   <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
                     <div class="ui-head"><h1><span class="ui-crumb">Overall report</span><small>SMP-STR-001 · R3</small></h1><div style="display:flex;gap:8px"><span class="ui-btn ui-btn--red">Reject review</span><span class="ui-btn ui-btn--grn">Accept review</span></div></div>
                     <div class="ui-sub"><span>Team leader</span><span class="on">Design head</span><span>Designer</span></div>
                     <table class="ui-check">
@@ -384,7 +395,7 @@
                     <label class="ui-field">General comment from design head<span class="big">Approve with comment: add lap lengths in the next issue.</span></label>
                   </div>
                 </div>
-              </div>
+              </div></div><div class="lap__base"></div></div>
               <figcaption><b><i>04</i>Team leader · overall report</b>Every level's checklist in one place, so the final call and the generated letter rest on the same evidence.</figcaption>
             </figure>
           </div>
