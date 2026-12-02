@@ -50,3 +50,6 @@
 @media (prefers-reduced-motion: reduce) {
   .sun-loader, .sun-loader__inner { transition: none; }
 }
+
+/* shown once per session: skipped entirely on later loads */
+html.sun-seen .sun-loader { display: none; }

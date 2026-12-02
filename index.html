@@ -2,6 +2,10 @@
 <html lang="en" class="is-loading">
 <head>
   <meta charset="utf-8">
+  <script>
+    // the sun loader plays once per visit: later loads of the home page in the same tab session skip it
+    try { if (sessionStorage.getItem("sg-sun-seen")) { var de = document.documentElement; de.classList.remove("is-loading"); de.classList.add("sun-seen"); } } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Saumya Garg · UX Designer & Artist</title>
   <meta name="description" content="Saumya Garg (SaGa) is a UX designer and artist building experiences that are functional and visually compelling.">

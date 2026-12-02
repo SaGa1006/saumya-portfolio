@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing Review for PMCs · Saumya Garg</title>
+  <meta name="description" content="A shipped web tool for submitting, reviewing and approving construction drawings: every revision on one record, a configurable review chain, checklists instead of letters. A UX case study by Saumya Garg at Debound, shared within NDA limits.">
+  <meta name="theme-color" content="#fae4b2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Poppins:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/port.css">
+  <link rel="stylesheet" href="css/debound.css">
+  <link rel="stylesheet" href="css/debound-ui.css">
+</head>
+<body class="db-page">
+  <header class="nav">
+    <a class="nav__brand" href="/" aria-label="Uxban.SaGa, home"><img src="assets/hero/wordmark.webp" width="294" height="45" alt=""></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="/#work" aria-current="page">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#my-lens">My Lens</a></li>
+        <li><a href="off-the-map.html">Off the Map</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Get in Touch<span class="sr-only">: book a 30 minute call (opens in a new tab)</span></a>
+  </header>
+
+  <main class="db db--red">
+    <div class="db__bar">
+      <a class="db__back" href="debound.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Debound</a>
+      <p class="case__title">Drawing Review</p>
+    </div>
+
+    <article class="db__sheet">
+      <div class="db__in db__cover">
+        <header class="db__hero">
+          <div>
+            <p class="db__kicker"><span>Debound</span><span>B2B SaaS</span><span>Web app</span><span>Shipped</span></p>
+            <h1 class="db__title">Drawing Review<em>From email chains to one record per drawing</em></h1>
+            <p class="db__lede">Before a contractor builds anything, its drawings have to be checked and approved by the consultant's design team. That review ran on email: heavy attachments, comments in formal letters, and revisions nobody could line up. I designed a web tool where a drawing is submitted once, moves through a review chain each project sets up, and keeps every revision on the same record until it's approved.</p>
+            <a class="db__go" href="#before">See the change<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="db__heroart" style="display:block">
+            <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="The team leader's drawing review home: tabs for to do, in progress, non-compliance, completed and cancelled, three counters, and a table of drawings with a review deadline and one action each. Rebuilt with dummy data.">
+              <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/drawing-review</span></div>
+                <aside class="ui-side">
+                  <div class="ui-logo"><i>pmc</i><s></s></div>
+                  <span class="ui-nav"><i class="ic ic-grid"></i>Supervision</span><span class="ui-nav on"><i class="ic ic-file"></i>Drawing review</span><span class="ui-nav"><i class="ic ic-folder"></i>Document index</span><span class="ui-nav"><i class="ic ic-sliders"></i>Admin</span>
+                  <span class="sp"></span>
+                  <div class="ui-me"><span>AN</span><p>Team Lead<small>Team leader</small></p></div>
+                </aside>
+                <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
+                  <div class="ui-head"><h1>Drawing Review</h1><span class="ui-btn">+ New drawing review</span></div>
+                  <div class="ui-tabs"><span class="on">To do <em>9</em></span><span>In progress <em>14</em></span><span>Non-compliance <em>3</em></span><span>Completed <em>112</em></span><span>Cancelled <em>2</em></span></div>
+                  <div class="ui-kpis">
+                    <div class="ui-kpi"><p>Drawings approved this month</p><div><strong>38</strong><span>+12%</span></div></div>
+                    <div class="ui-kpi"><p>Non-compliances raised</p><div><strong>6</strong><span class="dn">+2</span></div></div>
+                    <div class="ui-kpi"><p>Waiting on my approval</p><div><strong>9</strong><span class="nt">3 due today</span></div></div>
+                  </div>
+                  <table class="ui-table">
+                    <thead><tr><th>Drawing</th><th>Received</th><th>Rev.</th><th>Package</th><th>Review time</th><th>Action</th></tr></thead>
+                    <tbody>
+                      <tr class="late"><td><b>Block A, footing details</b><small>SMP-STR-001</small></td><td>2 Aug, 11:20</td><td><b>R3</b></td><td>Package A</td><td class="ui-tat" style="color:#b91c1c">8 of 7 days<s style="--v:100%;--c:#ef4444"></s></td><td><span class="ui-abtn ui-abtn--r">Publish NCR</span></td></tr>
+                      <tr><td><b>Pipeline, layout sheet 4</b><small>SMP-GA-004</small></td><td>6 Aug, 16:05</td><td><b>R1</b></td><td>Package A</td><td class="ui-tat">3 of 7 days<s style="--v:43%"></s></td><td><span class="ui-abtn ui-abtn--p">Review</span></td></tr>
+                      <tr><td><b>Chamber 03, general layout</b><small>SMP-GA-002</small></td><td>7 Aug, 09:40</td><td><b>R0</b></td><td>Package B</td><td class="ui-tat">2 of 7 days<s style="--v:29%"></s></td><td><span class="ui-abtn">Cross-verify</span></td></tr>
+                      <tr><td><b>Tank 01, column details</b><small>SMP-STR-007</small></td><td>8 Aug, 14:15</td><td><b>R2</b></td><td>Package C</td><td class="ui-tat">1 of 5 days<s style="--v:20%;--c:#16a34a"></s></td><td><span class="ui-abtn">Recommend</span></td></tr>
+                      <tr><td><b>Pump house, roof slab</b><small>SMP-STR-012</small></td><td>9 Aug, 10:30</td><td><b>R0</b></td><td>Package B</td><td class="ui-tat">0 of 7 days<s style="--v:4%"></s></td><td><span class="ui-abtn">Assign</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div></div><div class="lap__base"></div></div>
+          </div>
+        </header>
+
+        <dl class="db__sum">
+          <div><dt>Problem</dt><dd>Drawing reviews ran on email and letters, so status, comments and revisions were scattered and approvals held up work on site.</dd></div>
+          <div><dt>My role</dt><dd>Product designer. <b>I led the design end to end alongside the PM</b>: research, flows, information architecture, wireframes and UI. The design manager oversaw and reviewed.</dd></div>
+          <div><dt>Team · Timeline</dt><dd>1 design manager, me, 2 PMs, 6 engineers · <b>May to Sept 2024</b></dd></div>
+          <div class="is-out"><dt>Outcome</dt><dd><b>Shipped</b> after my internship ended. Used by contractor and consultant teams on live projects.</dd></div>
+        </dl>
+
+        <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, people and drawings stay private. Every screen on this page is rebuilt in code with made-up names and numbers, in a sample visual style, so nothing matches the real product. <a href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a private walkthrough</a> to see the original files.</p>
+
+        <section class="db__sec" id="before" aria-labelledby="h-ba" style="scroll-margin-top:120px">
+          <p class="db__lbl"><i>0.0</i>The change in one picture</p>
+          <h2 id="h-ba" class="db__h db__h--wide">One drawing, before and after</h2>
+          <div class="db__ba">
+            <div>
+              <h3>Before · an inbox</h3>
+              <div class="db__mail" aria-label="An example email thread">
+                <p>RE: RE: FW: Block A drawings (revised) <span>2 Aug</span><small>Attachment too large, sent as a link</small></p>
+                <p>Letter 001: comments on footing details <span>29 Jul</span><small>"Refer to the beam near grid A"</small></p>
+                <p>Which revision is final? <span>27 Jul</span><small>Phone call to follow</small></p>
+                <p>FW: Block A drawings <span>22 Jul</span><small>Forwarded to two reviewers</small></p>
+              </div>
+            </div>
+            <span class="db__wire" aria-hidden="true"></span>
+            <div class="is-after">
+              <h3>After · one record</h3>
+              <div class="db__rec">
+                <header>SMP-STR-001 · Raft reinforcement <span>In review</span></header>
+                <ol>
+                  <li><b>R2</b>Resubmitted, 2 open comments carried over<span>Today</span></li>
+                  <li><b>R1</b>Returned: 4 checklist items failed<span>29 Jul</span></li>
+                  <li><b>R0</b>Submitted, routed to 2 reviewers<span>22 Jul</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <nav class="db__track" aria-label="Design process">
+        <ol>
+          <li><a href="#empathize"><span>01</span>Empathize</a></li>
+          <li><a href="#define"><span>02</span>Define</a></li>
+          <li><a href="#ideate"><span>03</span>Ideate</a></li>
+          <li><a href="#prototype"><span>04</span>Design</a></li>
+          <li><a href="#test"><span>05</span>Outcome</a></li>
+        </ol>
+      </nav>
+
+      <div class="db__in">
+        <div class="db__board">
+        <div class="db__stage" id="empathize">
+          <b aria-hidden="true">01</b>
+          <h2>Empathize</h2>
+          <p>Following one drawing from the contractor's desk to an approval, and counting the emails on the way.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-eco">
+          <p class="db__lbl"><i>1.1</i>Who touches a drawing</p>
+          <h2 id="h-eco" class="db__h">A drawing passes through several hands before anyone can build from it</h2>
+          <p class="db__p">I interviewed the people on each side of a review and clustered what they said with affinity mapping. The contractor submits, the consultant's team leader routes it, and specialists check their part. Comments go back, the contractor revises, and the cycle repeats until the drawing is approved for construction.</p>
+          <div class="db__eco">
+            <div class="db__card"><small>Submits</small><h3>Contractor</h3><p>Prepares drawings, answers comments, resubmits revisions. Can't build until approval.</p></div>
+            <span class="db__wire" aria-hidden="true"></span>
+            <div class="db__card is-us"><small>Routes and decides</small><h3>Team leader</h3><p>Receives every submission, assigns reviewers, watches deadlines, signs off.</p></div>
+            <span class="db__wire" aria-hidden="true"></span>
+            <div class="db__card"><small>Checks</small><h3>Design reviewers</h3><p>Design head and specialists, each checking the part of the drawing that is theirs.</p></div>
+          </div>
+          <div class="db__grid">
+            <article class="db__card"><small>Interviews</small><h3>Both sides of a review</h3><p>Contractors who submit, team leaders who route, and reviewers who check. Each walked through a drawing they'd recently fought over.</p></article>
+            <article class="db__card"><small>Synthesis</small><h3>Affinity mapping</h3><p>Notes clustered with the PM into the six pain points below.</p></article>
+            <article class="db__card"><small>Mapping</small><h3>Role journeys</h3><p>One journey per role, from submission to approval, to find every handoff the email trail was hiding.</p></article>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-domain">
+          <p class="db__lbl"><i>1.2</i>Legend</p>
+          <h2 id="h-domain" class="db__h">The vocabulary of a drawing register</h2>
+          <dl class="db__legend">
+            <div><dt>GA</dt><dd><b>General arrangement</b>The overall layout drawing. Detail drawings hang off it.</dd></div>
+            <div><dt>R0–Rn</dt><dd><b>Revision</b>Each resubmission gets the next number. The history matters as much as the latest sheet.</dd></div>
+            <div><dt>DCI</dt><dd><b>Document control index</b>The register of every drawing on a project, with its number and status.</dd></div>
+            <div><dt>TL</dt><dd><b>Transmittal letter</b>The formal numbered letter that goes with every submission and reply.</dd></div>
+            <div><dt>TAT</dt><dd><b>Turnaround time</b>How long a review may take. Late reviews hold up the site.</dd></div>
+            <div><dt>NCR</dt><dd><b>Non-compliance report</b>Published when a drawing fails critical checks.</dd></div>
+          </dl>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-pain">
+          <p class="db__lbl"><i>1.3</i>Pain points</p>
+          <h2 id="h-pain" class="db__h">Where the email trail breaks</h2>
+          <div class="db__grid">
+            <article class="db__card"><small>Status</small><h3>Nobody knows where it is</h3><p>With a reviewer, back with the contractor, or approved? Answering takes a phone call.</p></article>
+            <article class="db__card"><small>Comments</small><h3>Feedback lives off the sheet</h3><p>Comments in letters point at "the beam near grid C", and the contractor has to find it again.</p></article>
+            <article class="db__card"><small>Revisions</small><h3>History is lost</h3><p>Each revision starts a new thread, so checking an old comment means digging through the inbox.</p></article>
+            <article class="db__card"><small>Deadlines</small><h3>Reviews run late quietly</h3><p>There's no clock on a review, so a late one is noticed only when the site stops.</p></article>
+            <article class="db__card"><small>Routing</small><h3>Every project routes differently</h3><p>Who checks what, and in which order, changes by project and by drawing type.</p></article>
+            <article class="db__card"><small>Paperwork</small><h3>Every reply is a letter</h3><p>Even a small reply needs a numbered, signed letter written by hand.</p></article>
+          </div>
+        </section>
+        </div>
+        <div class="db__board">
+        <div class="db__stage" id="define">
+          <b aria-hidden="true">02</b>
+          <h2>Define</h2>
+          <p>From a pile of threads to one question: where is this drawing, and what's left to fix?</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-define">
+          <p class="db__lbl"><i>2.1</i>Problem statement</p>
+          <h2 id="h-define" class="sr-only">Problem statement</h2>
+          <p class="db__problem">Drawing reviews run on email and letters, so status, comments and revision history are scattered, reviews slip without anyone noticing, and work on site waits.</p>
+          <ul class="db__hmw">
+            <li><b>HMW-01</b>How might we make every drawing's status visible at a glance, to every party, without a phone call?</li>
+            <li><b>HMW-02</b>How might we let each project define its own review chain without custom builds?</li>
+            <li><b>HMW-03</b>How might we keep every revision and its comments together, so nothing gets lost?</li>
+          </ul>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-goals">
+          <p class="db__lbl"><i>2.2</i>Design goals · Spec</p>
+          <h2 id="h-goals" class="db__h">What the tool had to promise</h2>
+          <dl class="db__spec">
+            <div><dt>G-01</dt><dd>One record</dd><dd>A drawing is one record from first submission to approval. Revisions stack on it.</dd></div>
+            <div><dt>G-02</dt><dd>Configurable chain</dd><dd>Each project sets its levels, reviewers and deadlines once.</dd></div>
+            <div><dt>G-03</dt><dd>On the clock</dd><dd>Every review shows its deadline, and late ones rise to the top.</dd></div>
+            <div><dt>G-04</dt><dd>Letters for free</dd><dd>The formal reply is generated from the review, not written by hand.</dd></div>
+          </dl>
+        </section>
+        </div>
+        <div class="db__board">
+        <div class="db__stage" id="ideate">
+          <b aria-hidden="true">03</b>
+          <h2>Ideate</h2>
+          <p>Designing the chain before designing the screens.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-chain">
+          <p class="db__lbl"><i>3.1</i>The review chain</p>
+          <h2 id="h-chain" class="db__h db__h--wide">Every decision either moves a drawing up a level, or sends it back with reasons</h2>
+          <p class="db__p">A simplified, generic version of the chain. Each project decides how many levels it has, who sits at each one, and how many days they get.</p>
+          <div class="db__flow">
+            <svg viewBox="0 0 960 300" role="img" aria-label="A contractor submits to the team leader, who routes the drawing to a design head and then a designer. Each level checks a checklist and either passes it up or returns it. At the end the team leader recommends to the client or approves to the contractor, or publishes a non-compliance.">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fc1e3"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6b5b"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5fd08a"/></marker></defs>
+              <g font-family="Poppins, sans-serif" font-size="13" fill="#eaf2f8">
+                <rect rx="10" x="10" y="120" width="130" height="56" fill="#10293b" stroke="#8fc1e3"/><text x="75" y="153" text-anchor="middle">Contractor</text>
+                <rect rx="10" x="220" y="120" width="150" height="56" fill="#ff6b5b"/><text x="295" y="146" text-anchor="middle" fill="#2a0703" font-weight="700">Team leader</text><text x="295" y="164" text-anchor="middle" fill="#2a0703" font-size="11">Level 1</text>
+                <rect rx="10" x="450" y="120" width="150" height="56" fill="#10293b" stroke="#8fc1e3"/><text x="525" y="146" text-anchor="middle">Design head</text><text x="525" y="164" text-anchor="middle" fill="#9cb5c8" font-size="11">Level 2</text>
+                <rect rx="10" x="680" y="120" width="150" height="56" fill="#10293b" stroke="#8fc1e3"/><text x="755" y="146" text-anchor="middle">Designer</text><text x="755" y="164" text-anchor="middle" fill="#9cb5c8" font-size="11">Level 3</text>
+                <path d="M140 148H218" stroke="#8fc1e3" stroke-width="2" marker-end="url(#ah)"/>
+                <path d="M370 148H448" stroke="#8fc1e3" stroke-width="2" marker-end="url(#ah)"/>
+                <path d="M600 148H678" stroke="#8fc1e3" stroke-width="2" marker-end="url(#ah)"/>
+                <text x="409" y="140" text-anchor="middle" fill="#9cb5c8" font-size="11">checklist ✓</text>
+                <text x="639" y="140" text-anchor="middle" fill="#9cb5c8" font-size="11">checklist ✓</text>
+                <path d="M755 176V230H330V180" fill="none" stroke="#8fc1e3" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ah)"/>
+                <text x="545" y="250" text-anchor="middle" fill="#9cb5c8" font-size="11">consolidated report back to the team leader</text>
+                <path d="M525 120V80H90V118" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ahr)"/>
+                <text x="300" y="72" fill="#ff8a7d" font-size="11">critical item fails: back to contractor, new revision</text>
+                <rect rx="10" x="860" y="40" width="94" height="44" fill="#10293b" stroke="#5fd08a"/><text x="907" y="60" text-anchor="middle" font-size="11">Recommend</text><text x="907" y="75" text-anchor="middle" font-size="11" fill="#9cb5c8">to client</text>
+                <rect rx="10" x="860" y="126" width="94" height="44" fill="#10293b" stroke="#5fd08a"/><text x="907" y="146" text-anchor="middle" font-size="11">Approve</text><text x="907" y="161" text-anchor="middle" font-size="11" fill="#9cb5c8">to contractor</text>
+                <rect rx="10" x="860" y="212" width="94" height="44" fill="#10293b" stroke="#ff6b5b"/><text x="907" y="232" text-anchor="middle" font-size="11">Publish</text><text x="907" y="247" text-anchor="middle" font-size="11" fill="#9cb5c8">NCR</text>
+                <path d="M240 120V24H907V38" fill="none" stroke="#5fd08a" stroke-width="2" marker-end="url(#ahg)"/>
+                <path d="M830 148H858" stroke="#5fd08a" stroke-width="2" marker-end="url(#ahg)"/>
+                <path d="M830 170Q845 205 858 228" fill="none" stroke="#ff6b5b" stroke-width="2" marker-end="url(#ahr)"/>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-letter">
+          <p class="db__lbl"><i>3.2</i>Automating the letter</p>
+          <h2 id="h-letter" class="db__h db__h--wide">The formal reply writes itself from the review</h2>
+          <p class="db__p">Letters weren't going away: they're how contracts record decisions. So instead of removing them, the review fills one in.</p>
+          <ol class="db__pipe">
+            <li>Draft filled from the review's comments</li>
+            <li>Uploaded to the document system for a letter number</li>
+            <li>Number added to the header</li>
+            <li>Converted to PDF</li>
+            <li>Digitally signed</li>
+            <li>Sent to the contractor, client in copy</li>
+          </ol>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-dec">
+          <p class="db__lbl"><i>3.3</i>Key decisions</p>
+          <h2 id="h-dec" class="db__h">Three choices that shaped everything after</h2>
+          <div class="db__grid">
+            <article class="db__card is-pick"><small>Data model</small><h3>A drawing, not a submission</h3><p>Each drawing is one record and revisions stack inside it, so history, comments and status live together.</p></article>
+            <article class="db__card is-pick"><small>Workflow</small><h3>The project sets the chain</h3><p>An admin page defines levels, reviewers, deadlines and checklists per drawing type. No custom builds.</p></article>
+            <article class="db__card is-pick"><small>Review</small><h3>Critical items decide</h3><p>Checklists mark some items as critical. If a critical item fails, the drawing goes back, so judgement is consistent across reviewers.</p></article>
+          </div>
+        </section>
+        </div>
+        <div class="db__board">
+        <div class="db__stage" id="prototype">
+          <b aria-hidden="true">04</b>
+          <h2>Design</h2>
+          <p>The shipped flows, redrawn in a sample visual style with sample data, in the order a drawing meets them.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-setup">
+          <p class="db__lbl"><i>4.1</i>Setup and submission</p>
+          <h2 id="h-setup" class="db__h">The project defines the chain once. The contractor submits in two steps.</h2>
+          <div class="dbx-web2">
+            <figure class="dbx-web">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Admin: approval flow for a drawing type, with a table of levels, each with a stage name, review time, approval type, reviewer, checklist and verification.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/approval-flows</span></div>
+                  <aside class="ui-side">
+                    <div class="ui-logo"><i>pmc</i><s></s></div>
+                    <span class="ui-nav"><i class="ic ic-file"></i>Drawing review</span><span class="ui-nav"><i class="ic ic-folder"></i>Document index</span><span class="ui-nav on"><i class="ic ic-flow"></i>Approval flows</span>
+                    <span class="sp"></span>
+                    <div class="ui-me"><span>SB</span><p>Admin User<small>Admin</small></p></div>
+                  </aside>
+                  <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
+                    <div class="ui-head"><h1><span class="ui-crumb">Approval flow</span></h1><span class="ui-btn ui-btn--grn">Save and notify</span></div>
+                    <div class="ui-row2"><label class="ui-field">Drawing type<span class="dd">Structural drawing</span></label><label class="ui-field">Project<span class="dd">Sample Project, Package A</span></label></div>
+                    <table class="ui-table">
+                      <thead><tr><th>Level</th><th>Stage</th><th>Review time</th><th>Approval type</th><th>Reviewer</th><th>Checklist</th><th>Verify</th></tr></thead>
+                      <tbody>
+                        <tr class="wh"><td><b>1</b></td><td>Routing</td><td>2 days</td><td>Specific person</td><td>Team Lead</td><td><span class="ui-attach">Routing list</span></td><td><span class="ui-yn"><i class="y">✓</i></span></td></tr>
+                        <tr class="wh"><td><b>2</b></td><td>Design check</td><td>5 days</td><td>Specific person</td><td>Reviewer 01</td><td><span class="ui-attach">Structural, 14</span></td><td><span class="ui-yn"><i class="y">✓</i></span></td></tr>
+                        <tr class="wh"><td><b>3</b></td><td>Detail check</td><td>4 days</td><td>Chosen at routing</td><td>Any designer</td><td><span class="ui-attach">Detailing, 9</span></td><td><span class="ui-yn"><i>✓</i></span></td></tr>
+                        <tr class="wh"><td><b>4</b></td><td>Decision</td><td>1 day</td><td>Specific person</td><td>Team Lead</td><td><span class="ui-attach ui-attach--add">None</span></td><td><span class="ui-yn"><i>✓</i></span></td></tr>
+                      </tbody>
+                    </table>
+                    <span class="ui-btn ui-btn--ghost" style="align-self:flex-start">+ Add level</span>
+                  </div>
+                </div>
+              </div></div><div class="lap__base"></div></div>
+              <figcaption><b><i>01</i>Admin · approval flow</b>Levels, reviewers, days and checklists per drawing type. The chain on the previous page, as a table.</figcaption>
+            </figure>
+            <figure class="dbx-web">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Contractor: new drawing review, step 1 of 2, specifications. Fields for drawing number, title, revision, package, batch, document type and structure, most filled in from the document index.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/drawing-review</span></div>
+                  <aside class="ui-side">
+                    <div class="ui-logo"><i>pmc</i><s></s></div>
+                    <span class="ui-nav on"><i class="ic ic-file"></i>Drawing review</span><span class="ui-nav"><i class="ic ic-alert"></i>Non-compliance</span><span class="ui-nav"><i class="ic ic-done"></i>Completed</span>
+                    <span class="sp"></span>
+                    <div class="ui-me"><span>KS</span><p>Contractor User<small>Contractor</small></p></div>
+                  </aside>
+                  <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
+                    <div class="ui-head"><h1><span class="ui-crumb">New drawing review</span></h1><div class="ui-steps"><span class="on" data-n="1">Specifications</span><i></i><span data-n="2">Attachments</span></div></div>
+                    <div class="ui-panel" style="display:grid;gap:14px">
+                      <label class="ui-field">Drawing number<span class="dd">SMP-STR-001 · from document index</span></label>
+                      <div class="ui-row2"><label class="ui-field">Drawing title<span>Block A, footing details</span></label><label class="ui-field">Contractor<span>Contractor A</span></label></div>
+                      <div class="ui-row3"><label class="ui-field">Package<span>Package A</span></label><label class="ui-field">Revision<span>R3</span></label><label class="ui-field">Batch<span>B-01</span></label></div>
+                      <div class="ui-row2"><label class="ui-field">Document type<span class="dd">Structural drawing</span></label><label class="ui-field">Structure<span class="dd">Block A · footing</span></label></div>
+                      <label class="ui-field">What changed in this revision<span class="big">Sample note: bar spacing revised as per comments on R2.</span></label>
+                    </div>
+                    <div class="ui-actions"><span class="ui-btn">Next: attachments</span></div>
+                  </div>
+                </div>
+              </div></div><div class="lap__base"></div></div>
+              <figcaption><b><i>02</i>Contractor · submit</b>Pick a drawing number and most fields fill in from the index. Step 2 asks for the files each drawing type requires.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-review">
+          <p class="db__lbl"><i>4.2</i>Review</p>
+          <h2 id="h-review" class="db__h">A checklist instead of a letter, and one report from every level</h2>
+          <div class="dbx-web2">
+            <figure class="dbx-web">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Reviewer checklist: parameters with pass or fail, critical ones marked, a comment for each, a general report box, and approve or reject.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/checklist</span></div>
+                  <aside class="ui-side">
+                    <div class="ui-logo"><i>pmc</i><s></s></div>
+                    <span class="ui-nav"><i class="ic ic-info"></i>Drawing details</span><span class="ui-nav"><i class="ic ic-chart"></i>Overall report</span><span class="ui-nav on"><i class="ic ic-clip"></i>Checklist</span>
+                    <span class="sp"></span>
+                    <div class="ui-me"><span>VR</span><p>Reviewer 01<small>Design head</small></p></div>
+                  </aside>
+                  <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
+                    <div class="ui-head"><h1><span class="ui-crumb">Checklist</span><small>SMP-STR-001 · R3 · Structural, 14 items</small></h1><span class="ui-pill ui-pill--o">Day 3 of 5</span></div>
+                    <table class="ui-check">
+                      <thead><tr><th>Item</th><th>Pass</th><th>Comment</th></tr></thead>
+                      <tbody>
+                        <tr class="ok"><td>Bar sizes match design <sup>*</sup></td><td><span class="ui-yn"><i class="y">✓</i><i>✕</i></span></td><td>Matches sample calc</td></tr>
+                        <tr class="ok"><td>Clear cover stated <sup>*</sup></td><td><span class="ui-yn"><i class="y">✓</i><i>✕</i></span></td><td>As per sample spec</td></tr>
+                        <tr class="no"><td>Lap lengths shown</td><td><span class="ui-yn"><i>✓</i><i class="n">✕</i></span></td><td>Missing at the construction joint</td></tr>
+                        <tr><td>Grid references match GA</td><td><span class="ui-yn"><i>✓</i><i>✕</i></span></td><td class="m">Add a comment</td></tr>
+                        <tr><td>Revision cloud on changes</td><td><span class="ui-yn"><i>✓</i><i>✕</i></span></td><td class="m">Add a comment</td></tr>
+                      </tbody>
+                    </table>
+                    <label class="ui-field">Report of review<span class="big">Critical items pass. Lap lengths to be added before construction.</span></label>
+                    <div class="ui-actions"><span class="ui-btn ui-btn--ghost">Upload file</span><span class="ui-btn ui-btn--red">Reject</span><span class="ui-btn ui-btn--grn">Approve</span></div>
+                  </div>
+                </div>
+              </div></div><div class="lap__base"></div></div>
+              <figcaption><b><i>03</i>Reviewer · checklist</b>Pass or fail per item with a reason. Items marked * are critical: if one fails, the drawing goes back.</figcaption>
+            </figure>
+            <figure class="dbx-web">
+              <div class="lap"><div class="lap__lid"><div class="uiw" style="--ar:1280/800" role="img" aria-label="Overall report: tabs for each level's report, the design head's checklist results, a general comment, and the team leader's accept or reject.">
+                <div class="ui ui-web">
+                <div class="ui-chrome"><i></i><i></i><i></i><span><i class="ic ic-lock"></i>app.sample-pmc.com/overall-report</span></div>
+                  <aside class="ui-side">
+                    <div class="ui-logo"><i>pmc</i><s></s></div>
+                    <span class="ui-nav"><i class="ic ic-info"></i>Drawing details</span><span class="ui-nav on"><i class="ic ic-chart"></i>Overall report</span><span class="ui-nav"><i class="ic ic-clip"></i>Checklist</span>
+                    <span class="sp"></span>
+                    <div class="ui-me"><span>AN</span><p>Team Lead<small>Team leader</small></p></div>
+                  </aside>
+                  <div class="ui-main">
+                  <div class="ui-top"><span class="ui-proj">Sample Project<em>/</em>Package A<i class="ic ic-chev"></i></span><span class="ui-find"><i class="ic ic-search"></i>Search drawings, requests<kbd>⌘K</kbd></span><span class="ui-ibtn dot"><i class="ic ic-bell"></i></span></div>
+                    <div class="ui-head"><h1><span class="ui-crumb">Overall report</span><small>SMP-STR-001 · R3</small></h1><div style="display:flex;gap:8px"><span class="ui-btn ui-btn--red">Reject review</span><span class="ui-btn ui-btn--grn">Accept review</span></div></div>
+                    <div class="ui-sub"><span>Team leader</span><span class="on">Design head</span><span>Designer</span></div>
+                    <table class="ui-check">
+                      <thead><tr><th>Item</th><th>Result</th><th>Comment</th></tr></thead>
+                      <tbody>
+                        <tr class="ok"><td>Bar sizes match design <sup>*</sup></td><td><span class="ui-yn"><i class="y">✓</i></span></td><td>Matches sample calc</td></tr>
+                        <tr class="ok"><td>Clear cover stated <sup>*</sup></td><td><span class="ui-yn"><i class="y">✓</i></span></td><td>As per sample spec</td></tr>
+                        <tr class="ok"><td>Concrete grade stated <sup>*</sup></td><td><span class="ui-yn"><i class="y">✓</i></span></td><td>As per sample spec</td></tr>
+                        <tr class="no"><td>Lap lengths shown</td><td><span class="ui-yn"><i class="n">✕</i></span></td><td>Missing at the construction joint</td></tr>
+                        <tr class="ok"><td>Grid references match GA</td><td><span class="ui-yn"><i class="y">✓</i></span></td><td>OK</td></tr>
+                      </tbody>
+                    </table>
+                    <label class="ui-field">General comment from design head<span class="big">Approve with comment: add lap lengths in the next issue.</span></label>
+                  </div>
+                </div>
+              </div></div><div class="lap__base"></div></div>
+              <figcaption><b><i>04</i>Team leader · overall report</b>Every level's checklist in one place, so the final call and the generated letter rest on the same evidence.</figcaption>
+            </figure>
+          </div>
+          <p class="db__p" style="margin-top:32px">Drawing Review uses the same component kit as the supervision app. <a href="debound-supervision.html#h-ds">See the design system</a>.</p>
+        </section>
+        </div>
+        <div class="db__board">
+        <div class="db__stage" id="test">
+          <b aria-hidden="true">05</b>
+          <h2>Outcome</h2>
+          <p>Shipped after my internship, and how we'd know it worked.</p>
+        </div>
+
+        <section class="db__sec" aria-labelledby="h-val">
+          <p class="db__lbl"><i>5.1</i>Where it landed</p>
+          <h2 id="h-val" class="db__h">From letters to a register people can trust</h2>
+          <div class="db__ship">
+            <div><strong>Shipped</strong><p>Went live after my internship ended. Contractors submit and consultant teams review drawings in the tool on live projects.</p></div>
+            <div><strong>1 record</strong><p>Per drawing, across every revision, instead of a new email thread for each one.</p></div>
+            <div><strong>6 → 1</strong><p>Draft, number, header, PDF, signature and sending: the formal letter now runs from one accept.</p></div>
+          </div>
+          <h3 class="db__h3">How we'd know it worked</h3>
+          <p class="db__flag"><b>Targets, not results</b> My internship ended before launch, so these are the measures the design was built to move, not numbers I measured.</p>
+          <dl class="db__spec">
+            <div><dt>T-01</dt><dd>Reviews on time</dd><dd>Late reviews stop the site. Target: <b>9 in 10</b> reviews finished within the days the project set.</dd></div>
+            <div><dt>T-02</dt><dd>Letters written by hand</dd><dd>The letter comes from the review. Target: <b>zero</b>.</dd></div>
+            <div><dt>T-03</dt><dd>Comments carried forward</dd><dd>Nothing gets lost between revisions. Target: <b>every</b> open comment shown on the next revision.</dd></div>
+            <div><dt>T-04</dt><dd>Revisions to approval</dd><dd>Clear, itemised comments should mean fewer rounds. Target: <b>fewer resubmissions</b> per drawing than the email baseline.</dd></div>
+            <div><dt>T-05</dt><dd>"Where is my drawing?" calls</dd><dd>Status is visible to every party. Target: <b>near zero</b>.</dd></div>
+          </dl>
+          <h3 class="db__h3">How I'd test it, and the edge cases next in line</h3>
+          <div class="db__grid">
+            <article class="db__card"><small>Test · 3 roles</small><h3>One drawing, end to end</h3><p>A contractor submits R3, a reviewer fails a critical item, and the team leader accepts and sends the letter. Pass mark: each role finishes unaided.</p></article>
+            <article class="db__card"><small>Edge case</small><h3>Reviewer on leave</h3><p>The team leader reassigns in one step and the clock keeps running, so a holiday can't hide a late review.</p></article>
+            <article class="db__card"><small>Edge case</small><h3>Wrong file uploaded</h3><p>The contractor can withdraw a submission until review starts, so a mistake doesn't cost a whole revision.</p></article>
+          </div>
+          <h3 class="db__h3">What the team said</h3>
+          <div class="db__quotes">
+            <blockquote>Saumya is a very creative, honest and talented resource. During her tenure she worked on all the tasks diligently and did her research before implementing any solution.<cite>Piyush Gupta · Debound</cite></blockquote>
+            <blockquote>It is with great pleasure that I recommend Saumya Garg for any UI/UX design role. I had the privilege of working closely with Saumya at Debound.<cite>Mayank Gupta · Debound</cite></blockquote>
+          </div>
+          <h3 class="db__h3">Behind the work</h3>
+          <div class="db__gal">
+            <figure class="g-review"><img src="assets/cases/debound/client-review.webp" alt="Saumya with the Debound team and the client's engineers in a meeting room, after a product walkthrough. The product screen is blurred for the NDA." loading="lazy" decoding="async"><figcaption>Product walkthrough with the client's engineers. Screen blurred for the NDA.</figcaption></figure>
+            <figure class="g-letter"><a href="assets/cases/debound/experience-letter.webp" target="_blank" rel="noopener"><img src="assets/cases/debound/experience-letter.webp" alt="Experience letter from Debound's co-founder and CEO: Saumya Garg worked as a UI/UX design intern from 21 May to 30 September 2024 and was vital to the success of the company's recent project." loading="lazy" decoding="async"></a><figcaption>Experience letter from the CEO. Tap to read.</figcaption></figure>
+            <figure class="g-team"><img src="assets/cases/debound/team.webp" alt="Saumya with the Debound team at an evening concert." loading="lazy" decoding="async"><figcaption>The Debound team, off the clock</figcaption></figure>
+            <figure class="g-me"><img src="assets/cases/debound/saumya.webp" alt="Saumya in front of a hand-painted wall that reads 'design' in Hindi." loading="lazy" decoding="async"><figcaption>Saumya, product designer</figcaption></figure>
+          </div>
+          <h3 class="db__h3">What I learned</h3>
+          <ul class="db__list">
+            <li>History is a feature. In regulated work, showing what changed and when matters as much as the latest version.</li>
+            <li>Respect the paper habit. Letters and red pens exist for good reasons; the tool earned trust by keeping them, not removing them.</li>
+            <li>Configuration beats customisation. Letting each project set its own chain kept one product working for very different teams.</li>
+          </ul>
+        </section>
+
+        <section class="db__cta" id="walkthrough" aria-labelledby="h-walk">
+          <span class="db__stamp" aria-hidden="true">NDA</span>
+          <div>
+            <p class="db__lbl">Private walkthrough</p>
+            <h2 id="h-walk">Want to see the original files?</h2>
+            <p>The full review flows, role journeys and Figma files are under NDA. I'm happy to walk you through them on a private call.</p>
+          </div>
+          <a class="db__go" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a walkthrough<span class="sr-only"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </section>
+          <p class="db__next"><a href="debound-supervision.html">Also: Construction Supervision <span aria-hidden="true">→</span></a></p>
+      
+        </div>
+      </div>
+    </article>
+  </main>
+  <script src="js/debound.js" defer></script>
+</body>
+</html>

@@ -17,6 +17,12 @@
 
   var root = document.getElementById("sun-loader");
   if (!root) return;
+  // already shown in this session (see the inline script in index.html): skip straight to the page
+  if (document.documentElement.classList.contains("sun-seen")) {
+    root.setAttribute("aria-hidden", "true");
+    root.classList.add("is-done");
+    return;
+  }
   var art = root.querySelector(".sun-loader__art");
   var pct = root.querySelector(".sun-loader__pct");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,6 +67,7 @@
       root.classList.add("is-done");
       root.setAttribute("aria-hidden", "true");
       document.documentElement.classList.remove("is-loading");
+      try { sessionStorage.setItem("sg-sun-seen", "1"); } catch (e) {}
       document.dispatchEvent(new CustomEvent("sunloader:done"));
     }, reduce ? 0 : HOLD_MS);
   }
