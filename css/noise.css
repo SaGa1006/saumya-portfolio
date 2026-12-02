@@ -337,3 +337,17 @@
 .nz-watch--scroll::after { content: "Scroll ↓"; position: absolute; left: 50%; top: 80%; bottom: auto; transform: translateX(-50%); white-space: nowrap; padding: 4px 9px; border-radius: 999px; background: rgba(12, 30, 40, .72); color: #fff; font: 500 10px/1 "Poppins", sans-serif; pointer-events: none; transition: opacity .3s ease; }
 .nz-watch--scroll.is-scrolled::after { opacity: 0; }
 .nz-wscroll:focus-visible { outline: 3px solid var(--ac, #b26bff); outline-offset: 2px; }
+
+/* hero art: the spinning rings stay behind the device or icon */
+.nz-art > .nz-rings { z-index: 0; }
+.nz-art > :not(.nz-rings) { position: relative; z-index: 1; }
+
+/* icon versions: smaller tiles so a whole round fits, a count on each tab, the family row bigger */
+.nz-icons--sm { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 14px; }
+.nz-icons--sm .nz-icon img { max-width: 112px; }
+.nz-icons--sm .nz-icon figcaption { font-size: 12px; text-align: center; }
+.nz-icons--family { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; margin-inline: auto; }
+.nz-icons--family .nz-icon img { max-width: 180px; }
+.nz-icons--family .nz-icon figcaption { font-size: 15px; color: var(--ink); font-weight: 500; }
+.nz-count { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, .08); font-size: 11px; }
+.nz-tablist button[aria-selected="true"] .nz-count { background: rgba(0, 0, 0, .15); }
