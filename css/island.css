@@ -60,3 +60,8 @@
   box-shadow: 0 0 0 .5cqi #2a2a2a, 0 3cqi 5cqi rgba(75, 44, 22, .3); }
 .s-blank i { position: absolute; top: 0; left: 0; right: 0; height: 7%; padding: 0 7%; display: flex; align-items: center; border-radius: 7cqi 7cqi 0 0; background: #fff; font: 600 2.4cqi/1 "Poppins", sans-serif; font-style: normal; color: #111; }
 .s-blank i::after { content: ""; margin-left: auto; width: 12%; height: 32%; border-radius: 2px; background: linear-gradient(90deg, #111 0 30%, transparent 30% 40%, #111 40% 70%, transparent 70% 80%, #111 80%); }
+
+/* three app icons in a row, the middle one in front */
+.scard__art.s-trio img { width: 34%; max-width: 34% !important; }
+.scard__art.s-trio img + img { max-height: none; margin-left: -6%; }
+.scard__art.s-trio img:nth-child(2) { position: relative; z-index: 1; width: 38%; max-width: 38% !important; }
