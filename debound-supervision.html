@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Construction Supervision for PMCs · Saumya Garg</title>
-  <meta name="description" content="A field app and web console for construction project management consultants: inspections, requests and non-compliances in one loop between site and office. A UX case study by Saumya Garg at Debound, shared within NDA limits.">
+  <meta name="description" content="A field app and web console for construction project management consultants, shipped and in use on sites: inspections, requests and non-compliances in one loop between site and office. A UX case study by Saumya Garg at Debound, shared within NDA limits.">
   <meta name="theme-color" content="#0b1f2d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Poppins:wght@400;500;600&family=Figtree:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/port.css">
   <link rel="stylesheet" href="css/debound.css">
+  <link rel="stylesheet" href="css/debound-ui.css">
 </head>
 <body class="db-page">
   <header class="nav">
@@ -30,56 +31,74 @@
   <main class="db">
     <div class="db__bar">
       <a class="db__back" href="debound.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Debound</a>
-      <p class="db__dwg">Case file DB-01 · Sheet 1 of 1</p>
+      <p class="db__dwg">Case file DB-01 · <a href="debound-drawing-review.html">Next: Drawing Review</a></p>
     </div>
 
     <article class="db__sheet">
       <div class="db__in">
         <header class="db__hero">
           <div>
-            <p class="db__kicker"><span>Debound</span><span>B2B SaaS</span><span>Mobile + web</span></p>
+            <p class="db__kicker"><span>Debound</span><span>B2B SaaS</span><span>Mobile + web</span><span>Shipped</span></p>
             <h1 class="db__title">Construction Supervision<em>One loop between the site and the office</em></h1>
-            <p class="db__lede">Public infrastructure is checked by project management consultants: engineers who inspect a contractor's work stage by stage and certify it before money is released. Their evidence travels by phone calls, email and paper. I designed a field app for engineers on site and a web console for the office, so every inspection, request and fix lives in one traceable record.</p>
+            <p class="db__lede">Public infrastructure is checked by project management consultants: engineers who inspect a contractor's work stage by stage and certify it before money is released. Their evidence used to travel by phone calls, email and paper. I designed a field app for engineers on site and a web console for the office, so every inspection, request and fix lives in one traceable record.</p>
             <a class="db__go" href="#empathize">Read the case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div class="db__heroart">
-            <div class="mk mk__phones" role="img" aria-label="An abstract sketch of the field app: a home screen with progress cards, tabs and a list of due inspections, and an inspection screen with a location check, a checklist, a photo slot and two large buttons.">
-              <div class="mk__phone"><div class="mk__screen">
-                <div class="mk__bar mk__bar--h"></div>
-                <div class="mk__kpis"><div class="mk__kpi"><i></i><s></s></div><div class="mk__kpi" style="--c:var(--warn);--v:40%"><i></i><s></s></div></div>
-                <div class="mk__tabs"><span></span><span></span><span></span></div>
-                <div class="mk__chips"><span></span><span></span><span></span></div>
-                <div class="mk__card" style="--c:var(--bad)"><div><i></i><i></i></div><b></b></div>
-                <div class="mk__card"><div><i></i><i></i></div><b></b></div>
-                <div class="mk__card"><div><i></i><i></i></div><b></b></div>
-                <div class="mk__card" style="--c:var(--ok)"><div><i></i><i></i></div><b></b></div>
-                <span class="mk__fab" aria-hidden="true">+</span>
-                <div class="mk__nav"><span></span><span></span><span></span><span></span></div>
-              </div></div>
-              <div class="mk__phone"><div class="mk__screen">
-                <div class="mk__bar mk__bar--h"></div>
-                <div class="mk__bar" style="width:45%"></div>
-                <div class="mk__geo"><i></i></div>
-                <div class="mk__check"><u class="on"></u><i></i></div>
-                <div class="mk__check"><u class="on"></u><i style="width:70%"></i></div>
-                <div class="mk__check"><u></u><i style="width:85%"></i></div>
-                <div class="mk__check"><u></u><i style="width:60%"></i></div>
-                <div class="mk__photo"></div>
-                <div class="mk__big"><span></span><span></span></div>
-              </div></div>
+          <div class="db__heroart dbx-hero" role="img" aria-label="The web console's supervision dashboard with five construction stages, and the field app's home screen in front of it. Rebuilt with dummy data.">
+            <div class="uiw" style="--ar:1280/800" aria-hidden="true">
+              <div class="ui ui-web">
+                <aside class="ui-side">
+                  <div class="ui-logo"><i>pmc</i><s></s></div>
+                  <span class="ui-nav on">Supervision</span><span class="ui-nav">Drawing review</span><span class="ui-nav">BOQ</span><span class="ui-nav">Milestones</span><span class="ui-nav">Admin</span>
+                  <span class="sp"></span>
+                  <div class="ui-me"><span>RK</span><p>Rohan Kapoor<small>Office lead</small></p></div>
+                </aside>
+                <div class="ui-main">
+                  <div class="ui-head"><h1>Construction Supervision<small>Package 2 · Water supply works</small></h1><span class="ui-btn">+ Spot inspection</span></div>
+                  <div class="ui-panel">
+                    <h2>Supervision stages</h2>
+                    <div class="ui-stages">
+                      <div class="ui-stage on"><h3>Inspection call</h3><div class="ui-donut" data-n="148"></div><ul><li style="--c:var(--o)">Spot<b>24</b></li><li style="--c:#ffd84a">Requests<b>46</b></li><li style="--c:var(--red)">Non-compliance<b>12</b></li><li style="--c:var(--grn)">Approved<b>66</b></li></ul></div>
+                      <div class="ui-stage dim"><h3>Site receipt</h3><div class="ui-donut" data-n="62"></div><ul><li style="--c:var(--o)">Spot<b>8</b></li><li style="--c:#ffd84a">Requests<b>19</b></li><li style="--c:var(--red)">Non-compliance<b>4</b></li><li style="--c:var(--grn)">Approved<b>31</b></li></ul></div>
+                      <div class="ui-stage dim"><h3>Execution</h3><div class="ui-donut" data-n="203"></div><ul><li style="--c:var(--o)">Spot<b>30</b></li><li style="--c:#ffd84a">Requests<b>71</b></li><li style="--c:var(--red)">Non-compliance<b>17</b></li><li style="--c:var(--grn)">Approved<b>85</b></li></ul></div>
+                      <div class="ui-stage dim"><h3>Joint measure</h3><div class="ui-donut" data-n="54"></div><ul><li style="--c:var(--o)">Spot<b>5</b></li><li style="--c:#ffd84a">Requests<b>22</b></li><li style="--c:var(--red)">Non-compliance<b>3</b></li><li style="--c:var(--grn)">Approved<b>24</b></li></ul></div>
+                      <div class="ui-stage dim"><h3>Commissioning</h3><div class="ui-donut" data-n="18"></div><ul><li style="--c:var(--o)">Spot<b>2</b></li><li style="--c:#ffd84a">Requests<b>9</b></li><li style="--c:var(--red)">Non-compliance<b>1</b></li><li style="--c:var(--grn)">Approved<b>6</b></li></ul></div>
+                    </div>
+                  </div>
+                  <div class="ui-panel" style="background:var(--cream)">
+                    <h2>Running alongside</h2>
+                    <div class="ui-float">
+                      <div class="ui-fcard"><div class="tags"><span class="ui-pill--o">18 pending</span><span class="ui-pill--r">5 NCR</span><span class="ui-pill--g">41 approved</span></div><h3>Safety inspections <b>64</b></h3><p>Weekly site safety checks across all works.</p></div>
+                      <div class="ui-fcard"><div class="tags"><span class="ui-pill--o">7 pending</span><span class="ui-pill--r">2 NCR</span><span class="ui-pill--g">29 approved</span></div><h3>Lab tests <b>38</b></h3><p>Material samples sent for testing.</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="uiw uiw--ph" style="--ar:375/812" aria-hidden="true">
+              <div class="ui ui-ph">
+                <div class="ui-status">9:41<i></i></div>
+                <div class="ui-hello"><div><p>नमस्ते</p><h2>Riya Mehta</h2></div><span class="ui-bell"></span></div>
+                <div class="ui-pbody">
+                  <div class="ui-pkpis"><div class="ui-pkpi"><strong>12<small> / 18</small></strong><p>Inspections</p><s style="--v:66%"></s></div><div class="ui-pkpi"><strong>4<small> / 6</small></strong><p>Safety checks</p><s style="--v:66%"></s></div></div>
+                  <div class="ui-seg"><span class="on">To do</span><span>Pending</span><span>Done</span></div>
+                  <div class="ui-rfi"><span class="ui-go"></span><h3>Bottom raft pour</h3><p><b>Work:</b> Pump house, Zone B</p><p><b>Site:</b> Sector 9</p><span class="ui-pill ui-pill--r">Due today</span></div>
+                  <div class="ui-rfi"><span class="ui-go"></span><h3>Rising main, 400 mm</h3><p><b>Work:</b> Pipeline, Zone A</p><p><b>Site:</b> Ring road</p><span class="ui-pill ui-pill--g">Due 12 Aug</span></div>
+                </div>
+                <span class="ui-fab">Spot inspection</span>
+                <div class="ui-tabbar"><span class="on">Home</span><span></span><span></span><span></span></div>
+              </div>
             </div>
           </div>
         </header>
 
-        <dl class="db__tb">
-          <div><dt>Users</dt><dd>Field engineers, office teams, contractors</dd></div>
-          <div><dt>Platforms</dt><dd>Field phone app, web console</dd></div>
-          <div><dt>Domain</dt><dd>Public infrastructure in India</dd></div>
-          <div><dt>My role</dt><dd>UX design intern: research, flows, IA, wireframes, UI</dd></div>
-          <div><dt>Team</dt><dd>Debound product team</dd></div>
+        <dl class="db__sum">
+          <div><dt>Problem</dt><dd>Consultants certify a contractor's work from calls, email and paper, so progress is invisible and payments wait on paperwork.</dd></div>
+          <div><dt>My role</dt><dd>Product designer: <b>research, flows, information architecture, wireframes, UI</b> for the phone app and web console.</dd></div>
+          <div><dt>Team · Timeline</dt><dd>1 design manager, me, 2 PMs, 6 engineers · <b>May to Sept 2024</b></dd></div>
+          <div class="is-out"><dt>Outcome</dt><dd><b>Shipped.</b> In daily use by engineers on construction sites.</dd></div>
         </dl>
 
-        <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, real screens, user flows and data model stay private. The sketches here are abstract redraws that show layout and hierarchy, not the product. <a href="#walkthrough">Book a private walkthrough</a> to see the real work.</p>
+        <p class="db__nda"><b>Shared within an NDA.</b> The client, projects, people and data stay private. Every screen on this page is rebuilt in code with made-up names and numbers, in the product's real design language. <a href="#walkthrough">Book a private walkthrough</a> to see the original files.</p>
       </div>
 
       <nav class="db__track" aria-label="Design process">
@@ -87,8 +106,8 @@
           <li><a href="#empathize"><span>01</span>Empathize</a></li>
           <li><a href="#define"><span>02</span>Define</a></li>
           <li><a href="#ideate"><span>03</span>Ideate</a></li>
-          <li><a href="#prototype"><span>04</span>Prototype</a></li>
-          <li><a href="#test"><span>05</span>Test</a></li>
+          <li><a href="#prototype"><span>04</span>Design</a></li>
+          <li><a href="#test"><span>05</span>Outcome</a></li>
         </ol>
       </nav>
 
@@ -103,72 +122,62 @@
         <section class="db__sec" aria-labelledby="h-eco">
           <p class="db__lbl"><i>1.1</i>The ecosystem</p>
           <h2 id="h-eco" class="db__h">Three parties, one public project, and the consultant in the middle</h2>
-          <p class="db__p">A government body funds the work, a contractor builds it, and a project management consultant (PMC) is hired to check the contractor on the government's behalf. Before drawing a single screen I sketched this triangle to understand whose tool this was, and whose trust it had to earn.</p>
+          <p class="db__p">A government body funds the work, a contractor builds it, and a project management consultant (PMC) is hired to check the contractor on the government's behalf. Before drawing a single screen I mapped this triangle to understand whose tool this was, and whose trust it had to earn.</p>
           <div class="db__eco">
-            <div class="db__card"><small>Funds</small><h3>Authority</h3><p>Funds the project and releases payments once the consultant certifies the work. Wants visibility, not more reports.</p></div>
+            <div class="db__card"><small>Funds</small><h3>Authority</h3><p>Releases payments once the consultant certifies the work. Wants visibility, not more reports.</p></div>
             <span class="db__wire" aria-hidden="true"></span>
-            <div class="db__card is-us"><small>Our user</small><h3>Consultant</h3><p>Inspects quality, verifies bills and raises non-compliances. Judged on three things: on time, within cost, at quality.</p></div>
+            <div class="db__card is-us"><small>Our user</small><h3>Consultant</h3><p>Inspects quality, verifies bills and raises non-compliances. Judged on time, cost and quality.</p></div>
             <span class="db__wire" aria-hidden="true"></span>
-            <div class="db__card"><small>Builds</small><h3>Contractor</h3><p>Builds the works, asks for inspections before moving on, fixes what fails, and raises bills.</p></div>
+            <div class="db__card"><small>Builds</small><h3>Contractor</h3><p>Asks for inspections before moving on, fixes what fails, and raises bills.</p></div>
           </div>
         </section>
 
-        <section class="db__sec" aria-labelledby="h-domain">
-          <p class="db__lbl"><i>1.2</i>Domain research · Legend</p>
-          <h2 id="h-domain" class="db__h">The words I had to learn before I could design anything</h2>
-          <p class="db__p">I read public tender documents and industry guidelines, and worked through them with the team until the vocabulary stopped being a wall. These terms carry the whole product.</p>
+        <section class="db__sec" aria-labelledby="h-research">
+          <p class="db__lbl"><i>1.2</i>Research</p>
+          <h2 id="h-research" class="db__h">Interviews, affinity mapping and a lot of contract reading</h2>
+          <p class="db__p">I interviewed engineers and coordinators on the consultant's side, clustered what I heard with affinity mapping, and read public tender documents to learn what a consultant is actually paid to deliver. These are the words the whole product is built on.</p>
           <dl class="db__legend">
-            <div><dt>RFI</dt><dd><b>Request for inspection</b>The contractor asks the consultant to check a finished stage before building on top of it. Nothing moves until it's approved.</dd></div>
-            <div><dt>NCR</dt><dd><b>Non-compliance</b>Raised when the work doesn't meet the drawings or specs. The contractor fixes it, and it has to be checked again.</dd></div>
-            <div><dt>BOQ</dt><dd><b>Bill of quantities</b>The contract's list of items, quantities and rates. Contractors are paid against it, so progress is measured against it too.</dd></div>
-            <div><dt>SPOT</dt><dd><b>Spot inspection</b>An unannounced inspection the consultant starts on their own, without a request from the contractor.</dd></div>
-            <div><dt>MS</dt><dd><b>Milestone payment</b>Some contracts pay by stage of completion instead of item by item, which changes how progress is counted.</dd></div>
-            <div><dt>HSE</dt><dd><b>Health, safety, environment</b>Site safety checks that run alongside the construction stages rather than in sequence.</dd></div>
+            <div><dt>RFI</dt><dd><b>Request for inspection</b>The contractor asks the consultant to check a finished stage before building on top of it.</dd></div>
+            <div><dt>NCR</dt><dd><b>Non-compliance</b>Raised when work doesn't meet the drawings or specs. It has to be fixed and checked again.</dd></div>
+            <div><dt>BOQ</dt><dd><b>Bill of quantities</b>The contract's items, quantities and rates. Contractors are paid against it.</dd></div>
+            <div><dt>SPOT</dt><dd><b>Spot inspection</b>An unannounced check the consultant starts without a request.</dd></div>
+            <div><dt>JMC</dt><dd><b>Joint measurement</b>Both sides measure finished work together before it's billed.</dd></div>
+            <div><dt>HSE</dt><dd><b>Health, safety, environment</b>Safety checks that run alongside every stage.</dd></div>
           </dl>
         </section>
 
         <section class="db__sec" aria-labelledby="h-bench">
           <p class="db__lbl"><i>1.3</i>Competitive benchmark</p>
           <h2 id="h-bench" class="db__h db__h--wide">What Procore gets right, and why it doesn't fit an Indian consultant</h2>
-          <p class="db__p">Procore is the reference product for construction management. I studied its public product pages and demos to borrow good patterns and spot the gaps.</p>
           <figure class="db__fig">
             <img src="assets/cases/debound/sv-benchmark.webp" width="2000" height="960" alt="Four public Procore screens: a drawing takeoff tool, the list of Procore tools such as RFIs, Drawings and Site Diary, an observation insights dashboard, and an RFI detail page." loading="lazy" decoding="async">
             <figcaption>Fig. 1 · Procore's takeoffs, tool catalogue, observation insights and RFI detail, from its public material.</figcaption>
           </figure>
           <div class="db__grid">
-            <article class="db__card"><small>Borrow</small><h3>Requests are records</h3><p>A request has an owner, a due date and someone it's waiting on. Analytics show who is late and why.</p></article>
-            <article class="db__card"><small>Gap</small><h3>Built for the builder</h3><p>Our user is the consultant checking the builder, and Indian public contracts pay by BOQ items and milestones, not by tasks.</p></article>
-            <article class="db__card"><small>Gap</small><h3>Too much for the field</h3><p>Dozens of tools is a lot for an engineer on a budget phone in the sun. The field side had to be far simpler than the office side.</p></article>
+            <article class="db__card"><small>Borrow</small><h3>Requests are records</h3><p>A request has an owner, a due date and someone it's waiting on.</p></article>
+            <article class="db__card"><small>Gap</small><h3>Built for the builder</h3><p>Our user checks the builder, and Indian public contracts pay by BOQ items and milestones.</p></article>
+            <article class="db__card"><small>Gap</small><h3>Too much for the field</h3><p>Dozens of tools is a lot for a budget phone in the sun. The field side had to be far simpler.</p></article>
           </div>
         </section>
 
         <section class="db__sec" aria-labelledby="h-people">
-          <p class="db__lbl"><i>1.4</i>Personas<span class="db__tag">proto-personas</span></p>
+          <p class="db__lbl"><i>1.4</i>Personas</p>
           <h2 id="h-people" class="db__h">Three site passes, two devices, one record</h2>
           <div class="db__grid">
             <article class="db__pass" style="--c:#2f6f98">
               <header><span aria-hidden="true">FE</span><div><h3>The field engineer</h3><p>Consultant · on site · phone</p></div></header>
               <blockquote>"Tell me which inspections are due today, and let me finish them standing at the pit."</blockquote>
-              <dl>
-                <div><dt>Does</dt><dd>Inspections, spot checks, re-checks of fixed non-compliances, safety checks.</dd></div>
-                <div><dt>Needs</dt><dd>Drawings on hand, checklists, photos, large targets that work in sunlight.</dd></div>
-              </dl>
+              <dl><div><dt>Needs</dt><dd>Checklists, photos, location, and big targets that work in sunlight.</dd></div></dl>
             </article>
             <article class="db__pass" style="--c:#6a4fa3">
               <header><span aria-hidden="true">OL</span><div><h3>The office lead</h3><p>Consultant · head office · web</p></div></header>
               <blockquote>"I need to see every site from here, and know who is holding things up."</blockquote>
-              <dl>
-                <div><dt>Does</dt><dd>Assigns inspections, tracks status, sets up each project, reports to the authority.</dd></div>
-                <div><dt>Needs</dt><dd>Progress against plan, what's pending, what's overdue, and who owns it.</dd></div>
-              </dl>
+              <dl><div><dt>Needs</dt><dd>What's pending, what's overdue and who owns it, across every stage.</dd></div></dl>
             </article>
             <article class="db__pass" style="--c:#b0611f">
               <header><span aria-hidden="true">CE</span><div><h3>The contractor's engineer</h3><p>Contractor · web and phone</p></div></header>
               <blockquote>"I can't pour the next slab until this inspection is approved."</blockquote>
-              <dl>
-                <div><dt>Does</dt><dd>Raises requests one at a time or in bulk, fixes non-compliances.</dd></div>
-                <div><dt>Needs</dt><dd>Fast raising, a clear status, and exactly what to fix.</dd></div>
-              </dl>
+              <dl><div><dt>Needs</dt><dd>Fast raising, a clear status, and exactly what to fix.</dd></div></dl>
             </article>
           </div>
         </section>
@@ -192,138 +201,181 @@
         </section>
 
         <section class="db__sec" aria-labelledby="h-learn">
-          <p class="db__lbl"><i>2.2</i>Insights</p>
-          <h2 id="h-learn" class="db__h">What we learned</h2>
+          <p class="db__lbl"><i>2.2</i>What the affinity map said</p>
+          <h2 id="h-learn" class="db__h">Three insights that set the rules</h2>
           <div class="db__grid">
-            <article class="db__card"><small>Insight 1</small><h3>Projects aren't paid the same way</h3><p>Some contracts pay per item, others per milestone. The checking is the same, the maths is different, so the product had to be set up per project rather than hard-coded.</p></article>
-            <article class="db__card"><small>Insight 2</small><h3>Two devices, two mindsets</h3><p>On site it's one task at a time, outdoors, one hand. In the office it's dozens of sites at once. The same record needed two very different views.</p></article>
-            <article class="db__card"><small>Insight 3</small><h3>A failure is a loop, not a status</h3><p>When work fails, the contractor fixes it and it has to be checked again. If that loop breaks, defects slip through into payment.</p></article>
+            <article class="db__card"><small>Insight 1</small><h3>Projects aren't paid the same way</h3><p>Some pay per item, others per milestone. The checking is the same, the maths isn't, so each project is set up, not hard-coded.</p></article>
+            <article class="db__card"><small>Insight 2</small><h3>Two devices, two mindsets</h3><p>On site it's one task, outdoors, one hand. In the office it's dozens of sites at once. Same record, two views.</p></article>
+            <article class="db__card"><small>Insight 3</small><h3>A failure is a loop, not a status</h3><p>Failed work is fixed and checked again. If that loop breaks, defects slip into payment.</p></article>
           </div>
-        </section>
-
-        <section class="db__sec" aria-labelledby="h-goals">
-          <p class="db__lbl"><i>2.3</i>Design goals · Spec</p>
-          <h2 id="h-goals" class="db__h">Four requirements every screen had to meet</h2>
-          <dl class="db__spec">
-            <div><dt>G-01</dt><dd>Linked</dd><dd>Every inspection points at the work it proves, so progress is counted, not reported.</dd></div>
-            <div><dt>G-02</dt><dd>Role-shaped</dd><dd>Each role sees only its jobs, on the device it actually uses.</dd></div>
-            <div><dt>G-03</dt><dd>Field-first</dd><dd>High contrast, big touch areas, photos and location on the phone.</dd></div>
-            <div><dt>G-04</dt><dd>Configurable</dd><dd>Each project set up from templates, not custom-built.</dd></div>
-          </dl>
         </section>
 
         <!-- ================= 3. IDEATE ================= -->
         <div class="db__stage" id="ideate">
           <b aria-hidden="true">03</b>
           <h2>Ideate</h2>
-          <p>The big decisions, before any screens.</p>
+          <p>Mapping the loop on a whiteboard, then choosing between two ways to organise the console.</p>
         </div>
 
+        <section class="db__sec" aria-labelledby="h-board">
+          <p class="db__lbl"><i>3.1</i>Working session</p>
+          <h2 id="h-board" class="db__h">Flows were worked out on the wall, with the team, before any screens</h2>
+          <div class="db__vid">
+            <video src="assets/cases/debound/whiteboard.mp4" poster="assets/cases/debound/whiteboard.webp" muted loop playsinline autoplay preload="none" aria-label="Saumya mapping the inspection flow on a whiteboard in the office."></video>
+            <div>
+              <p class="db__p">Each role's journey went up on the whiteboard first: who raises a request, who inspects, what happens when it fails, and where it comes back. Mapping it with the PMs and engineers in the room meant edge cases surfaced early, like a fixed defect needing the same request reopened rather than a new one.</p>
+              <ul class="db__list">
+                <li>Role journeys for engineer, office lead and contractor</li>
+                <li>One loop that every stage reuses: request, inspect, fail or pass, fix, recheck</li>
+                <li>Open questions taken back to the client's coordinators each round</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="db__sec" aria-labelledby="h-appr">
+          <p class="db__lbl"><i>3.2</i>Two approaches</p>
+          <h2 id="h-appr" class="db__h">Queue first, or sites first?</h2>
+          <div class="db__appr">
+            <figure class="is-pick">
+              <figcaption>Stages with counts <span>Chosen</span></figcaption>
+              <div class="wf" aria-hidden="true"><div class="wf__side"><i></i><i></i></div><div class="wf__main"><div class="wf__cards"><i>Insp.</i><i>Receipt</i><i>Safety</i><i>Lab</i></div><div class="wf__rows"><i></i><i></i><i></i></div></div></div>
+              <p>Opens on how much is waiting in each stage. One click into a stage lists its requests, pending approvals and open non-compliances.</p>
+            </figure>
+            <figure>
+              <figcaption>List of works <span>Explored</span></figcaption>
+              <div class="wf" aria-hidden="true"><div class="wf__side"><i></i><i></i><i></i><i></i><i></i></div><div class="wf__main"><div class="wf__cards" style="grid-template-columns:repeat(3,1fr)"><i>Works</i><i>Pending</i><i></i></div><div class="wf__rows"><i></i><i></i><i></i><i></i></div></div></div>
+              <p>Opens on every work under construction. Familiar, but the office lead's real job is clearing the queue, and this hid it a level down.</p>
+            </figure>
+          </div>
+        </section>
+
         <section class="db__sec" aria-labelledby="h-dec">
-          <p class="db__lbl"><i>3.1</i>Key decisions</p>
+          <p class="db__lbl"><i>3.3</i>Key decisions</p>
           <h2 id="h-dec" class="db__h">Three choices that shaped everything after</h2>
           <div class="db__grid">
-            <article class="db__card is-pick"><small>Office console</small><h3>Queue first, not sites first</h3><p>We explored two layouts: lead with a list of sites, or lead with what's waiting. The office lead's real job is clearing the queue, so the console opens on counts of pending work, and the site filter is one tap away.</p></article>
-            <article class="db__card is-pick"><small>Setup</small><h3>Templates, then exceptions</h3><p>Setting up every line of a contract would stall onboarding for weeks. Projects start from a template for their type and only add what's different.</p></article>
-            <article class="db__card is-pick"><small>Non-compliance</small><h3>Reopen, don't recreate</h3><p>A fixed defect reopens the same request instead of creating a new one, so each piece of work keeps one history. That's what an auditor and a bill checker need.</p></article>
+            <article class="db__card is-pick"><small>Console</small><h3>Queue first, not sites first</h3><p>The console opens on counts of pending work per stage. The site filter is one click away.</p></article>
+            <article class="db__card is-pick"><small>Setup</small><h3>Templates, then exceptions</h3><p>Projects start from a template for their type and only add what's different, so onboarding takes days, not weeks.</p></article>
+            <article class="db__card is-pick"><small>Non-compliance</small><h3>Reopen, don't recreate</h3><p>A fixed defect reopens the same request, so each piece of work keeps one history for auditors and bill checkers.</p></article>
           </div>
         </section>
 
-        <section class="db__sec db__split" aria-labelledby="h-princ">
-          <div>
-            <p class="db__lbl"><i>3.2</i>Design principles</p>
-            <h2 id="h-princ" class="db__h">Designed for a phone in the sun, and an office with fifty sites</h2>
-            <p class="db__p">Every screen was checked against these before it went to the team.</p>
-          </div>
-          <ul class="db__keys">
-            <li>High contrast</li><li>One task per screen</li><li>Big touch targets</li><li>Status by colour</li><li>Show what's waiting</li>
-          </ul>
-        </section>
-
-        <!-- ================= 4. PROTOTYPE ================= -->
+        <!-- ================= 4. DESIGN ================= -->
         <div class="db__stage" id="prototype">
           <b aria-hidden="true">04</b>
-          <h2>Prototype</h2>
-          <p>The real screens are under NDA. These abstract redraws show how each side is organised.</p>
+          <h2>Design</h2>
+          <p>The shipped screens, rebuilt in code with dummy data.</p>
         </div>
 
         <section class="db__sec" aria-labelledby="h-field">
           <p class="db__lbl"><i>4.1</i>Field app · Mobile</p>
           <h2 id="h-field" class="db__h">An inspection, start to finish, in one hand</h2>
-          <div class="mk mk__row">
-            <div class="mk__phones" role="img" aria-label="Abstract field app screens with numbered markers: progress cards, tabs, filters, a list of due inspections with coloured status bars, an add button, a location check, a checklist, a photo slot and two large action buttons.">
-              <div class="mk__phone"><div class="mk__screen">
-                <div class="mk__bar mk__bar--h"></div>
-                <span class="mk__pin" style="left:4px;top:40px">1</span>
-                <div class="mk__kpis"><div class="mk__kpi"><i></i><s></s></div><div class="mk__kpi" style="--c:var(--warn);--v:40%"><i></i><s></s></div></div>
-                <span class="mk__pin" style="left:4px;top:112px">2</span>
-                <div class="mk__tabs"><span></span><span></span><span></span></div>
-                <div class="mk__chips"><span></span><span></span><span></span></div>
-                <div class="mk__card" style="--c:var(--bad)"><div><i></i><i></i></div><b></b></div>
-                <div class="mk__card"><div><i></i><i></i></div><b></b></div>
-                <div class="mk__card"><div><i></i><i></i></div><b></b></div>
-                <span class="mk__pin" style="right:70px;bottom:84px">3</span>
-                <span class="mk__fab" aria-hidden="true">+</span>
-                <div class="mk__nav"><span></span><span></span><span></span><span></span></div>
-              </div></div>
-              <div class="mk__phone"><div class="mk__screen">
-                <div class="mk__bar mk__bar--h"></div>
-                <div class="mk__bar" style="width:45%"></div>
-                <span class="mk__pin" style="right:4px;top:62px">4</span>
-                <div class="mk__geo"><i></i></div>
-                <div class="mk__check"><u class="on"></u><i></i></div>
-                <div class="mk__check"><u class="on"></u><i style="width:70%"></i></div>
-                <div class="mk__check"><u></u><i style="width:85%"></i></div>
-                <div class="mk__photo"></div>
-                <span class="mk__pin" style="right:4px;bottom:70px">5</span>
-                <div class="mk__big"><span></span><span></span></div>
-              </div></div>
-            </div>
-            <ol class="mk__notes">
-              <li><b>Today at a glance</b>Two progress cards, only the ones that matter to this engineer.</li>
-              <li><b>To do, pending, done</b>Tabs and filters by site and stage. Each card's colour bar shows how urgent it is.</li>
-              <li><b>Spot check from anywhere</b>One button starts an inspection without waiting for a request.</li>
-              <li><b>Location check</b>Inspections can only start on site, if the project turns this on.</li>
-              <li><b>Checklist, photo, done</b>The checklist for that stage, a photo as evidence, and two big buttons to finish.</li>
-            </ol>
+          <p class="db__p">A purple primary action at the bottom of every screen, lime for the current step, and nothing on a screen that doesn't help finish the task in the sun.</p>
+          <div class="dbx-pair">
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Home: progress cards, To do, Pending and Done tabs, filters, and inspection cards with due dates.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-hello"><div><p>नमस्ते</p><h2>Riya Mehta</h2></div><span class="ui-bell"></span></div>
+                  <div class="ui-pbody">
+                    <div class="ui-pkpis"><div class="ui-pkpi"><strong>12<small> / 18</small></strong><p>Inspections</p><s style="--v:66%"></s></div><div class="ui-pkpi"><strong>4<small> / 6</small></strong><p>Safety checks</p><s style="--v:66%"></s></div></div>
+                    <div class="ui-seg"><span class="on">To do</span><span>Pending</span><span>Done</span></div>
+                    <div class="ui-pfil"><span class="ui-chip">Work type</span><span class="ui-chip">Contractor</span><span class="ui-chip">Stage</span></div>
+                    <div class="ui-rfi"><span class="ui-go"></span><h3>Bottom raft pour</h3><p><b>Work:</b> Pump house, Zone B</p><p><b>Site:</b> Sector 9</p><span class="ui-pill ui-pill--r">Due today</span></div>
+                    <div class="ui-rfi"><span class="ui-go"></span><h3>Rising main, 400 mm</h3><p><b>Work:</b> Pipeline, Zone A</p><p><b>Site:</b> Ring road</p><span class="ui-pill ui-pill--g">Due 12 Aug</span></div>
+                  </div>
+                  <span class="ui-fab">Spot inspection</span>
+                  <div class="ui-tabbar"><span class="on">Home</span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <figcaption><b><i>01</i>Today, at a glance</b>Due work first, colour-coded by urgency, with a spot check one tap away.</figcaption>
+            </figure>
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Request detail: tabs for details, checklist, photos and media, a table of request details, and Navigate to site and Start inspection buttons.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-ptop"><h2>Bottom raft pour<small>RFI-0418 · Pump house <em>Due today</em></small></h2></div>
+                  <div class="ui-ptabs"><span class="on">Details</span><span>Checklist</span><span>Photos</span><span>Media</span></div>
+                  <div class="ui-pbody">
+                    <dl class="ui-kv">
+                      <dt>Request no.</dt><dd>RFI-0418</dd>
+                      <dt>Item of work</dt><dd>Raft, M30 concrete</dd>
+                      <dt>Stage</dt><dd>Execution</dd>
+                      <dt>Engineer</dt><dd>Riya Mehta</dd>
+                      <dt>Contractor</dt><dd>Northline Infra</dd>
+                      <dt>Raised on</dt><dd>9 Aug, 10:15</dd>
+                      <dt>Drawing</dt><dd>PH-STR-012 R2</dd>
+                      <dt>Location</dt><dd>Grid C3 to C7</dd>
+                    </dl>
+                  </div>
+                  <div class="ui-pbtns"><span class="ui-pbtn ui-pbtn--line">Navigate to site</span><span class="ui-pbtn">Start inspection</span></div>
+                </div>
+              </div>
+              <figcaption><b><i>02</i>Everything about the request</b>One table to read, then navigate or start. Inspections can be locked to the site's location.</figcaption>
+            </figure>
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Checklist: yes or no questions with a comment field each, and a Take photos button.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-ptop"><h2>Bottom raft pour<small>RFI-0418 · Pump house <em>Due today</em></small></h2></div>
+                  <div class="ui-ptabs"><span class="done">Details ✓</span><span class="on">Checklist</span><span>Photos</span><span>Media</span></div>
+                  <div class="ui-pbody">
+                    <div class="ui-q"><p>Reinforcement matches the approved drawing?</p><div class="yn"><span class="y">✓ Yes</span><span>✕ No</span></div></div>
+                    <div class="ui-q"><p>Cover blocks placed at the right spacing?</p><div class="yn"><span>✓ Yes</span><span class="n">✕ No</span></div><s>Gap at grid C5, about 300 mm</s></div>
+                    <div class="ui-q"><p>Formwork clean and oiled?</p><div class="yn"><span>✓ Yes</span><span>✕ No</span></div></div>
+                  </div>
+                  <div class="ui-pbtns one"><span class="ui-pbtn">Take photos</span></div>
+                </div>
+              </div>
+              <figcaption><b><i>03</i>Yes, no, and why</b>Big answer targets. A "no" asks for a comment, which becomes the non-compliance.</figcaption>
+            </figure>
+            <figure>
+              <div class="uiw uiw--ph" style="--ar:375/812" role="img" aria-label="Decision: a bottom sheet with Approve, Approve with comments, Reject and Reject with comments.">
+                <div class="ui ui-ph">
+                  <div class="ui-status">9:41<i></i></div>
+                  <div class="ui-ptop"><h2>Bottom raft pour<small>RFI-0418 · Pump house <em>Due today</em></small></h2></div>
+                  <div class="ui-ptabs"><span class="done">Details ✓</span><span class="done">Check ✓</span><span class="done">Photos ✓</span><span class="on">Media</span></div>
+                  <div class="ui-pbody"><div class="ui-photos"><div class="ui-photo"></div><div class="ui-photo"></div></div></div>
+                  <div class="ui-dim"></div>
+                  <div class="ui-sheet"><h3>Your decision</h3><span class="a1">Approve</span><span class="a2">Approve with comments</span><span class="r1">Reject</span><span class="r2">Reject with comments</span></div>
+                </div>
+              </div>
+              <figcaption><b><i>04</i>One decision, four ways</b>Photos are stamped with location and time. A rejection raises the non-compliance on the same request.</figcaption>
+            </figure>
           </div>
         </section>
 
         <section class="db__sec" aria-labelledby="h-desk">
-          <p class="db__lbl"><i>4.2</i>Web console · Office and contractors</p>
+          <p class="db__lbl"><i>4.2</i>Web console · Office</p>
           <h2 id="h-desk" class="db__h">What's waiting on us, first</h2>
-          <div class="mk mk__row mk__row--rev">
-            <ol class="mk__notes">
-              <li><b>Modules with counts</b>Each kind of check shows how many requests are open and how many wait on approval.</li>
-              <li><b>Tabs for the loop</b>Requests, pending approvals, open non-compliances and approved inspections, in the order work moves.</li>
-              <li><b>One action, top right</b>Assign a spot check for the office, or raise requests for the contractor, one at a time or many at once from a spreadsheet.</li>
-              <li><b>Status you can scan</b>Every row ends in a coloured status, so a page of fifty rows reads in seconds.</li>
-            </ol>
-            <div class="mk__desk" role="img" aria-label="An abstract web console: a side menu, four module cards with counts, a tab bar with one main action button, and rows ending in coloured status pills.">
-              <div class="mk__top"><span></span><span></span><span></span></div>
-              <div class="mk__app">
-                <div class="mk__side"><span class="on"></span><span></span><span></span><span style="width:70%"></span><span></span></div>
-                <div class="mk__main" style="position:relative">
-                  <span class="mk__pin" style="left:4px;top:4px">1</span>
-                  <div class="mk__mods">
-                    <div class="mk__mod"><i></i><b>45</b><s></s></div>
-                    <div class="mk__mod"><i></i><b>12</b><s></s></div>
-                    <div class="mk__mod"><i></i><b>8</b><s></s></div>
-                    <div class="mk__mod"><i></i><b>3</b><s></s></div>
-                  </div>
-                  <div class="mk__tline"><span></span><span></span><span></span><span></span><em></em></div>
-                  <span class="mk__pin" style="left:4px;top:108px">2</span>
-                  <span class="mk__pin" style="right:4px;top:100px">3</span>
-                  <div class="mk__trow" style="--c:rgba(224,87,63,.4)"><i></i><i></i><i></i><i></i><u></u></div>
-                  <div class="mk__trow"><i></i><i></i><i></i><i></i><u></u></div>
-                  <div class="mk__trow" style="--c:rgba(63,178,111,.4)"><i></i><i></i><i></i><i></i><u></u></div>
-                  <div class="mk__trow"><i></i><i></i><i></i><i></i><u></u></div>
-                  <span class="mk__pin" style="right:4px;bottom:24px">4</span>
-                  <div class="mk__trow" style="--c:rgba(63,178,111,.4)"><i></i><i></i><i></i><i></i><u></u></div>
+          <figure class="dbx-web">
+            <div class="uiw" style="--ar:1280/800" role="img" aria-label="Inspection call list: tabs for requests, pending approvals, open non-compliances and approved, filters, and rows of requests with engineer, due date and status, ">
+              <div class="ui ui-web">
+                <aside class="ui-side">
+                  <div class="ui-logo"><i>pmc</i><s></s></div>
+                  <span class="ui-nav on">Supervision</span><span class="ui-nav">Drawing review</span><span class="ui-nav">BOQ</span><span class="ui-nav">Milestones</span><span class="ui-nav">Admin</span>
+                  <span class="sp"></span>
+                  <div class="ui-me"><span>RK</span><p>Rohan Kapoor<small>Office lead</small></p></div>
+                </aside>
+                <div class="ui-main">
+                  <div class="ui-head"><h1><span class="ui-crumb">Inspection call</span></h1><span class="ui-btn">+ Spot inspection</span></div>
+                  <div class="ui-tabs"><span class="on">Requests <em>46</em></span><span>Pending approval <em>18</em></span><span>Open non-compliance <em>12</em></span><span>Approved <em>66</em></span></div>
+                  <div class="ui-filters"><span class="ui-search">Search requests</span><span class="ui-chip on">Due this week</span><span class="ui-chip">Zone</span><span class="ui-chip">Contractor</span><span class="ui-chip">Engineer</span></div>
+                  <table class="ui-table">
+                    <thead><tr><th>Request</th><th>Item of work</th><th>Site</th><th>Engineer</th><th>Due</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr class="late"><td><b>RFI-0418</b><small>Execution</small></td><td>Raft, M30 concrete</td><td>Pump house, Zone B</td><td>Riya Mehta</td><td>Today</td><td><span class="ui-pill ui-pill--r">Reopened</span></td></tr>
+                      <tr><td><b>RFI-0417</b><small>Execution</small></td><td>Rising main, 400 mm</td><td>Ring road, Zone A</td><td>Aman Verma</td><td>12 Aug</td><td><span class="ui-pill">In inspection</span></td></tr>
+                      <tr><td><b>RFI-0415</b><small>Site receipt</small></td><td>DI pipes, batch 14</td><td>Store yard</td><td>Unassigned</td><td>13 Aug</td><td><span class="ui-pill ui-pill--o">Assign</span></td></tr>
+                      <tr><td><b>RFI-0411</b><small>Joint measure</small></td><td>Trench excavation</td><td>Sector 4</td><td>Aman Verma</td><td>14 Aug</td><td><span class="ui-pill ui-pill--b">Scheduled</span></td></tr>
+                      <tr><td><b>RFI-0409</b><small>Execution</small></td><td>Manhole, MH-22</td><td>Sector 7</td><td>Riya Mehta</td><td>8 Aug</td><td><span class="ui-pill ui-pill--g">Approved</span></td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
-          </div>
+            <figcaption><b><i>05</i>The queue, by stage</b>Tabs follow the loop in the order work moves. A reopened request turns red and rises to the top. Spot checks are assigned from the button at the top right.</figcaption>
+          </figure>
           <h3 class="db__h3">The loop the two sides share</h3>
           <ol class="db__loop" aria-label="Inspection loop">
             <li>Request raised</li><li class="to" aria-hidden="true"></li>
@@ -335,28 +387,62 @@
           </ol>
         </section>
 
-        <!-- ================= 5. TEST ================= -->
+        <section class="db__sec" aria-labelledby="h-ds">
+          <p class="db__lbl"><i>4.3</i>Design system</p>
+          <h2 id="h-ds" class="db__h">One kit for the phone, the console and Drawing Review</h2>
+          <p class="db__p">I built the components once and used them across both products, so a status pill means the same thing on a phone at the pit and on a console in the office.</p>
+          <div class="ds">
+            <div class="ds__box">
+              <h3>Colour</h3>
+              <div class="ds__sw">
+                <div><i style="--c:#ec7c2b"></i><b>Action</b>#EC7C2B</div>
+                <div><i style="--c:#7e49ff"></i><b>Field CTA</b>#7E49FF</div>
+                <div><i style="--c:#daff48"></i><b>Current step</b>#DAFF48</div>
+                <div><i style="--c:#fef3e5"></i><b>Surface</b>#FEF3E5</div>
+                <div><i style="--c:#0e0e10"></i><b>Ink</b>#0E0E10</div>
+                <div><i style="--c:#00b85c"></i><b>Approved</b>#00B85C</div>
+                <div><i style="--c:#ff5757"></i><b>Rejected</b>#FF5757</div>
+                <div><i style="--c:#fff6a8"></i><b>In progress</b>#FFF6A8</div>
+                <div><i style="--c:#ffe0c4"></i><b>Selected</b>#FFE0C4</div>
+                <div><i style="--c:#22488f"></i><b>Focus stage</b>#22488F</div>
+              </div>
+            </div>
+            <div class="ds__box">
+              <h3>Type · Figtree</h3>
+              <div class="ds__type">
+                <p><span style="font:700 30px/1.1 Figtree,sans-serif">Page title</span><small>30 / Bold</small></p>
+                <p><span style="font:700 20px/1.2 Figtree,sans-serif">Card title</span><small>20 / Bold</small></p>
+                <p><span style="font:600 15px/1.3 Figtree,sans-serif">Table and label</span><small>15 / SemiBold</small></p>
+                <p><span style="font:500 13px/1.4 Figtree,sans-serif;color:#9cb5c8">Supporting text and metadata</span><small>13 / Medium</small></p>
+              </div>
+            </div>
+            <div class="ds__comp ui" aria-label="Components: buttons, status pills, filter chips and a segmented control.">
+              <span class="ui-btn">+ New request</span><span class="ui-btn ui-btn--ghost">Cancel</span><span class="ui-btn ui-btn--grn">Approve</span><span class="ui-btn ui-btn--red">Publish NCR</span>
+              <span class="ui-pill ui-pill--g">Approved</span><span class="ui-pill">In inspection</span><span class="ui-pill ui-pill--r">Reopened</span><span class="ui-pill ui-pill--o">Assign</span><span class="ui-pill ui-pill--b">Scheduled</span>
+              <span class="ui-chip on">Due this week</span><span class="ui-chip">Contractor</span>
+              <span class="ui-pbtn" style="padding:12px 22px">Start inspection</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 5. OUTCOME ================= -->
         <div class="db__stage" id="test">
           <b aria-hidden="true">05</b>
-          <h2>Test</h2>
-          <p>Reviews with the people who run the sites, and what success means.</p>
+          <h2>Outcome</h2>
+          <p>Shipped, in use, and what I'd take to the next product.</p>
         </div>
 
         <section class="db__sec" aria-labelledby="h-val">
-          <p class="db__lbl"><i>5.1</i>How we validated</p>
-          <h2 id="h-val" class="db__h">Every map went back to the users before it became a screen</h2>
-          <p class="db__p">Process maps, the setup model and both console layouts went to the client's project coordinators for review, with open questions taken back each round. Their answers shaped how setup works and which console layout went ahead.</p>
-          <h3 class="db__h3">What success looks like<span class="db__tag">design targets</span></h3>
-          <div class="db__table">
-            <table>
-              <thead><tr><th scope="col">Task</th><th scope="col">Who</th><th scope="col">Success looks like</th></tr></thead>
-              <tbody>
-                <tr><td>Find today's inspections and complete one with checklist and photo</td><td>Field engineer</td><td>Done on site, without calling the office</td></tr>
-                <tr><td>Raise many requests for a stretch of work</td><td>Contractor</td><td>One spreadsheet upload, no retyping</td></tr>
-                <tr><td>Assign a spot check to an engineer</td><td>Office lead</td><td>In two steps from the module card</td></tr>
-                <tr><td>Close a non-compliance after the fix</td><td>Field engineer</td><td>Same request reopened and re-checked, history intact</td></tr>
-              </tbody>
-            </table>
+          <p class="db__lbl"><i>5.1</i>Where it landed</p>
+          <h2 id="h-val" class="db__h">From whiteboard to construction sites</h2>
+          <div class="db__ship">
+            <div><strong>Shipped</strong><p>The field app and web console went live and are used by engineers on construction sites.</p></div>
+            <div><strong>2 devices</strong><p>One record shared by a phone app for the field and a console for the office.</p></div>
+            <div><strong>Reviewed in rounds</strong><p>Maps, setup and both console layouts went to the client's coordinators before build.</p></div>
+          </div>
+          <div class="db__quotes">
+            <blockquote>Saumya is a very creative, honest and talented resource. During her tenure she worked on all the tasks diligently and did her research before implementing any solution.<cite>Piyush Gupta · Debound</cite></blockquote>
+            <blockquote>It is with great pleasure that I recommend Saumya Garg for any UI/UX design role. I had the privilege of working closely with Saumya at Debound.<cite>Mayank Gupta · Debound</cite></blockquote>
           </div>
           <h3 class="db__h3">What I learned</h3>
           <ul class="db__list">
@@ -370,8 +456,8 @@
           <span class="db__stamp" aria-hidden="true">NDA</span>
           <div>
             <p class="db__lbl">Private walkthrough</p>
-            <h2 id="h-walk">Want to see the real screens?</h2>
-            <p>The flows, research maps and high-fidelity designs for the field app and the console are under NDA. I'm happy to walk you through them on a private call.</p>
+            <h2 id="h-walk">Want to see the original files?</h2>
+            <p>The full flows, research maps and Figma files are under NDA. I'm happy to walk you through them on a private call.</p>
           </div>
           <a class="db__go" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Book a walkthrough<span class="sr-only"> (opens in a new tab)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </section>

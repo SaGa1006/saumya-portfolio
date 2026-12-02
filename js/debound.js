@@ -19,3 +19,18 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+// Rebuilt product screens are laid out at a fixed design size; scale each to its frame.
+(function () {
+  var frames = [].slice.call(document.querySelectorAll(".uiw"));
+  if (!frames.length) return;
+  function fit() {
+    frames.forEach(function (f) {
+      var ui = f.firstElementChild; if (!ui) return;
+      f.style.setProperty("--k", f.clientWidth / ui.offsetWidth);
+    });
+  }
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(fit); frames.forEach(function (f) { ro.observe(f); }); }
+  window.addEventListener("resize", fit);
+  fit();
+})();
