@@ -177,8 +177,17 @@
           <img class="nz-scr" src="assets/cases/noise/watch/s-sleep.webp" width="700" height="700" alt="" data-id="sleep" data-name="Sleep" data-note="Last night in one number, a plain-language verdict and the bed and wake times." data-left="heart" data-right="weather" data-down="alarm" decoding="async">
           <img class="nz-scr" src="assets/cases/noise/watch/s-alarm.webp" width="700" height="700" alt="" data-id="alarm" data-name="Alarm" data-note="Dismiss or snooze with two round buttons sized for a wet or sleepy thumb." data-up="sleep" decoding="async">
           <img class="nz-scr" src="assets/cases/noise/watch/s-weather.webp" width="700" height="700" alt="" data-id="weather" data-name="Weather" data-note="Sky colours that change with the weather, so the screen reads before the numbers do." data-left="sleep" data-right="music" decoding="async">
-          <img class="nz-scr" src="assets/cases/noise/watch/s-music.webp" width="700" height="700" alt="" data-id="music" data-name="Music" data-note="Play, skip, shuffle and like, with the track progress drawn around the bezel." data-left="weather" data-right="add" decoding="async">
-          <img class="nz-scr" src="assets/cases/noise/watch/s-add.webp" width="700" height="700" alt="" data-id="add" data-name="Add a shortcut" data-note="The last slot is the wearer&#x27;s own: pin whatever they use most." data-left="music" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-music.webp" width="700" height="700" alt="" data-id="music" data-name="Music" data-note="Play, skip, shuffle and like, with the track progress drawn around the bezel." data-left="weather" data-right="onetouch" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-onetouch.webp" width="700" height="700" alt="" data-id="onetouch" data-name="One-touch measure" data-note="Heart rate, SpO2 and stress in one tap, each on its own gauge." data-left="music" data-right="stress" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-stress.webp" width="700" height="700" alt="" data-id="stress" data-name="Stress" data-note="Today&#x27;s stress as one number on a green-to-amber arc, with Measure underneath." data-left="onetouch" data-right="spo2" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-spo2.webp" width="700" height="700" alt="" data-id="spo2" data-name="SpO2" data-note="Blood oxygen as a single drop and a percentage." data-left="stress" data-right="breathe" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-breathe.webp" width="700" height="700" alt="" data-id="breathe" data-name="Breathe" data-note="A blooming flower sets the pace for a three-minute breathing session." data-left="spo2" data-right="calendar" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-calendar.webp" width="700" height="700" alt="" data-id="calendar" data-name="Calendar" data-note="Today&#x27;s next events, each with its time." data-left="breathe" data-right="transcribe" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-transcribe.webp" width="700" height="700" alt="" data-id="transcribe" data-name="AI transcribe" data-note="Tap the mic and the watch writes down what it hears." data-left="calendar" data-right="vault" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-vault.webp" width="700" height="700" alt="" data-id="vault" data-name="Vault" data-note="Stored passes stacked as cards, the next one on top." data-left="transcribe" data-right="contacts" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-contacts.webp" width="700" height="700" alt="" data-id="contacts" data-name="Contacts" data-note="Four favourite people, one tap to call." data-left="vault" data-right="cycle" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-cycle.webp" width="700" height="700" alt="" data-id="cycle" data-name="Cycle" data-note="Days until the next period, in CiCi&#x27;s red." data-left="contacts" data-right="add" decoding="async">
+          <img class="nz-scr" src="assets/cases/noise/watch/s-add.webp" width="700" height="700" alt="" data-id="add" data-name="Add a shortcut" data-note="The last slot is the wearer&#x27;s own: pin whatever they use most." data-left="cycle" decoding="async">
           </div>
           <div>
             <p class="nz-now" aria-live="polite"></p>
@@ -197,9 +206,72 @@
       </div>
     </section>
 
+    <section class="nz-sec" id="shortcuts">
+      <div class="nz-wrap">
+        <p class="nz-eyebrow rv"><b>08</b> Shortcuts</p>
+        <h2 class="nz-h2 rv">Twelve shortcuts, each with every state</h2>
+        <p class="nz-p rv">Swipe right from the watch face and you reach the shortcuts. Each one is a single full-screen tile with one hero number and one button. We drew every state a tile can be in: the last reading, measuring, and empty for a new wearer. Pick a shortcut to see its states.</p>
+      <div class="nz-tabs rv" data-tabs>
+        <div class="nz-tablist" role="tablist" aria-label="Shortcuts">
+          <button type="button" role="tab" id="t-sc-0" aria-controls="p-sc-0" data-tab="0" aria-selected="true">Heart rate</button>
+          <button type="button" role="tab" id="t-sc-1" aria-controls="p-sc-1" data-tab="1" aria-selected="false" tabindex="-1">Stress</button>
+          <button type="button" role="tab" id="t-sc-2" aria-controls="p-sc-2" data-tab="2" aria-selected="false" tabindex="-1">SpO2</button>
+          <button type="button" role="tab" id="t-sc-3" aria-controls="p-sc-3" data-tab="3" aria-selected="false" tabindex="-1">Sleep</button>
+          <button type="button" role="tab" id="t-sc-4" aria-controls="p-sc-4" data-tab="4" aria-selected="false" tabindex="-1">One touch</button>
+          <button type="button" role="tab" id="t-sc-5" aria-controls="p-sc-5" data-tab="5" aria-selected="false" tabindex="-1">Breathe</button>
+          <button type="button" role="tab" id="t-sc-6" aria-controls="p-sc-6" data-tab="6" aria-selected="false" tabindex="-1">Calendar</button>
+          <button type="button" role="tab" id="t-sc-7" aria-controls="p-sc-7" data-tab="7" aria-selected="false" tabindex="-1">AI transcribe</button>
+          <button type="button" role="tab" id="t-sc-8" aria-controls="p-sc-8" data-tab="8" aria-selected="false" tabindex="-1">Vault</button>
+          <button type="button" role="tab" id="t-sc-9" aria-controls="p-sc-9" data-tab="9" aria-selected="false" tabindex="-1">Contacts</button>
+          <button type="button" role="tab" id="t-sc-10" aria-controls="p-sc-10" data-tab="10" aria-selected="false" tabindex="-1">Cycle</button>
+          <button type="button" role="tab" id="t-sc-11" aria-controls="p-sc-11" data-tab="11" aria-selected="false" tabindex="-1">Activity</button>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-0" aria-labelledby="t-sc-0" data-panel="0">
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2733.webp" width="520" height="520" alt="Heart rate shortcut: 110 bpm 12 minutes ago, max 148, min 58, with Measure." loading="lazy" decoding="async"></div><figcaption>Last reading</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2779.webp" width="520" height="520" alt="Heart rate measuring: 110 bpm with a pulsing heart and Stop." loading="lazy" decoding="async"></div><figcaption>Measuring</figcaption></figure><figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2756.webp" width="520" height="520" alt="Heart rate with no reading yet: a dash and Measure." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-1" aria-labelledby="t-sc-1" data-panel="1" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2689.webp" width="520" height="520" alt="Stress shortcut: 18, low stress, one day ago." loading="lazy" decoding="async"></div><figcaption>Last reading</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2719.webp" width="520" height="520" alt="Stress calculating: 44 on an amber ring with Stop." loading="lazy" decoding="async"></div><figcaption>Measuring</figcaption></figure><figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2704.webp" width="520" height="520" alt="No stress recorded yet." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-2" aria-labelledby="t-sc-2" data-panel="2" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2971.webp" width="520" height="520" alt="SpO2 shortcut: 95 percent, 34 minutes ago." loading="lazy" decoding="async"></div><figcaption>Last reading</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2999.webp" width="520" height="520" alt="SpO2 measuring: 95 percent with Stop." loading="lazy" decoding="async"></div><figcaption>Measuring</figcaption></figure><figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3027.webp" width="520" height="520" alt="No SpO2 recorded yet." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-3" aria-labelledby="t-sc-3" data-panel="3" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2795.webp" width="520" height="520" alt="Sleep shortcut: 7 hours 55 minutes, good quality, 12:30 to 5:40." loading="lazy" decoding="async"></div><figcaption>Last night</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2885.webp" width="520" height="520" alt="No sleep recorded yet." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-4" aria-labelledby="t-sc-4" data-panel="4" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3152.webp" width="520" height="520" alt="One-touch measurement: heart rate 110, SpO2 45 and stress 57 on three gauges." loading="lazy" decoding="async"></div><figcaption>All three</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3193.webp" width="520" height="520" alt="One-touch measurement with no readings yet." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-5" aria-labelledby="t-sc-5" data-panel="5" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2550.webp" width="520" height="520" alt="Breathe shortcut: relaxed, three minutes, Start." loading="lazy" decoding="async"></div><figcaption>Start</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2577.webp" width="520" height="520" alt="Take a breath, with the blue flower opening." loading="lazy" decoding="async"></div><figcaption>Breathing</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-6" aria-labelledby="t-sc-6" data-panel="6" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2649.webp" width="520" height="520" alt="Calendar shortcut: Mon, Apr 07, Farmers Market and Weekly Prep." loading="lazy" decoding="async"></div><figcaption>Today</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2672.webp" width="520" height="520" alt="No events found in your calendar." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-7" aria-labelledby="t-sc-7" data-panel="7" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2677.webp" width="520" height="520" alt="AI transcription shortcut: tap to transcribe." loading="lazy" decoding="async"></div><figcaption>Ready</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3137.webp" width="520" height="520" alt="Transcribing: a waveform around a stop button, 00:40." loading="lazy" decoding="async"></div><figcaption>Transcribing</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-8" aria-labelledby="t-sc-8" data-panel="8" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3055.webp" width="520" height="520" alt="Vault shortcut: Airbnb, District and an IndiGo flight from BOM to DEL stacked as cards." loading="lazy" decoding="async"></div><figcaption>Passes</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3085.webp" width="520" height="520" alt="Go to Vault to add cards." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-9" aria-labelledby="t-sc-9" data-panel="9" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3095.webp" width="520" height="520" alt="Contacts shortcut: four favourite people with photos." loading="lazy" decoding="async"></div><figcaption>Favourites</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3118.webp" width="520" height="520" alt="Add your favourite contacts here." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-10" aria-labelledby="t-sc-10" data-panel="10" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3244.webp" width="520" height="520" alt="Cycle shortcut: period in 14 days." loading="lazy" decoding="async"></div><figcaption>Countdown</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3266.webp" width="520" height="520" alt="Period day 01." loading="lazy" decoding="async"></div><figcaption>Period day</figcaption></figure><figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3277.webp" width="520" height="520" alt="Ovulation starts in 07 days, with a purple flower." loading="lazy" decoding="async"></div><figcaption>Ovulation soon</figcaption></figure><figure class="rv" style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3327.webp" width="520" height="520" alt="Day of fertile window." loading="lazy" decoding="async"></div><figcaption>Fertile window</figcaption></figure><figure class="rv" style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_3256.webp" width="520" height="520" alt="Set up your menstrual cycle to get started." loading="lazy" decoding="async"></div><figcaption>Empty</figcaption></figure></div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-sc-11" aria-labelledby="t-sc-11" data-panel="11" hidden>
+          <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2596.webp" width="520" height="520" alt="Activity shortcut: walk, run, cycle and strength as four green buttons." loading="lazy" decoding="async"></div><figcaption>Workouts</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2140.webp" width="520" height="520" alt="Fitness rings: 210, 127 and 4539." loading="lazy" decoding="async"></div><figcaption>Fitness rings</figcaption></figure><figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2186.webp" width="520" height="520" alt="Fitness rings at zero." loading="lazy" decoding="async"></div><figcaption>Rings, empty</figcaption></figure></div>
+        </div>
+      </div>
+        <h3 class="nz-h3 rv">Making the row your own</h3>
+        <p class="nz-p rv">Long press any shortcut to edit the row: delete one, add a new one in an empty slot, and up to seven in total, so the row never turns into a list.</p>
+        <div class="nz-watches"><figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2450.webp" width="520" height="520" alt="Edit mode: the heart rate shortcut shrinks, with a delete button under it and neighbours peeking in." loading="lazy" decoding="async"></div><figcaption>Long press to edit</figcaption></figure><figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2325.webp" width="520" height="520" alt="Edit mode on an empty slot: Add New with a plus button." loading="lazy" decoding="async"></div><figcaption>Add a new one</figcaption></figure><figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2213.webp" width="520" height="520" alt="An empty slot: Add New, with a large plus." loading="lazy" decoding="async"></div><figcaption>Pick a slot</figcaption></figure><figure class="rv" style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/watch/sc-1_2268.webp" width="520" height="520" alt="Sorry, a max of 7 shortcuts can be added." loading="lazy" decoding="async"></div><figcaption>Limit reached</figcaption></figure></div>
+      </div>
+    </section>
+
     <section class="nz-sec" id="screens">
       <div class="nz-wrap">
-        <p class="nz-eyebrow rv"><b>08</b> Screens</p>
+        <p class="nz-eyebrow rv"><b>09</b> Screens</p>
         <h2 class="nz-h2 rv">The set</h2>
         <div class="nz-watches">
           <figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/s-dash.webp" width="700" height="700" alt="Morning dashboard" loading="lazy" decoding="async"></div><figcaption>Morning dashboard</figcaption></figure>
@@ -215,14 +287,23 @@
           <figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/s-alarm.webp" width="700" height="700" alt="Alarm" loading="lazy" decoding="async"></div><figcaption>Alarm</figcaption></figure>
           <figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/s-weather.webp" width="700" height="700" alt="Weather" loading="lazy" decoding="async"></div><figcaption>Weather</figcaption></figure>
           <figure class="rv" style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/watch/s-music.webp" width="700" height="700" alt="Music" loading="lazy" decoding="async"></div><figcaption>Music</figcaption></figure>
-          <figure class="rv" style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/watch/s-add.webp" width="700" height="700" alt="Add a shortcut" loading="lazy" decoding="async"></div><figcaption>Add a shortcut</figcaption></figure>
+          <figure class="rv" style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/watch/s-onetouch.webp" width="700" height="700" alt="One-touch measure" loading="lazy" decoding="async"></div><figcaption>One-touch measure</figcaption></figure>
+          <figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/s-stress.webp" width="700" height="700" alt="Stress" loading="lazy" decoding="async"></div><figcaption>Stress</figcaption></figure>
+          <figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/s-spo2.webp" width="700" height="700" alt="SpO2" loading="lazy" decoding="async"></div><figcaption>SpO2</figcaption></figure>
+          <figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/s-breathe.webp" width="700" height="700" alt="Breathe" loading="lazy" decoding="async"></div><figcaption>Breathe</figcaption></figure>
+          <figure class="rv" style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/watch/s-calendar.webp" width="700" height="700" alt="Calendar" loading="lazy" decoding="async"></div><figcaption>Calendar</figcaption></figure>
+          <figure class="rv" style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/watch/s-transcribe.webp" width="700" height="700" alt="AI transcribe" loading="lazy" decoding="async"></div><figcaption>AI transcribe</figcaption></figure>
+          <figure class="rv" style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/watch/s-vault.webp" width="700" height="700" alt="Vault" loading="lazy" decoding="async"></div><figcaption>Vault</figcaption></figure>
+          <figure class="rv" style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/watch/s-contacts.webp" width="700" height="700" alt="Contacts" loading="lazy" decoding="async"></div><figcaption>Contacts</figcaption></figure>
+          <figure class="rv" style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/watch/s-cycle.webp" width="700" height="700" alt="Cycle" loading="lazy" decoding="async"></div><figcaption>Cycle</figcaption></figure>
+          <figure class="rv" style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/watch/s-add.webp" width="700" height="700" alt="Add a shortcut" loading="lazy" decoding="async"></div><figcaption>Add a shortcut</figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="nz-sec" id="learnings">
       <div class="nz-wrap">
-        <p class="nz-eyebrow rv"><b>09</b> What I learned</p>
+        <p class="nz-eyebrow rv"><b>10</b> What I learned</p>
         <h2 class="nz-h2 rv">Designing for a glance</h2>
         <div class="nz-cards">
           <div class="nz-card rv"><span class="n">1</span><h3>One hero per screen</h3><p>On a small circle, hierarchy is the whole design. If two numbers fight, neither gets read.</p></div>

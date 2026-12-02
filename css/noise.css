@@ -320,3 +320,20 @@
   .nz > .nz-end { border-radius: 0 0 12px 12px; }
   .nz > .nz-sec { padding: 64px 0; }
 }
+
+/* long phone screens: the phone keeps a normal phone shape and the screen scrolls inside it */
+.nz-tall { aspect-ratio: 600 / 1299; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
+.nz-tall img { border-radius: 0; }
+.nz-phone:has(.nz-tall) { position: relative; }
+.nz-phone:has(.nz-tall)::after { content: "Scroll ↓"; position: absolute; left: 50%; bottom: calc(var(--w) * .09); transform: translateX(-50%); padding: 5px 11px; border-radius: 999px; background: rgba(12, 30, 40, .72); color: #fff; font: 500 11px/1 "Poppins", sans-serif; letter-spacing: .04em; pointer-events: none; transition: opacity .3s ease; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.nz-phone.is-scrolled::after { opacity: 0; }
+.nz-tall:focus-visible { outline: 3px solid var(--ac, #ff5fae); outline-offset: 2px; }
+
+/* tall watch screens (Vault pass details): the round watch stays round and the screen scrolls inside it */
+.nz-watch--scroll { overflow: hidden; }
+.nz-wscroll { width: 100%; height: 100%; border-radius: 50%; overflow-y: auto; overscroll-behavior: contain; background: #000; scrollbar-width: none; }
+.nz-wscroll::-webkit-scrollbar { display: none; }
+.nz-watch .nz-wscroll img { height: auto; border-radius: 0; object-fit: initial; }
+.nz-watch--scroll::after { content: "Scroll ↓"; position: absolute; left: 50%; top: 80%; bottom: auto; transform: translateX(-50%); white-space: nowrap; padding: 4px 9px; border-radius: 999px; background: rgba(12, 30, 40, .72); color: #fff; font: 500 10px/1 "Poppins", sans-serif; pointer-events: none; transition: opacity .3s ease; }
+.nz-watch--scroll.is-scrolled::after { opacity: 0; }
+.nz-wscroll:focus-visible { outline: 3px solid var(--ac, #b26bff); outline-offset: 2px; }

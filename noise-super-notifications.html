@@ -45,7 +45,7 @@
     <section class="nz-wrap rv" aria-label="Project summary">
       <dl class="nz-sum">
         <div class="w2"><dt>Problem</dt><dd>On the watch, every notification looked the same: a small icon and a block of text. To find the OTP or the delivery time, you had to read, on a small round screen, often while walking.</dd></div>
-        <div class="w2"><dt>Outcome</dt><dd>A super notification system: one layout with the app’s colour, an illustration and one large fact, applied across ride hailing, food, shopping, payments, social, dating and meetings.</dd></div>
+        <div class="w2"><dt>Outcome</dt><dd>A super notification system: one layout with the app’s colour, an illustration and one large fact, applied across ride hailing, food and grocery, shopping, payments and OTPs, social, dating and meetings: 40 screens across 24 apps.</dd></div>
         <div><dt>My role</dt><dd>Product design intern: categories, layout system and watch UI</dd></div>
         <div><dt>Team</dt><dd>Me with design interns Eva and Sharanya, inside a team of 4 interns, 2 senior designers, a design manager and the VP of Product</dd></div>
         <div><dt>Timeline</dt><dd>Dec 2024 to Mar 2025</dd></div>
@@ -98,67 +98,84 @@
           <button type="button" role="tab" id="t-Categories-ride" aria-controls="p-Categories-ride" data-tab="ride" aria-selected="true">Ride hailing</button>
           <button type="button" role="tab" id="t-Categories-food" aria-controls="p-Categories-food" data-tab="food" aria-selected="false" tabindex="-1">Food + grocery</button>
           <button type="button" role="tab" id="t-Categories-shop" aria-controls="p-Categories-shop" data-tab="shop" aria-selected="false" tabindex="-1">Shopping</button>
-          <button type="button" role="tab" id="t-Categories-pay" aria-controls="p-Categories-pay" data-tab="pay" aria-selected="false" tabindex="-1">Payments</button>
-          <button type="button" role="tab" id="t-Categories-social" aria-controls="p-Categories-social" data-tab="social" aria-selected="false" tabindex="-1">Social + dating</button>
+          <button type="button" role="tab" id="t-Categories-pay" aria-controls="p-Categories-pay" data-tab="pay" aria-selected="false" tabindex="-1">Payments + OTP</button>
+          <button type="button" role="tab" id="t-Categories-social" aria-controls="p-Categories-social" data-tab="social" aria-selected="false" tabindex="-1">Social</button>
+          <button type="button" role="tab" id="t-Categories-dating" aria-controls="p-Categories-dating" data-tab="dating" aria-selected="false" tabindex="-1">Dating</button>
           <button type="button" role="tab" id="t-Categories-work" aria-controls="p-Categories-work" data-tab="work" aria-selected="false" tabindex="-1">Meetings</button>
         </div>
         <div class="nz-panel" role="tabpanel" id="p-Categories-ride" aria-labelledby="t-Categories-ride" data-panel="ride">
         <p class="nz-p">Two moments matter in a ride: the code to start it, and the car to look for. We pull the OTP out of the message and show it in big boxes, then switch to the number plate once the driver is close.</p>
         <div class="nz-watches">
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/150111.webp" width="520" height="520" alt="Uber: ride OTP 3 4 7 2." loading="lazy" decoding="async"></div><figcaption>Uber, OTP</figcaption></figure>
-          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/150731.webp" width="520" height="520" alt="Uber: number plate HR24BK2375, pickup in 5 minutes." loading="lazy" decoding="async"></div><figcaption>Uber, plate</figcaption></figure>
-          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/149972.webp" width="520" height="520" alt="Ola: ride OTP 3 4 7 2 on black." loading="lazy" decoding="async"></div><figcaption>Ola, OTP</figcaption></figure>
-          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/150059.webp" width="520" height="520" alt="Ola: plate HR24BK2375, pickup in 5 minutes." loading="lazy" decoding="async"></div><figcaption>Ola, plate</figcaption></figure>
-          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/149899.webp" width="520" height="520" alt="Rapido on yellow: OTP 3 4 7 2 with plate and pickup time." loading="lazy" decoding="async"></div><figcaption>Rapido, OTP</figcaption></figure>
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/150780.webp" width="520" height="520" alt="Rapido on yellow: plate HR24BK2375." loading="lazy" decoding="async"></div><figcaption>Rapido, plate</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/5752.webp" width="520" height="520" alt="Uber: ride OTP 3 4 7 2." loading="lazy" decoding="async"></div><figcaption>Uber, OTP</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/6372.webp" width="520" height="520" alt="Uber: number plate HR24BK2375, pickup in 5 minutes." loading="lazy" decoding="async"></div><figcaption>Uber, plate</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/5613.webp" width="520" height="520" alt="Ola: ride OTP 3 4 7 2 on black." loading="lazy" decoding="async"></div><figcaption>Ola, OTP</figcaption></figure>
+          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/5700.webp" width="520" height="520" alt="Ola: plate HR24BK2375, pickup in 5 minutes." loading="lazy" decoding="async"></div><figcaption>Ola, plate</figcaption></figure>
+          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/5540.webp" width="520" height="520" alt="Rapido on yellow: OTP 3 4 7 2 with pickup time and plate." loading="lazy" decoding="async"></div><figcaption>Rapido, OTP</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/6421.webp" width="520" height="520" alt="Rapido on yellow: plate HR24BK2375, pickup in 5 minutes." loading="lazy" decoding="async"></div><figcaption>Rapido, plate</figcaption></figure>
         </div>
         </div>
         <div class="nz-panel" role="tabpanel" id="p-Categories-food" aria-labelledby="t-Categories-food" data-panel="food" hidden>
         <p class="nz-p">Delivery apps send many updates. We kept two: how long until it arrives, and that it has arrived. The time is the headline; everything else is colour and brand.</p>
         <div class="nz-watches">
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/151217.webp" width="520" height="520" alt="Swiggy: order placed, arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>Swiggy, on the way</figcaption></figure>
-          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/149874.webp" width="520" height="520" alt="Swiggy: your order has arrived." loading="lazy" decoding="async"></div><figcaption>Swiggy, arrived</figcaption></figure>
-          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/151709.webp" width="520" height="520" alt="Zepto: order placed, arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>Zepto, on the way</figcaption></figure>
-          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/150845.webp" width="520" height="520" alt="Blinkit: your order has arrived." loading="lazy" decoding="async"></div><figcaption>Blinkit, arrived</figcaption></figure>
-          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/150902.webp" width="520" height="520" alt="BigBasket: your order has arrived." loading="lazy" decoding="async"></div><figcaption>BigBasket, arrived</figcaption></figure>
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/152201.webp" width="520" height="520" alt="Zomato: arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>Zomato, on the way</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/6858.webp" width="520" height="520" alt="Swiggy: order placed, arriving in 22 mins, with a delivery rider." loading="lazy" decoding="async"></div><figcaption>Swiggy, on the way</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/5515.webp" width="520" height="520" alt="Swiggy: your order has arrived." loading="lazy" decoding="async"></div><figcaption>Swiggy, arrived</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/7842.webp" width="520" height="520" alt="Zomato: order placed, arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>Zomato, on the way</figcaption></figure>
+          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/6577.webp" width="520" height="520" alt="Zomato: your order has arrived." loading="lazy" decoding="async"></div><figcaption>Zomato, arrived</figcaption></figure>
+          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/7100.webp" width="520" height="520" alt="Blinkit on yellow: order placed, arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>Blinkit, on the way</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/6486.webp" width="520" height="520" alt="Blinkit: your order has arrived." loading="lazy" decoding="async"></div><figcaption>Blinkit, arrived</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/7350.webp" width="520" height="520" alt="Zepto on purple: order placed, arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>Zepto, on the way</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/6519.webp" width="520" height="520" alt="Zepto: your order has arrived." loading="lazy" decoding="async"></div><figcaption>Zepto, arrived</figcaption></figure>
+          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/7591.webp" width="520" height="520" alt="BigBasket on green: order placed, arriving in 22 mins." loading="lazy" decoding="async"></div><figcaption>BigBasket, on the way</figcaption></figure>
+          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/6543.webp" width="520" height="520" alt="BigBasket: your order has arrived." loading="lazy" decoding="async"></div><figcaption>BigBasket, arrived</figcaption></figure>
         </div>
         </div>
         <div class="nz-panel" role="tabpanel" id="p-Categories-shop" aria-labelledby="t-Categories-shop" data-panel="shop" hidden>
         <p class="nz-p">For shopping it is when the parcel lands, and when something on your wishlist is back. The product name gets the big type, because that is what you care about.</p>
         <div class="nz-watches">
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/150195.webp" width="520" height="520" alt="Amazon: Samsung S24 arriving by 7 pm." loading="lazy" decoding="async"></div><figcaption>Amazon, arriving</figcaption></figure>
-          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/150282.webp" width="520" height="520" alt="Flipkart on blue: Samsung S24 arriving by 7 pm." loading="lazy" decoding="async"></div><figcaption>Flipkart, arriving</figcaption></figure>
-          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/150455.webp" width="520" height="520" alt="Nykaa on pink: your order is arriving by 7 pm." loading="lazy" decoding="async"></div><figcaption>Nykaa, arriving</figcaption></figure>
-          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/150585.webp" width="520" height="520" alt="Flipkart: Samsung S24 back in stock." loading="lazy" decoding="async"></div><figcaption>Back in stock</figcaption></figure>
-          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/150646.webp" width="520" height="520" alt="Myntra: H&amp;M Blue Jeans back in stock." loading="lazy" decoding="async"></div><figcaption>Myntra, back in stock</figcaption></figure>
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/150688.webp" width="520" height="520" alt="Nykaa: Cetaphil lotion back in stock." loading="lazy" decoding="async"></div><figcaption>Nykaa, back in stock</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/5836.webp" width="520" height="520" alt="Amazon: Samsung S24 arriving by 7 pm, with a delivery truck." loading="lazy" decoding="async"></div><figcaption>Amazon, arriving</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/6174.webp" width="520" height="520" alt="Amazon: Samsung S24 back in stock." loading="lazy" decoding="async"></div><figcaption>Amazon, back in stock</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/5923.webp" width="520" height="520" alt="Flipkart on blue: Samsung S24 arriving by 7 pm." loading="lazy" decoding="async"></div><figcaption>Flipkart, arriving</figcaption></figure>
+          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/6226.webp" width="520" height="520" alt="Flipkart: Samsung S24 back in stock." loading="lazy" decoding="async"></div><figcaption>Flipkart, back in stock</figcaption></figure>
+          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/6019.webp" width="520" height="520" alt="Myntra: your order is arriving by 7 pm." loading="lazy" decoding="async"></div><figcaption>Myntra, arriving</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/6287.webp" width="520" height="520" alt="Myntra: H&amp;M Blue Jeans back in stock." loading="lazy" decoding="async"></div><figcaption>Myntra, back in stock</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/6096.webp" width="520" height="520" alt="Nykaa on pink: your order is arriving by 7 pm." loading="lazy" decoding="async"></div><figcaption>Nykaa, arriving</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/6329.webp" width="520" height="520" alt="Nykaa: Cetaphil lotion back in stock." loading="lazy" decoding="async"></div><figcaption>Nykaa, back in stock</figcaption></figure>
         </div>
         </div>
         <div class="nz-panel" role="tabpanel" id="p-Categories-pay" aria-labelledby="t-Categories-pay" data-panel="pay" hidden>
-        <p class="nz-p">A UPI alert answers two questions: how much, and from whom. The amount is the largest thing on the screen, in each app’s own colour so you know where to check it.</p>
+        <p class="nz-p">A UPI alert answers two questions: how much, and from whom. The amount is the largest thing on the screen, in each app’s own colour. A bank OTP from a text becomes six digits you can copy at a glance.</p>
         <div class="nz-watches">
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/150960.webp" width="520" height="520" alt="PhonePe: rupees 500 received from Rahul." loading="lazy" decoding="async"></div><figcaption>PhonePe</figcaption></figure>
-          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/149794.webp" width="520" height="520" alt="Google Pay: rupees 500 received from Rahul." loading="lazy" decoding="async"></div><figcaption>Google Pay</figcaption></figure>
-          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/151033.webp" width="520" height="520" alt="Paytm: rupees 500 received from Rahul." loading="lazy" decoding="async"></div><figcaption>Paytm</figcaption></figure>
-          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/151140.webp" width="520" height="520" alt="SMS: OTP from SBI Bank shown as six large digits." loading="lazy" decoding="async"></div><figcaption>Bank OTP from SMS</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/6601.webp" width="520" height="520" alt="PhonePe on purple: rupees 500 received from Rahul." loading="lazy" decoding="async"></div><figcaption>PhonePe</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/5435.webp" width="520" height="520" alt="Google Pay: rupees 500 received from Rahul." loading="lazy" decoding="async"></div><figcaption>Google Pay</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/6674.webp" width="520" height="520" alt="Paytm: rupees 500 received from Rahul." loading="lazy" decoding="async"></div><figcaption>Paytm</figcaption></figure>
+          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/6781.webp" width="520" height="520" alt="Android SMS: OTP from SBI Bank as six large digits." loading="lazy" decoding="async"></div><figcaption>OTP from Android SMS</figcaption></figure>
+          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/5281.webp" width="520" height="520" alt="iMessage: OTP from SBI Bank as six large digits." loading="lazy" decoding="async"></div><figcaption>OTP from iMessage</figcaption></figure>
         </div>
         </div>
         <div class="nz-panel" role="tabpanel" id="p-Categories-social" aria-labelledby="t-Categories-social" data-panel="social" hidden>
-        <p class="nz-p">Some notifications are about a feeling, not a fact. A like or a superlike gets a big icon and a name, and lands in a second.</p>
+        <p class="nz-p">A like is a feeling, not a fact. It gets a big heart and the app’s icon, and lands in a second.</p>
         <div class="nz-watches">
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/151127.webp" width="520" height="520" alt="Tinder: superliked by Priya." loading="lazy" decoding="async"></div><figcaption>Tinder</figcaption></figure>
-          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/149775.webp" width="520" height="520" alt="Bumble on yellow: superliked by Priya." loading="lazy" decoding="async"></div><figcaption>Bumble</figcaption></figure>
-          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/149739.webp" width="520" height="520" alt="Hinge on black: superliked by Priya." loading="lazy" decoding="async"></div><figcaption>Hinge</figcaption></figure>
-          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/149683.webp" width="520" height="520" alt="Facebook: your post got a like." loading="lazy" decoding="async"></div><figcaption>Facebook</figcaption></figure>
-          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/149699.webp" width="520" height="520" alt="Instagram: your post got a like." loading="lazy" decoding="async"></div><figcaption>Instagram</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/5307.webp" width="520" height="520" alt="Facebook: your post got a like." loading="lazy" decoding="async"></div><figcaption>Facebook</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/5323.webp" width="520" height="520" alt="Instagram: your post got a like." loading="lazy" decoding="async"></div><figcaption>Instagram</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/5341.webp" width="520" height="520" alt="Instagram, a heart-first version: your post got a like." loading="lazy" decoding="async"></div><figcaption>Instagram, heart first</figcaption></figure>
+        </div>
+        </div>
+        <div class="nz-panel" role="tabpanel" id="p-Categories-dating" aria-labelledby="t-Categories-dating" data-panel="dating" hidden>
+        <p class="nz-p">New matches and superlikes get the app’s colour and the name in big type. We tried two illustrations for each app: a star and a sparkle.</p>
+        <div class="nz-watches">
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/5400.webp" width="520" height="520" alt="Tinder on pink: superliked by Priya, with a star." loading="lazy" decoding="async"></div><figcaption>Tinder, star</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/6768.webp" width="520" height="520" alt="Tinder with a sparkle: superliked by Priya." loading="lazy" decoding="async"></div><figcaption>Tinder, sparkle</figcaption></figure>
+          <figure style="--i:2"><div class="nz-watch"><img src="assets/cases/noise/super/5358.webp" width="520" height="520" alt="Bumble on yellow: superliked by Priya, with a star." loading="lazy" decoding="async"></div><figcaption>Bumble, star</figcaption></figure>
+          <figure style="--i:3"><div class="nz-watch"><img src="assets/cases/noise/super/5416.webp" width="520" height="520" alt="Bumble with a sparkle: superliked by Priya." loading="lazy" decoding="async"></div><figcaption>Bumble, sparkle</figcaption></figure>
+          <figure style="--i:4"><div class="nz-watch"><img src="assets/cases/noise/super/5380.webp" width="520" height="520" alt="Hinge on black: superliked by Priya, with a star." loading="lazy" decoding="async"></div><figcaption>Hinge, star</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/6751.webp" width="520" height="520" alt="Hinge with a sparkle: superliked by Priya." loading="lazy" decoding="async"></div><figcaption>Hinge, sparkle</figcaption></figure>
         </div>
         </div>
         <div class="nz-panel" role="tabpanel" id="p-Categories-work" aria-labelledby="t-Categories-work" data-panel="work" hidden>
         <p class="nz-p">For work, it is the next meeting and when it starts. The time is the headline; Outlook or Gmail sits on the bell so you know which calendar it came from.</p>
         <div class="nz-watches">
-          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/149608.webp" width="520" height="520" alt="Outlook meeting reminder: NPL Onboarding at 4:00 pm." loading="lazy" decoding="async"></div><figcaption>Outlook</figcaption></figure>
-          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/149641.webp" width="520" height="520" alt="Gmail meeting reminder: NPL Onboarding at 4:00 pm." loading="lazy" decoding="async"></div><figcaption>Gmail</figcaption></figure>
+          <figure style="--i:0"><div class="nz-watch"><img src="assets/cases/noise/super/5232.webp" width="520" height="520" alt="Outlook meeting reminder: NPL Onboarding at 4:00 pm." loading="lazy" decoding="async"></div><figcaption>Outlook</figcaption></figure>
+          <figure style="--i:1"><div class="nz-watch"><img src="assets/cases/noise/super/5265.webp" width="520" height="520" alt="Gmail meeting reminder: NPL Onboarding at 4:00 pm." loading="lazy" decoding="async"></div><figcaption>Gmail</figcaption></figure>
         </div>
         </div>
       </div>

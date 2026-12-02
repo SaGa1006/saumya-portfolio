@@ -69,3 +69,10 @@
     });
   });
 })();
+
+// hide the "Scroll" hint on a phone once its screen has been scrolled
+(function () {
+  document.querySelectorAll(".nz-tall, .nz-wscroll").forEach(function (el) {
+    el.addEventListener("scroll", function () { if (el.scrollTop > 24) el.parentElement.classList.add("is-scrolled"); }, { passive: true });
+  });
+})();
