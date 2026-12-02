@@ -496,3 +496,6 @@
 .uiw { border-radius: 18px; }
 .mk__notes li::before { font-family: var(--f-body); }
 @media (max-width: 760px) { .db__track { border-radius: 24px; margin-inline: 12px; } .db__nda { padding-left: 58px; } .db__nda::before { width: 24px; } }
+.db__sec.db__vid { grid-template-columns: 1fr minmax(220px, 300px); align-items: start; margin-top: 0; }
+.db__sec.db__vid .db__h { max-width: 22ch; }
+@media (max-width: 760px) { .db__sec.db__vid { grid-template-columns: 1fr; } .db__sec.db__vid video { max-width: 260px; } }
