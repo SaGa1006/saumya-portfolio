@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ion Group · Saumya Garg</title>
   <meta name="description" content="Saumya Garg at Ion Group.">
-  <meta name="theme-color" content="#04364b">
+  <meta name="theme-color" content="#fae4b2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Poppins:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/island.css">
+  <link rel="stylesheet" href="css/port.css">
 </head>
 <body>
   <header class="nav">
@@ -26,22 +26,24 @@
     <a class="cta" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Get in Touch<span class="sr-only">: book a 30 minute call (opens in a new tab)</span></a>
   </header>
 
-  <main class="ib" style="--accent:#f0c45a">
-    <div class="ib-wrap">
-      <div class="ib-head rv">
-        <h1><span class="ib-eyebrow">Next port</span>Ion Group</h1>
-      </div>
-      <div class="ib-grid ib-grid--1">
-        <a class="ib-card rv" style="--i:1;--bg:transparent;--pos:center" target="_blank" rel="noopener noreferrer" href="https://calendly.com/saumyagarg804/30min">
-          <div class="ib-media" role="img" aria-label="A small island with a brass telescope and a black flag."><span class="ib-num" aria-hidden="true">01</span><img src="assets/map/island-scope.webp" width="600" height="560" alt="" loading="eager" decoding="async"></div>
-          <div class="ib-body"><div class="ib-text"><h2 class="ib-t">The next chapter</h2><p class="ib-d">This port's story is still being written. Ask me about my work at Ion Group and I'll walk you through it.</p></div><span class="ib-go">Get in Touch<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        </a>
-      </div>
+  <main class="port port--light port--html">
+    <div class="port__frame">
+      <h1 class="port__title rv">Ion Group</h1>
+      <ul class="gcards">
+        <li class="gcard gcard--wide rv" style="--i:1">
+          <img class="gcard__img" src="assets/map/island-scope.webp" alt="" width="600" height="560">
+          <div class="gcard__body">
+            <p class="gcard__pill">The next chapter</p>
+            <p class="gcard__text">This port's story is still being written. Ask me about my work at Ion Group and I'll walk you through it.</p>
+            <a class="cta" href="https://calendly.com/saumyagarg804/30min" target="_blank" rel="noopener noreferrer">Get in Touch<span class="sr-only">: book a 30 minute call (opens in a new tab)</span></a>
+          </div>
+        </li>
+      </ul>
     </div>
   </main>
   <script>
     // let the cards rise in once the page has painted
-    requestAnimationFrame(function () { requestAnimationFrame(function () { document.querySelector(".ib").classList.add("is-in"); }); });
+    requestAnimationFrame(function () {{ requestAnimationFrame(function () {{ document.querySelector(".port").classList.add("is-in"); }}); }});
   </script>
 </body>
 </html>
