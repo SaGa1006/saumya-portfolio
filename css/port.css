@@ -151,26 +151,28 @@ a.ocard:hover .card__go, a.ocard:focus-visible .card__go { opacity: 1; transform
 }
 .ocard--soon .gcard__tag { align-self: center; }
 
-/* ---------- Noise: a second row of case studies below the one-screen bento ---------- */
-html:has(.nzmore), body:has(.nzmore) { height: auto; overflow: auto; }
-.port__more { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font: 500 13px/1 var(--f-sans, "Poppins", sans-serif); letter-spacing: .04em; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(8px); }
-.port__more svg { width: 14px; height: 14px; animation: more-bob 1.8s ease-in-out infinite; }
-@keyframes more-bob { 50% { transform: translateY(3px); } }
-.port:has(.port__more) { position: relative; }
-.nzmore { background: #04364b url("../assets/ports/sea-tile.webp") center top / 1920px auto repeat; color: #fff; padding: 72px 0 96px; }
-.nzmore__wrap { width: min(1291px, calc(100vw - 48px)); margin: 0 auto; }
-.nzmore h2 { margin: 0; text-align: center; font: 600 clamp(32px, 3.4vw, 52px)/1.1 "Cormorant", Georgia, serif; }
-.nzmore__sub { margin: 10px auto 0; text-align: center; max-width: 36em; font: 400 15px/1.6 "Poppins", sans-serif; color: rgba(255, 255, 255, .78); }
-.nzmore ul { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.nzcard { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; box-sizing: border-box; padding: 32px 22px 28px; border-radius: 22px; color: #fff; text-decoration: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05)); border: 1px solid rgba(255, 255, 255, .22); box-shadow: inset 0 0 30px rgba(255, 255, 255, .06), 0 20px 40px -24px rgba(0, 0, 0, .6); backdrop-filter: blur(10px);
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s; }
-.nzcard:hover, .nzcard:focus-visible { transform: translateY(-4px); border-color: rgba(255, 255, 255, .5); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .7); }
-.nzcard:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.nzcard img { width: 62%; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
-.nzcard h3 { margin: 24px 0 6px; font: 500 17px/1.3 "Poppins", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-.nzcard p { margin: 0; font: 400 14px/1.55 "Poppins", sans-serif; color: rgba(255, 255, 255, .82); }
-.nzcard span { margin-top: auto; padding-top: 18px; font: 500 13px/1 "Poppins", sans-serif; color: #9fe3ff; }
-@media (max-width: 900px) { .nzmore ul { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .nzmore ul { grid-template-columns: 1fr; } .nzcard img { width: 46%; } .port__more { bottom: 10px; } }
-@media (prefers-reduced-motion: reduce) { .port__more svg { animation: none; } .nzcard, .nzcard:hover { transition: none; transform: none; } }
+/* ---------- Noise: all 8 case studies in one bento (4 columns). Picture cards keep their PDF proportions,
+   the HTML glass cards (.card--html) stretch to fill each column so the columns end level ---------- */
+.bento--4 { grid-template-columns: repeat(4, 1fr); column-gap: .85cqw; aspect-ratio: 100 / 72.4; }
+.bento--4 .bento__col { justify-content: flex-start; }
+.bento--4.bento--noise .port__head { width: 100%; margin: 0; }
+a.card.card--html { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5cqw; box-sizing: border-box; padding: 1.4cqw 1.2cqw 2.6cqw; text-align: center; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, rgba(160, 205, 220, .26), rgba(120, 170, 190, .14)); border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 0 2.2cqw rgba(255, 255, 255, .12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.card--html .card__art { flex: none; height: 10.5cqw; width: 100%; display: flex; align-items: center; justify-content: center; gap: .8cqw; }
+.card--html .card__art img { width: auto; height: 100%; max-width: 46%; object-fit: contain; filter: drop-shadow(0 .8cqw 1cqw rgba(0, 0, 0, .45)); }
+.card--html .card__art img:only-child { max-width: 100%; }
+.card--html .card__art--stack { flex-direction: column; height: auto; gap: 1.1cqw; margin-bottom: 1.4cqw; }
+.card--html .card__art--stack img { height: 16.5cqw; max-width: 100%; }
+.card--html > span { display: block; }
+.card--html > .card__art { display: flex; }
+.card__t { margin: .4cqw 0 0; font: 300 1.45cqw/1.15 "Poppins", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.card__s { margin: 0; font: 600 .95cqw/1.2 "Poppins", sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.card__d { margin: 0; font: 400 .9cqw/1.4 "Poppins", sans-serif; color: rgba(255, 255, 255, .86); }
+@media (max-width: 760px) {
+  .bento--4 { aspect-ratio: auto; }
+  a.card.card--html { flex: none; height: 100%; width: min(calc(100vw - 56px), 300px); border-radius: 16px; padding: 20px 18px 52px; gap: 8px; }
+  .card__t { font-size: 20px; } .card__s { font-size: 12px; } .card__d { font-size: 13px; }
+  .card--html .card__art { gap: 8px; height: 38%; }
+  .card--html .card__art--stack { height: auto; } .card--html .card__art--stack img { height: 10.5vh; } .card--html .card__art--stack { gap: 6px; margin-bottom: 4px; }
+}
