@@ -150,3 +150,27 @@ a.ocard:hover .card__go, a.ocard:focus-visible .card__go { opacity: 1; transform
   .ocard__img { width: 100%; }
 }
 .ocard--soon .gcard__tag { align-self: center; }
+
+/* ---------- Noise: a second row of case studies below the one-screen bento ---------- */
+html:has(.nzmore), body:has(.nzmore) { height: auto; overflow: auto; }
+.port__more { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font: 500 13px/1 var(--f-sans, "Poppins", sans-serif); letter-spacing: .04em; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(8px); }
+.port__more svg { width: 14px; height: 14px; animation: more-bob 1.8s ease-in-out infinite; }
+@keyframes more-bob { 50% { transform: translateY(3px); } }
+.port:has(.port__more) { position: relative; }
+.nzmore { background: #04364b url("../assets/ports/sea-tile.webp") center top / 1920px auto repeat; color: #fff; padding: 72px 0 96px; }
+.nzmore__wrap { width: min(1291px, calc(100vw - 48px)); margin: 0 auto; }
+.nzmore h2 { margin: 0; text-align: center; font: 600 clamp(32px, 3.4vw, 52px)/1.1 "Cormorant", Georgia, serif; }
+.nzmore__sub { margin: 10px auto 0; text-align: center; max-width: 36em; font: 400 15px/1.6 "Poppins", sans-serif; color: rgba(255, 255, 255, .78); }
+.nzmore ul { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.nzcard { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; box-sizing: border-box; padding: 32px 22px 28px; border-radius: 22px; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05)); border: 1px solid rgba(255, 255, 255, .22); box-shadow: inset 0 0 30px rgba(255, 255, 255, .06), 0 20px 40px -24px rgba(0, 0, 0, .6); backdrop-filter: blur(10px);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s; }
+.nzcard:hover, .nzcard:focus-visible { transform: translateY(-4px); border-color: rgba(255, 255, 255, .5); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .7); }
+.nzcard:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nzcard img { width: 62%; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
+.nzcard h3 { margin: 24px 0 6px; font: 500 17px/1.3 "Poppins", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.nzcard p { margin: 0; font: 400 14px/1.55 "Poppins", sans-serif; color: rgba(255, 255, 255, .82); }
+.nzcard span { margin-top: auto; padding-top: 18px; font: 500 13px/1 "Poppins", sans-serif; color: #9fe3ff; }
+@media (max-width: 900px) { .nzmore ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .nzmore ul { grid-template-columns: 1fr; } .nzcard img { width: 46%; } .port__more { bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .port__more svg { animation: none; } .nzcard, .nzcard:hover { transition: none; transform: none; } }

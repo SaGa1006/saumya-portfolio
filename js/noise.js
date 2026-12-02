@@ -50,3 +50,22 @@
     b.addEventListener('click', function () { home.dataset.state = b.dataset.home; all.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
   });
 })();
+// tabs (super notifications categories, eSIM paths, Noise AI questions)
+(function () {
+  // tabs: [data-tabs] holds buttons [data-tab] and panels [data-panel]
+  document.querySelectorAll('[data-tabs]').forEach(function (g) {
+    var bs = g.querySelectorAll('[data-tab]'), ps = g.querySelectorAll('[data-panel]');
+    function pick(b, focus) {
+      bs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+      ps.forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+      if (focus) b.focus();
+    }
+    bs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b); });
+      b.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); pick(bs[(i + d + bs.length) % bs.length], true);
+      });
+    });
+  });
+})();
