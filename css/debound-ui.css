@@ -532,3 +532,12 @@
 .db__board .lap__lid { box-shadow: 0 0 0 .22cqw #2a2d33, 0 0 0 .42cqw #a7aeb7, 0 22px 40px -28px rgba(15, 23, 42, .35); }
 .db__board .lap__base { box-shadow: inset 0 .12cqw 0 rgba(255, 255, 255, .9), 0 1.2cqw 1.8cqw -1.2cqw rgba(15, 23, 42, .3); }
 .db__board .lap::after { background: rgba(15, 23, 42, .18); filter: blur(12px); }
+/* v8.1: thin, even black bezel with concentric radii (outer = inner + bezel) */
+.phn { padding: 2.4%; border-radius: 13.8% / 6.6%; background: #0b0c0e; box-shadow: inset 0 0 0 1px #2b2f35, 0 1px 2px rgba(15, 23, 42, .1), 0 20px 36px -22px rgba(15, 23, 42, .32); }
+.phn .uiw--ph { border-radius: 12% / 5.6%; }
+.phn::before { top: 2.5%; width: 29%; height: 3.3%; background: #000; }
+.phn::after { right: -.7%; width: .8%; background: #1c1f24; }
+.dbx-hero .phn { box-shadow: inset 0 0 0 1px #2b2f35, 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 40px -24px rgba(0, 0, 0, .55); }
+/* % padding resolves against the containing block: scale the bezel to the hero phone's 26% (34% on phones) width */
+.dbx-hero .phn { padding: .624%; }
+@media (max-width: 760px) { .dbx-hero .phn { padding: .816%; } }
