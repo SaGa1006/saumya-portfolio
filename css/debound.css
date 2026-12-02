@@ -571,3 +571,5 @@
 .db__board, .db__track { --bp: #fff; --bp2: #fff; --bp3: #f4f5f7; }
 .db__board .db__loop li.is-bad { border-color: #dc2626; color: #b91c1c; }
 .db__board .db__flow { background: linear-gradient(160deg, #10293b, #0b1d2b); }
+.db__board .db__cta { --acc-ink: #1b1400; }
+.db--red .db__board .db__cta { --acc-ink: #2a0703; }

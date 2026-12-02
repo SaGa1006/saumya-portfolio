@@ -518,3 +518,17 @@
 .ui-empty .ui-pbtn { min-height: 48px; margin-top: 8px; padding: 0 22px; }
 .dbx-pair--3 { grid-template-columns: repeat(3, 1fr); max-width: 860px; }
 @media (max-width: 760px) { .dbx-pair--3 { grid-template-columns: 1fr 1fr; } }
+
+/* v8: phone mockup (titanium frame, island, side keys) and soft shadows on the light boards */
+.phn { position: relative; padding: 3.4%; border-radius: 15% / 7%; background: linear-gradient(145deg, #3a3f47 0%, #15181c 40%, #2a2e35 100%);
+  box-shadow: inset 0 0 0 1.5px #4b515a, inset 0 0 0 4px #0b0c0e, 0 2px 4px rgba(15, 23, 42, .08), 0 18px 32px -18px rgba(15, 23, 42, .28); }
+.phn::before { content: ""; position: absolute; z-index: 3; top: 3.1%; left: 50%; width: 30%; height: 3.3%; transform: translateX(-50%); border-radius: 999px; background: #050607; }
+.phn::after { content: ""; position: absolute; top: 24%; right: -.9%; width: 1.1%; height: 11%; border-radius: 0 3px 3px 0; background: #2a2e35; }
+.phn .uiw--ph { border-radius: 12% / 5.6%; box-shadow: none; }
+.phn .ui-status { padding-top: 18px; }
+.dbx-hero .uiw--ph { position: relative; right: auto; bottom: auto; width: 100%; box-shadow: none; }
+.dbx-hero .phn { position: absolute; right: -3%; bottom: 0; width: 26%; z-index: 2; box-shadow: inset 0 0 0 1.5px #4b515a, inset 0 0 0 4px #0b0c0e, 0 24px 40px -24px rgba(0, 0, 0, .55); }
+@media (max-width: 760px) { .dbx-hero .phn { right: -2%; width: 34%; } }
+.db__board .lap__lid { box-shadow: 0 0 0 .22cqw #2a2d33, 0 0 0 .42cqw #a7aeb7, 0 22px 40px -28px rgba(15, 23, 42, .35); }
+.db__board .lap__base { box-shadow: inset 0 .12cqw 0 rgba(255, 255, 255, .9), 0 1.2cqw 1.8cqw -1.2cqw rgba(15, 23, 42, .3); }
+.db__board .lap::after { background: rgba(15, 23, 42, .18); filter: blur(12px); }
